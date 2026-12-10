@@ -1,6 +1,6 @@
 # Phase 2 · Era BCA Finance · Beat Sheet
 
-Checkpoint 1 dari 5, revisi 2 (sudah diisi jawaban Gilang). Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue atas izin Gilang, bukan fakta.
+Checkpoint 1 dari 5, revisi 3. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue atas izin Gilang, bukan fakta.
 
 ## Fakta & timeline
 
@@ -10,10 +10,10 @@ Semua umur dihitung lewat satu fungsi, `getAge(tanggal)`, dengan tanggal lahir 5
 |---|---|---|---|---|
 | Lamar ke BCA Finance (Phase 1) | 2021-10-05 | Selasa, 5 Okt 2021 | 22 | fakta |
 | Ch1 · Hari pertama | 2021-11-01 | Nov 2021 | 22 | bulan fakta, hari belum pasti |
-| Ch2 · Ketemu mantan | 2021-12-17 | Des 2021 | 22 | [KARANG] |
+| Ch2 · Ditaksir Gisong | 2021-12-17 | Des 2021 | 22 | [KARANG] |
 | Ch3 · Mie ayam | 2021-12-30 | Akhir Des 2021 | 22 | [KARANG] |
 | Interlude · Level up 23 | 2022-01-05 | Rabu, 5 Jan 2022 | 23 | fakta |
-| Ch4 · Nyari kost | 2022-04-11 | Ramadan 2022 | 23 | [KARANG] |
+| Ch4 · Nyari kost | 2022-02-14 | Senin, 14 Feb 2022 | 23 | [KARANG] |
 | Ch5 · Badminton | 2022-09-24 | Sep 2022 | 23 | [KARANG] |
 | Rapor · Pindah ke BAF | 2022-12-01 | Des 2022 | 23 | bulan fakta |
 
@@ -93,36 +93,31 @@ Pak Odoy & Bu Ance = bapak & ibunya Sheilla.
 - **Target reaksi:** ketawa karena kenal banget suaranya, terus hangat.
 - **Durasi:** 45–60 dtk.
 
-### Ch2 · Ketemu Mantan 🔴
+### Ch2 · Ditaksir Gisong 🟡
 
-Fakta dari Gilang: mantannya ngedeketin lagi, red flag total. Ciri yang dikasih: suka batu akik, suka tenis meja, perhitungan, gak bisa nyetir jadi minta disetirin, tonggos, plus namanya.
+Fakta dari Gilang: Gisong belum mantan, dia orang yang naksir dan ngedeketin Sheilla. Red flag total. Ciri: tonggos, suka batu akik, suka tenis meja, perhitungan, gak bisa nyetir jadi minta disetirin. Nama dan tonggos **masuk**, keputusan Gilang.
 
-**Keputusan gue (rekomendasi, lo yang final):**
-- **Pakai** kebiasaannya: batu akik, tenis meja, perhitungan, minta disetirin. Ini red flag perilaku, lucu, dan gak nyerang badan orang.
-- **Buang** "tonggos" dan **buang nama aslinya**. Alasannya brief lo sendiri ("gak pakai nama, foto, atau ciri fisik") dan kriteria "bikin ketawa bukan canggung". Ngeledek fisik itu yang paling gampang bikin Sheilla meringis, bukan ketawa. Plus game ini nanti ada di link publik.
-- Di layar dia cuma muncul sebagai file `mantan.exe`.
-- Baris "versi tidak kompatibel" **dibuang**, digantiin daftar red flag di bawah yang lebih lucu dan gak nyenggol agama sama sekali.
-
+- **Batasan:** gak ada agama di mana pun. Tonggos jadi satu lelucon visual kartun (ikon popup dan satu baris antivirus), bukan running joke di tiap layar. Yang paling diledek tetap kelakuannya.
 - **Tanggal & umur:** Des 2021 · 22 th.
-- **Mekanik: "Lari dari mantan.exe".** Mini endless-runner 3 jalur. Sheilla jalan terus ke atas layar; tap sisi kiri/kanan layar buat pindah jalur. Tap, bukan swipe, karena swipe di Safari sering ketuker sama scroll dan back.
-- **Rintangan (popup yang harus dihindari):**
-  - "Pesan baru: 'hai'"
-  - "Ngopi yuk? (bayar masing-masing)"
-  - "Mau liat koleksi akik aku gak?"
-  - "Main tenis meja yuk" (nyambung ke Ch5: Sheilla tim badminton)
-  - "Jemput aku dong, kamu yang nyetir"
+- **Mekanik: "Kabur dari PDKT Gisong".** Mini endless-runner 3 jalur. Sheilla jalan terus ke atas layar; tap sisi kiri/kanan layar buat pindah jalur. Tap, bukan swipe, karena swipe di Safari sering ketuker sama scroll dan back.
+- **Rintangan (popup dari `gisong.exe`, ikonnya kartun senyum dua gigi depan maju):**
+  - "Gisong: hai"
+  - "Gisong: ngopi yuk? (bayar masing-masing)"
+  - "Gisong: mau liat koleksi akik aku gak?"
+  - "Gisong: main tenis meja yuk" (nyambung ke Ch5: Sheilla tim badminton)
+  - "Gisong: jemput aku dong, kamu yang nyetir"
 - **Sistem makin lebay (antivirus scan berjalan di atas layar):** tiap 6 dtk, satu ancaman baru terdeteksi dan warning naik level:
   1. Kuning: "⚠️ Ancaman terdeteksi: Batu.Akik.Trojan"
   2. Kuning: "⚠️ Ancaman terdeteksi: Patungan.Parkir.Worm (ngitung sampai Rp500)"
-  3. Oranye + sirene: "⚠️ Ancaman terdeteksi: Minta.Disetirin.exe" + popup "Yakin mau lanjut?" dengan tombol "Ya" super kecil dan "TIDAK" super besar
-  4. Merah: "SISTEM HATI KRITIS · 4 red flag ditemukan" (cuma visual, gak ngehalangin jalur)
-- **Kena popup:** layar goyang + Mental −5. Kena 3x = kalah: "Sistem crash. Restart hati…".
+  3. Oranye + sirene: "⚠️ Ancaman terdeteksi: Minta.Disetirin.exe" + popup "Yakin mau dibales?" dengan tombol "Ya" super kecil dan "TIDAK" super besar
+  4. Merah: "⚠️ Gigi depan terdeteksi dari radius 3 meter · SISTEM HATI KRITIS · 4 red flag" (cuma visual, gak ngehalangin jalur)
+- **Kena popup:** layar goyang + Mental −5. Kena 3x = kalah: "Yah, kebales chatnya. Restart hati…".
 - **Difficulty turun:** jalur jadi 2, popup lebih jarang.
-- **Menang (25 dtk bertahan):** layar biru antivirus "Firewall Hati Aktif · 4 ancaman dikarantina". Coretan Cencih: "Antivirus ini dipasang dari masa depan oleh: Cencih (bisa nyetir, gak koleksi akik)".
+- **Menang (25 dtk bertahan):** layar biru antivirus "Firewall Hati Aktif · gisong.exe dikarantina". Coretan Cencih: "Antivirus ini dipasang dari masa depan oleh: Cencih (bisa nyetir, gak koleksi akik)".
 - **Hasil:** Mental +15. Stiker: "Firewall Hati Aktif".
 - **Target reaksi:** ngakak di daftar ancamannya karena spesifik banget, terus "ih Cencih cemburu" di akhir.
 - **Durasi:** 45–60 dtk.
-- **Cadangan:** masih chapter paling aman dipotong kalau pas playtest kerasa canggung.
+- **Cadangan:** kalau pas playtest kerasa canggung, chapter ini masih yang paling aman dipotong.
 
 ### Ch3 · Mie Ayam Depan BCA Finance 🟢
 
@@ -155,23 +150,22 @@ Fakta dari Gilang: mantannya ngedeketin lagi, red flag total. Ciri yang dikasih:
 
 Semua di chapter ini [KARANG] atas izin Gilang. Yang perlu lo cek cuma satu: alasan absurd per daerah jangan sampai nyenggol hal yang beneran sensitif buat Sheilla.
 
-- **Tanggal & umur:** April 2022, pas **Ramadan** · 23 th. Nyari kost jam 2 siang sambil puasa, panas Jaksel, Saldo tipis jelang THR. Ini sumber absurdnya.
-  - ⚠️ Ini asumsi Sheilla puasa. Kalau salah, ganti ke "musim hujan Februari 2022" dan lelucon takjil diganti lelucon banjir.
+- **Tanggal & umur:** Senin, 14 Februari 2022 · 23 th. Hari Valentine, musim hujan. Orang-orang dinner romantis, Sheilla naik ojol nembus genangan nyari kost sendirian. Itu sumber absurdnya. Gak ada referensi agama atau ibadah di chapter ini.
 - **Mekanik: peta + kartu kost.**
   1. Peta ilustrasi Jaksel dengan 5 pin berurutan: Pondok Pinang → Rempoa → Blok A → Haji Nawi → Sapta Taruna. Yang aktif cuma pin berikutnya (berdenyut 3 kali).
-  2. Tap pin → animasi ojol jalan di rute (2 dtk), Saldo −4 ("ongkos ojol"), dan jam di pojok maju ("14.10 · 4 jam lagi buka").
+  2. Tap pin → animasi ojol jalan di rute (2 dtk), Saldo −4 ("ongkos ojol"), dan ikon cuaca di pojok makin parah (gerimis → hujan → "banjir sebetis").
   3. Kartu iklan kost muncul: ilustrasi kamar, harga, 3 fasilitas. Dua tombol: "Ambil" / "Skip".
   4. 4 kost pertama: "Ambil" → alasan absurd + stempel "DITOLAK". "Skip" → satu baris ledekan. Dua-duanya lanjut, gak ada pilihan salah.
-  5. Sapta Taruna: "Ambil" → stempel **KOST DITEMUKAN** + confetti kecil + azan maghrib (sfx pendek) + "Pas buka. Takjil dari ibu kost."
+  5. Sapta Taruna: "Ambil" → stempel **KOST DITEMUKAN** + confetti kecil + "Happy Valentine. Pasangan kamu: kamar 3×4 ini."
 - **Kartu kost [KARANG]:**
-  - **Pondok Pinang** · Rp1,4 jt · "Dekat tol, AC, WiFi" · Ditolak: "Fasilitas tambahan: suara klakson 24 jam, gratis. Sahur dibangunin truk."
+  - **Pondok Pinang** · Rp1,4 jt · "Dekat tol, AC, WiFi" · Ditolak: "Fasilitas tambahan: suara klakson 24 jam, gratis. Alarm pagi: truk."
   - **Rempoa** · Rp900 rb · "Murah, tenang, asri" · Ditolak: "Masuk gang 7 tikungan. Google Maps nyerah di tikungan ke-4. Ojolnya ikut nangis."
   - **Blok A** · Rp3,2 jt · "Dekat MRT, view kota" · Ditolak: "Dekat MRT (jalan kaki 40 menit). Kamar 2×3, harga kayak cicilan rumah di Bandung."
   - **Haji Nawi** · Rp1,6 jt · "Parkir luas, dapur bersama" · Ditolak: "Parkir luas karena motornya masuk kamar. Ibu kost minta CV, KTP, dan surat rekomendasi RT."
   - **Sapta Taruna** · Rp1,5 jt · "Bersih, ibu kost baik, dekat kantor" · KOST DITEMUKAN.
 - **Instruksi:** "Tap pin berikutnya".
 - **Kalah:** gak ada. Ini chapter petualangan, bukan tantangan skill.
-- **Hasil:** Saldo turun total ~20 dari ojol, Mental +20 di akhir. Stiker: "Anak Kost Jaksel, Lulus Ramadan".
+- **Hasil:** Saldo turun total ~20 dari ojol, Mental +20 di akhir. Stiker: "Anak Kost Jaksel, Valentine Edition".
 - **Target reaksi:** "iya bener nyari kost tuh gini", ketawa di alasan absurdnya.
 - **Durasi:** 75–90 dtk. Kartu harus bisa dibaca dalam 5 dtk (judul, harga, 3 fasilitas, 1 alasan).
 
@@ -226,9 +220,9 @@ Semua di chapter ini [KARANG] atas izin Gilang. Yang perlu lo cek cuma satu: ala
 | Wajib | Ch4 Kost | chapter terbesar dan paling khas |
 | Bisa jadi cutscene | Ch3 Mie ayam | 8 dtk animasi mangkok + stiker |
 | Bisa jadi cutscene | Ch5 Badminton | 8 dtk rally otomatis + stiker, lalu Rapor |
-| Bisa dipotong total | Ch2 Mantan | paling berisiko canggung; cerita gak bolong tanpa dia |
+| Bisa dipotong total | Ch2 Gisong | paling berisiko canggung; cerita gak bolong tanpa dia |
 
-## Sisa yang perlu Gilang konfirmasi
+## Keputusan revisi 3
 
-1. Nama & "tonggos" dibuang dari Ch2. Setuju?
-2. Ch4 pakai Ramadan 2022, artinya asumsi Sheilla puasa. Bener?
+- Gisong = orang yang naksir, bukan mantan. Nama dan tonggos masuk (keputusan Gilang).
+- Asumsi Ramadan salah → Ch4 pindah ke 14 Februari 2022 (Valentine + musim hujan). Gak ada referensi agama atau ibadah di seluruh Phase 2.
