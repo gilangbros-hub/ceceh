@@ -101,14 +101,14 @@ Bonus per umur (data, bukan copy shared):
 
 Isi gelembung wejangan (dari Gilang, jangan diubah):
 
-| Key | Dari | Teks |
-|---|---|---|
-| `ch1.bubble.1` | Bu Ance | Sehat-sehat yah |
-| `ch1.bubble.2` | Pak Odoy | Sok atuh |
-| `ch1.bubble.3` | Pak Odoy | Jangan isi pertamax atuh |
-| `ch1.bubble.4` | Bu Ance | Kerja di Pertamina aja atuh |
+| Key | Teks |
+|---|---|
+| `ch1.bubble.1` | Sehat-sehat yah |
+| `ch1.bubble.2` | Sok atuh |
+| `ch1.bubble.3` | Jangan isi pertamax atuh |
+| `ch1.bubble.4` | Kerja di Pertamina aja atuh |
 
-Siapa yang ngomong yang mana itu tebakan gue. **Cek ke Gilang** sebelum build: kalimat mana yang khas Pak Odoy, mana yang khas Bu Ance.
+Kata Gilang, Pak Odoy dan Bu Ance sama-sama ngomong semuanya. Jadi tiap gelembung diundi keluar dari kursi kiri atau kanan.
 
 | Key | Teks |
 |---|---|
@@ -192,7 +192,7 @@ Tombol "ya" sengaja kecil banget dan di-tap gak ngapa-ngapain selain goyang. "TI
 | `ch3.result.delta` | Kenyang +30 · Saldo −Rp15.000 |
 | `ch3.badge` | Kecap Lover, Daun Bawang Hater |
 
-Harga Rp15.000 karangan. Kalau Gilang tahu harga aslinya, ganti.
+Harga Rp15.000 dikonfirmasi Gilang.
 
 ## Ch4 · Nyari Kost
 
@@ -315,6 +315,4 @@ Placeholder kalau Phase 3 belum dibangun:
 
 ## Yang perlu dicek Gilang
 
-1. Wejangan mana yang khas Pak Odoy, mana yang khas Bu Ance (tabel `ch1.bubble`).
-2. `rapor.noteCencih`: "di kantor sebelah" itu bener gak? Gue asumsiin kalian ketemu di BAF, jadi pas dia di BCA Finance lo belum di situ. Kalau lo udah di BAF duluan, kalimat ini pas. Kalau gak, ganti.
-3. Harga mie ayam Rp15.000.
+Semua udah dijawab: wejangan diomongin dua-duanya, "kantor sebelah" bener (Gilang udah di BAF duluan), harga mie ayam Rp15.000.

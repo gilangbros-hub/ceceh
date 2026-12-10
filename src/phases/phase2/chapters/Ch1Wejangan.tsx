@@ -96,12 +96,13 @@ export function Ch1Wejangan({ difficulty, paused, onWin, onLose }: GameProps) {
     if (st.done) return;
     st.t += dt;
     if (st.t < JUMBO_AT && st.t >= st.nextSpawn) {
-      const line = c.bubbles[st.order % c.bubbles.length];
+      const text = c.bubbles[st.order % c.bubbles.length];
+      const from: Bubble['from'] = Math.random() < 0.5 ? 'pak' : 'bu';
       st.order += 1 + (Math.random() < 0.35 ? 1 : 0);
-      st.seen[line.text] = (st.seen[line.text] ?? 0) + 1;
+      st.seen[text] = (st.seen[text] ?? 0) + 1;
       // Indonesian cars: driver on the right. Pak Odoy drives, Bu Ance sits left.
-      const x = line.from === 'pak' ? 34 + Math.random() * 8 : 2 + Math.random() * 20;
-      st.bubbles.push({ id: ++st.id, x, y: BOTTOM, text: line.text, from: line.from, repeat: st.seen[line.text] >= 3, stuck: false });
+      const x = from === 'pak' ? 34 + Math.random() * 8 : 2 + Math.random() * 20;
+      st.bubbles.push({ id: ++st.id, x, y: BOTTOM, text, from, repeat: st.seen[text] >= 3, stuck: false });
       st.nextSpawn = st.t + p.every * (0.8 + Math.random() * 0.4);
     }
     if (st.t >= JUMBO_AT && !st.jumbo) st.jumbo = true;

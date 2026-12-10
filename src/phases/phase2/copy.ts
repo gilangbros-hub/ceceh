@@ -16,13 +16,8 @@ export const copy = {
     progress: 'Menuju kantor',
     reply: { pak: 'Iya, Pak', bu: 'Iya, Bu' },
     repeat: '(diulang)',
-    // Who says which line is a guess; confirm with Gilang.
-    bubbles: [
-      { from: 'bu', text: 'Sehat-sehat yah' },
-      { from: 'pak', text: 'Sok atuh' },
-      { from: 'pak', text: 'Jangan isi pertamax atuh' },
-      { from: 'bu', text: 'Kerja di Pertamina aja atuh' },
-    ] as { from: 'pak' | 'bu'; text: string }[],
+    // Gilang: both parents say all of these, so the speaker is picked at random.
+    bubbles: ['Sehat-sehat yah', 'Sok atuh', 'Jangan isi pertamax atuh', 'Kerja di Pertamina aja atuh'],
     jumbo: 'KERJA DI PERTAMINA AJA ATUH',
     jumboHint: 'Tap terus',
     jumboReply: 'Iya, Bu… tapi ini udah keterima di BCA Finance, Bu',
