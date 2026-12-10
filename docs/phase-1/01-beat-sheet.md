@@ -13,6 +13,9 @@ Checkpoint 1 dari 5. Copy di sini masih draf kerja; copy final ada di checkpoint
 | Tanggal JobStreet | Selasa, 5 Oktober 2021 | |
 | Posisi | Risk Management Officer | |
 | Lowongan | LeftGROUP, Ngadira, ACeceh, TOUGH, BCA Finance | 4 plesetan + 1 asli |
+| Nama lengkap | Raden Gemalla Rachma Dewi Wiratmadja | versi KTP, dipakai di troll B3 |
+| Offering BCA Finance | akhir Oktober 2021 | tanggal persis gak dipakai |
+| Mulai kerja BCA Finance | November 2021 | |
 
 ## Aturan main buat semua troll
 
@@ -39,7 +42,7 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 ### B1 · Welcome 🟢
 
 - **Trigger:** halaman dibuka (atau lanjut dari progress tersimpan).
-- **Copy:** "Halo Sheilla!, Congratulation you are now 28 years old!" + tombol 3D "Hehe thanks!"
+- **Copy:** "Halo Sheilla!, Congratulations, you are now 28 years old!" + tombol 3D "Hehe thanks!"
 - **Animasi:** "Halo Sheilla!" masuk per huruf; angka 28 naik dari 0 kayak odometer (±1,2 dtk); tombol 3D muncul terakhir dengan bounce kecil, lalu napas pelan (scale 1 → 1,03) biar kelihatan bisa ditekan.
 - **Target reaksi:** senyum, "aww" tipis. Sengaja dibikin terlalu manis biar B2 lebih nendang.
 - **Durasi:** 4–8 dtk.
@@ -62,6 +65,7 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
   1. Tap "raden gemalla" → layar error merah: flash 150 ms, shake 400 ms, teks glitch "Ini bukan ceceh". Bisa ditutup dengan tap di mana saja setelah 1 dtk, atau otomatis kembali setelah 2,5 dtk.
   2. Balik ke pilihan. Sekarang tombol "raden gemalla" kabur tiap kali disentuh: geser ke posisi acak dalam 250 ms. Di HP gak ada hover, jadi pemicunya sentuhan, bukan jari mendekat.
   3. Setelah 3x kabur, tombolnya mengecil, jatuh keluar layar, dan "Enyaa!!" membesar 1,1x sambil berdenyut.
+- **Angle lelucon:** "Raden Gemalla Rachma Dewi Wiratmadja" itu nama lengkapnya, versi KTP dan undangan resmi. Ceceh asli gak bakal ngenalin diri pakai gelar menak lengkap. Jadi errornya nadanya: "Ini mah KTP-nya, bukan Ceceh-nya."
 - **Target reaksi:** ketawa, ngeyel nyoba ngejar tombolnya. Ceceh tipe yang bakal sengaja nyoba path salah, jadi path ini harus ada isinya.
 - **Durasi:** benar 3 dtk; troll maksimal ±10 dtk.
 - **Batas:** maksimal 1 layar error + 3x kabur, lalu tombol salah hilang permanen. Gak ada loop.
@@ -126,17 +130,18 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 ### B8b · Apply ke perusahaan plesetan → ditolak (usulan) 🟢
 
 - **Trigger:** tap "Lamar" di 4 perusahaan plesetan.
-- **Copy:** surat penolakan, 1 lelucon per perusahaan (misal TOUGH: "Maaf, kamu terlalu soft buat kami").
+- **Copy:** surat penolakan yang ngenye dan ngehe, 1 per perusahaan, gaya HRD sok formal tapi nyelekit (misal TOUGH: "Maaf, kamu terlalu soft buat kami").
 - **Animasi:** layar hasil versi "ditolak" (stempel abu-abu, bukan merah, supaya gak kerasa dimarahin).
 - **Target reaksi:** ketawa, terus balik nyari yang benar.
 - **Durasi:** 3–5 dtk.
-- **Kenapa diusulkan:** komponen "hasil" dapat dua status (ditolak/diterima), dan nanti dipakai lagi di Phase 3. Kalau tombol "Lamar" di 4 perusahaan cuma mati, rasanya kayak bug.
+- **Status:** disetujui Gilang.
+- **Kenapa:** komponen "hasil" dapat dua status (ditolak/diterima), dan nanti dipakai lagi di Phase 3. Kalau tombol "Lamar" di 4 perusahaan cuma mati, rasanya kayak bug.
 
 ### B9 · Apply BCA Finance → Hired 🟢
 
 - **Trigger:** tap "Lamar" di BCA Finance.
-- **Copy:** loading "Mengirim lamaran…" → "HRD lagi baca CV kamu…" → "Congratulation You Are Hired!"
-- **Animasi:** progress bar 2–2,5 dtk dengan teks berganti; lalu stempel "HIRED" dicap, confetti dua sisi, bunyi tepuk tangan.
+- **Copy:** loading "Mengirim lamaran…" → "HRD lagi baca CV kamu…" → "Congratulations, You Are Hired!"
+- **Animasi:** progress bar 2–2,5 dtk dengan teks berganti, tanggal di header loncat dari 5 Oktober ke "akhir Oktober 2021" (waktu offering asli); lalu stempel "HIRED" dicap, confetti dua sisi, bunyi tepuk tangan.
 - **Target reaksi:** klimaks, senang dan bangga. Ini satu-satunya momen di Phase 1 yang tulus tanpa troll.
 - **Durasi:** 5–7 dtk.
 - **Reduced motion:** confetti diganti fade-in stempel + 1 kali kilau.
@@ -144,7 +149,7 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 ### B10 · Hook ke Phase 2 🟡
 
 - **Trigger:** 2 dtk setelah confetti mereda.
-- **Copy:** kartu "Surat Penawaran Kerja": Posisi Risk Management Officer, BCA Finance, mulai [tanggal masuk asli]. Di bawahnya: "Hari pertama kamu dimulai…" + tombol "Masuk kantor →".
+- **Copy:** kartu "Surat Penawaran Kerja": Posisi Risk Management Officer, BCA Finance, tertanggal Oktober 2021, mulai bergabung November 2021. Di bawahnya: "Hari pertama kamu dimulai…" + tombol "Masuk kantor →".
 - **Animasi:** kartu surat naik dari bawah; tombol baru muncul setelah surat terbaca (±2 dtk).
 - **Target reaksi:** "terus terus?" Harus terasa seperti hari pertama kerja, bukan tamat.
 - **Durasi:** 4–6 dtk.
@@ -158,9 +163,9 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 | Tipikal (buka 2–3 detail, nyoba troll) | 4–6 menit |
 | Eksplor semua (5 detail, 4 penolakan, semua path salah) | ±8 menit |
 
-## Pertanyaan buat Gilang
+## Keputusan Gilang (checkpoint 1)
 
-1. **"Raden Gemalla" itu siapa/apa?** Nama lengkap, julukan, atau inside joke? Ini nentuin nada layar "Ini bukan ceceh".
-2. **Tanggal masuk kerja asli di BCA Finance?** Buat surat penawaran di B10. Kalau gak ingat persis, bulannya aja cukup, atau tanggalnya dibikin samar.
-3. **"Congratulation" tanpa s itu sengaja?** Bisa jadi bagian dari gaya Inggris ala HRD yang lucu, tapi pastikan konsisten di B1 dan B9.
-4. **B8b (lamar perusahaan plesetan → ditolak):** setuju? Rekomendasi gue ya.
+1. Raden Gemalla Rachma Dewi Wiratmadja = nama lengkap Ceceh. Troll B3 jadi "KTP vs Ceceh".
+2. Offering akhir Oktober 2021, masuk November 2021.
+3. "Congratulation" dibenerin jadi "Congratulations".
+4. B8b jalan: penolakan yang ngenye dan ngehe.
