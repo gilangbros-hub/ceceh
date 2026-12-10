@@ -15,7 +15,7 @@ export const careerCopy = {
     meta: (date: string, age: number) => `${date} · ${age} th`,
     next: 'Lanjut',
     skipOpening: 'tap buat skip',
-    resultBadge: 'Stiker baru!',
+    resultBadge: 'Stiker baru',
     assisted: '(dibantu)',
   },
   lose: {
@@ -25,7 +25,7 @@ export const careerCopy = {
     skip: 'Skip aja, Cencih ikhlas',
     skipConfirm: 'Beneran? Stikernya tetap dapet kok, cuma ada tanda kecilnya.',
     skipYes: 'Skip',
-    skipNo: 'Gak, aku bisa!',
+    skipNo: 'Gak, aku bisa',
   },
   pause: {
     title: 'Lagi main nih',

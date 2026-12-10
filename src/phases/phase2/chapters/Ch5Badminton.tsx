@@ -17,6 +17,20 @@ const GRACE = 0.12;
 
 type Phase = 'serve' | 'incoming' | 'return' | 'missed';
 
+/** Top-down player with a racket. */
+function Player({ me }: { me?: boolean }) {
+  return (
+    <svg viewBox="0 0 48 48" class="player__svg" aria-hidden="true">
+      <ellipse cx="24" cy="28" rx="16" ry="10" fill={me ? '#6f93d9' : '#1B2A4A'} />
+      {me && <circle cx="14" cy="28" r="2" fill="#e6c46a" />}
+      {me && <circle cx="33" cy="30" r="2" fill="#e6c46a" />}
+      <circle cx="24" cy="22" r="9" fill={me ? '#7a3e22' : '#2b2522'} />
+      <path d={me ? 'M38 26l6-10' : 'M10 26L4 36'} stroke="#56637b" stroke-width="2.5" stroke-linecap="round" />
+      <ellipse cx={me ? 45 : 3} cy={me ? 12 : 40} rx="5" ry="6" fill="none" stroke="#56637b" stroke-width="2" />
+    </svg>
+  );
+}
+
 /** Ch5: rally. Tap when the shuttle is inside the green ring. */
 export function Ch5Badminton({ difficulty, paused, onWin, onLose }: GameProps) {
   const p = PARAMS[difficulty];
@@ -94,17 +108,25 @@ export function Ch5Badminton({ difficulty, paused, onWin, onLose }: GameProps) {
         <span class="court__line court__line--a" />
         <span class="court__line court__line--b" />
       </div>
-      <span class="player player--opp" style={{ left: `${FROM.x}%`, top: `${FROM.y - 6}%` }}>
+      <span class="player player--opp" style={{ left: `${FROM.x}%`, top: `${FROM.y - 4}%` }}>
+        <Player />
         <span class="player__tag">{c.opponent}</span>
       </span>
-      <span class={`ring${inZone ? ' is-hot' : ''}`} style={{ left: `${st.tx}%`, top: `${RING_Y}%` }} />
-      <span class="player player--me" style={{ left: `${st.tx}%`, top: `${RING_Y + 9}%` }}>
-        S
+      {/* ring and Sheilla slide with transform on a full-width layer */}
+      <span class="court-track" style={{ transform: `translateX(${st.tx}%)` }}>
+        <span class={`ring${inZone ? ' is-hot' : ''}`} style={{ top: `${RING_Y}%` }} />
+        <span class="player player--me" style={{ top: `${RING_Y + 10}%` }}>
+          <Player me />
+        </span>
       </span>
       {visible && <span class="shuttle" style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%,-50%) scale(${0.7 + t * 0.6})` }} />}
       <p class="rally-count">
-        {c.counter(st.hits, p.need)} · {'●'.repeat(MISSES - st.misses)}
-        {'○'.repeat(st.misses)}
+        {c.counter(st.hits, p.need)}
+        <span class="lives" aria-label={`${MISSES - st.misses} nyawa`}>
+          {Array.from({ length: MISSES }, (_, i) => (
+            <span key={i} class={i < MISSES - st.misses ? 'is-on' : ''} />
+          ))}
+        </span>
       </p>
       {say && (
         <span key={say.n} class={`rally-say${say.bad ? ' is-bad' : ''}`}>

@@ -6,6 +6,7 @@ import { reducedMotion } from '../../core/motion';
 import { sfx } from '../../core/audio';
 import { careerCopy } from '../../components/career/copy';
 import { STATS, type LedgerEntry, type Stats } from '../../components/career/ledger';
+import { PHOTO } from '../../components/career/Hud';
 
 interface Props {
   ageIn: number;
@@ -58,8 +59,11 @@ export function Rapor({ ageIn, ageOut, badges, stats, onOpen }: Props) {
       )}
       <article class="paper rapor" ref={root}>
         <header class="rapor__head">
-          <p class="rapor__company">{copy.rapor.company}</p>
-          <h1 class="rapor__title">{copy.rapor.title}</h1>
+          <div>
+            <p class="rapor__company">{copy.rapor.company}</p>
+            <h1 class="rapor__title">{copy.rapor.title}</h1>
+          </div>
+          <img class="rapor__photo" src={PHOTO} alt="" width={240} height={320} />
         </header>
         <p>{copy.rapor.name}</p>
         <p>{copy.rapor.role}</p>

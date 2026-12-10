@@ -21,6 +21,7 @@ import { Ch4Kost } from './chapters/Ch4Kost';
 import { Ch5Badminton } from './chapters/Ch5Badminton';
 
 const SLOT = 'p2';
+const ROLE = 'Risk Management Officer';
 const PREFIX = 'p2.';
 
 interface Saved {
@@ -90,7 +91,7 @@ function Phase2({ onComplete, resumed }: PhaseProps) {
   const stats = computeStats(career.ledger);
   const badges = career.ledger.filter((e) => e.badge && e.id.startsWith(PREFIX));
 
-  const hud = <Hud age={age} date={dateLabel(entry)} stats={stats} compact={playing} badges={badges.length} subsidised={subsidised(career.ledger)} intro={saved.step === 'intro'} />;
+  const hud = <Hud company={copy.rapor.company} role={ROLE} age={age} date={dateLabel(entry)} stats={stats} compact={playing} badges={badges.length} subsidised={subsidised(career.ledger)} intro={saved.step === 'intro'} />;
 
   if (saved.step === 'intro') {
     return (

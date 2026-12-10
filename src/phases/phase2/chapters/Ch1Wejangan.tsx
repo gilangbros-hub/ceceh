@@ -57,6 +57,32 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
   );
 }
 
+/** The view from the back seat: windshield, road to Lebak Bulus, dashboard, two front seats. */
+function Cabin() {
+  return (
+    <div class="cabin" aria-hidden="true">
+      <div class="cabin__glass">
+        <span class="cabin__road" />
+        <span class="cabin__sign">{c.sign}</span>
+        <span class="cabin__mirror" />
+      </div>
+      <div class="cabin__dash">
+        <span class="cabin__wheel" />
+      </div>
+      <div class="cabin__seats">
+        <span class="seat">
+          <span class="seat__head seat__head--bu" />
+          <span class="seat__back">Bu Ance</span>
+        </span>
+        <span class="seat">
+          <span class="seat__head seat__head--pak" />
+          <span class="seat__back">Pak Odoy</span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /** Ch1: tap the advice bubbles ("Iya, Pak") before they pile up at the top. */
 export function Ch1Wejangan({ difficulty, paused, onWin, onLose }: GameProps) {
   const p = PARAMS[difficulty];
@@ -73,7 +99,8 @@ export function Ch1Wejangan({ difficulty, paused, onWin, onLose }: GameProps) {
       const line = c.bubbles[st.order % c.bubbles.length];
       st.order += 1 + (Math.random() < 0.35 ? 1 : 0);
       st.seen[line.text] = (st.seen[line.text] ?? 0) + 1;
-      const x = line.from === 'pak' ? 4 + Math.random() * 30 : 30 + Math.random() * 28;
+      // Indonesian cars: driver on the right. Pak Odoy drives, Bu Ance sits left.
+      const x = line.from === 'pak' ? 34 + Math.random() * 8 : 2 + Math.random() * 20;
       st.bubbles.push({ id: ++st.id, x, y: BOTTOM, text: line.text, from: line.from, repeat: st.seen[line.text] >= 3, stuck: false });
       st.nextSpawn = st.t + p.every * (0.8 + Math.random() * 0.4);
     }
@@ -126,6 +153,7 @@ export function Ch1Wejangan({ difficulty, paused, onWin, onLose }: GameProps) {
 
   return (
     <div class="arena arena--car">
+      <Cabin />
       <div class="ch1__meter">
         <span class="ch1__label">{c.progress}</span>
         <span class="ch1__track">
@@ -166,10 +194,6 @@ export function Ch1Wejangan({ difficulty, paused, onWin, onLose }: GameProps) {
           <p class="scribble">{c.win}</p>
         </div>
       )}
-      <div class="seats" aria-hidden="true">
-        <span class="seat seat--pak">Pak Odoy</span>
-        <span class="seat seat--bu">Bu Ance</span>
-      </div>
     </div>
   );
 }

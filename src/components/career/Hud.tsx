@@ -6,6 +6,9 @@ interface Props {
   age: number;
   date: string;
   stats: Stats;
+  /** Printed on the card's top strip, e.g. 'BCA Finance'. */
+  company: string;
+  role: string;
   /** One thin line while a mini-game runs. */
   compact?: boolean;
   badges?: number;
@@ -21,9 +24,15 @@ interface Float {
 }
 
 let floatKey = 0;
+/** Sheilla's portrait (sent by Gilang), cropped to 3:4. */
+export const PHOTO = `${import.meta.env.BASE_URL}ceceh.jpg`;
+const STICKER_TONES = ['yellow', 'violet', 'green', 'red'];
 
-/** Character card + in-game date + three bars. Shown in every phase from 2 on. */
-export function Hud({ age, date, stats, compact, badges = 0, subsidised = [], intro }: Props) {
+/**
+ * The HUD is Sheilla's employee card: the twin of the Kartu Tanda Ceceh in Phase 1.
+ * Same photo rule (red background, odd birth year), stickers slapped on the corner, bars printed below.
+ */
+export function Hud({ age, date, stats, company, role, compact, badges = 0, subsidised = [], intro }: Props) {
   const prev = useRef(stats);
   const prevAge = useRef(age);
   const [floats, setFloats] = useState<Float[]>([]);
@@ -51,28 +60,35 @@ export function Hud({ age, date, stats, compact, badges = 0, subsidised = [], in
   }, [age]);
 
   return (
-    <header class={`hud${compact ? ' hud--compact' : ''}${intro ? ' hud--intro' : ''}`}>
-      <div class="hud__row">
-        <div class="hud__who">
-          <span class="hud__avatar" aria-hidden="true">
-            S{badges > 0 && <span class="hud__badges">{badges}</span>}
-          </span>
-          <span class={`hud__name${ageBump ? ' is-bump' : ''}`}>{careerCopy.hud.name(age)}</span>
+    <header class={`idcard${compact ? ' idcard--compact' : ''}${intro ? ' idcard--intro' : ''}`}>
+      {!compact && (
+        <p class="idcard__strip">
+          <span>{company}</span>
+          <span>Kartu Karyawan</span>
+        </p>
+      )}
+      <div class="idcard__body">
+        <span class="idcard__photo" aria-hidden="true">
+          <img src={PHOTO} alt="" width={240} height={320} decoding="async" />
+        </span>
+        <div class="idcard__who">
+          <span class={`idcard__name${ageBump ? ' is-bump' : ''}`}>{careerCopy.hud.name(age)}</span>
+          {!compact && <span class="idcard__role">{role}</span>}
         </div>
-        <span class="hud__date">{date}</span>
+        <span class="idcard__date">{date}</span>
       </div>
       {!compact && (
-        <div class="hud__bars">
+        <div class="idcard__bars">
           {STATS.map((k) => (
-            <div class="hud__bar" key={k}>
-              <span class="hud__label">{careerCopy.hud.stat[k]}</span>
-              <span class={`hud__track hud__track--${k}`}>
-                <span class="hud__fill" style={{ width: `${stats[k]}%` }} />
+            <div class="idcard__bar" key={k}>
+              <span class="idcard__label">{careerCopy.hud.stat[k]}</span>
+              <span class={`idcard__track idcard__track--${k}`}>
+                <span class="idcard__fill" style={{ width: `${stats[k]}%` }} />
               </span>
               {floats
                 .filter((f) => f.stat === k)
                 .map((f) => (
-                  <span key={f.key} class={`hud__float${f.value < 0 ? ' is-neg' : ''}`}>
+                  <span key={f.key} class={`idcard__float${f.value < 0 ? ' is-neg' : ''}`}>
                     {f.value > 0 ? `+${f.value}` : f.value}
                   </span>
                 ))}
@@ -80,7 +96,14 @@ export function Hud({ age, date, stats, compact, badges = 0, subsidised = [], in
           ))}
         </div>
       )}
-      {!compact && subsidised.length > 0 && <p class="hud__floor scribble">{careerCopy.hud.floor[subsidised[0]]}</p>}
+      {badges > 0 && !compact && (
+        <span class="idcard__stickers" aria-label={`${badges} stiker`}>
+          {Array.from({ length: badges }, (_, i) => (
+            <span key={i} class={`idcard__sticker idcard__sticker--${STICKER_TONES[i % STICKER_TONES.length]}`} style={{ transform: `rotate(${(i % 2 ? 8 : -10) + i * 3}deg)` }} />
+          ))}
+        </span>
+      )}
+      {!compact && subsidised.length > 0 && <p class="idcard__floor scribble">{careerCopy.hud.floor[subsidised[0]]}</p>}
     </header>
   );
 }

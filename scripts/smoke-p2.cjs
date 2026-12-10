@@ -8,16 +8,18 @@ const out = process.argv[3] ?? 'shots';
 let n = 0;
 
 (async () => {
+  let page;
+  try {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: process.env.REDUCED ? 'reduce' : 'no-preference' });
-  const page = await ctx.newPage();
+  page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   const shot = async (name) => page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` });
   const sleep = (ms) => page.waitForTimeout(ms);
   const tapText = (t) => page.getByText(t, { exact: true }).first().tap({ force: true });
-  const hud = async () => (await page.locator('.hud__name').textContent()) + ' | ' + (await page.locator('.hud__date').textContent());
+  const hud = async () => (await page.locator('.idcard__name').textContent()) + ' | ' + (await page.locator('.idcard__date').textContent());
   // Steer into Gisong's chats / chase daun bawang until the lose screen shows.
   const loseOnPurpose = async (ch) => {
     for (let i = 0; i < 3000 && !(await page.locator('.lost').count()); i++) {
@@ -75,10 +77,10 @@ let n = 0;
   await shot('ch1-result');
 
   // Refresh on the result screen: must come back to the result, reward not doubled
-  const before = await page.locator('.hud__fill').evaluateAll((els) => els.map((e) => e.style.width));
+  const before = await page.locator('.idcard__fill').evaluateAll((els) => els.map((e) => e.style.width));
   await page.reload();
   await sleep(1200);
-  const after = await page.locator('.hud__fill').evaluateAll((els) => els.map((e) => e.style.width));
+  const after = await page.locator('.idcard__fill').evaluateAll((els) => els.map((e) => e.style.width));
   console.log('ch1 refresh on result:', (await page.locator('.result').count()) ? 'result' : 'NOT RESULT', JSON.stringify(before) === JSON.stringify(after) ? 'bars same' : `BARS CHANGED ${before} → ${after}`);
   await tapText('Lanjut');
 
@@ -102,7 +104,10 @@ let n = 0;
       await loseOnPurpose(ch);
       await until('.lost', 5000);
       if (f === 2) await shot(`${ch}-lost-easier`);
-      if (f < 3) await tapText('Coba lagi');
+      if (f < 3) {
+        await tapText('Coba lagi');
+        await page.locator('.lost').waitFor({ state: 'detached' });
+      }
       else {
         await shot(`${ch}-lost-skip`);
         await tapText('Skip aja, Cencih ikhlas');
@@ -187,4 +192,9 @@ let n = 0;
 
   console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no page errors');
   await browser.close();
+  } catch (e) {
+    if (page) await page.screenshot({ path: `${out}/FAIL.png` });
+    console.log('FAIL', e.message.split('\n')[0]);
+    process.exit(1);
+  }
 })();

@@ -32,7 +32,7 @@ Label tanggal dibikin kode dari data: `day` → "Senin, 14 Feb 2022", `month` �
 | `chapter.meta` | {date} · {age} th |
 | `chapter.next` | Lanjut |
 | `chapter.skipOpening` | tap buat skip |
-| `chapter.resultBadge` | Stiker baru! |
+| `chapter.resultBadge` | Stiker baru |
 | `chapter.resultAssisted` | (dibantu) |
 
 ## Shared · Kalah & retry
@@ -45,7 +45,7 @@ Label tanggal dibikin kode dari data: `day` → "Senin, 14 Feb 2022", `month` �
 | `lose.skip` | Skip aja, Cencih ikhlas |
 | `lose.skipConfirm` | Beneran? Stikernya tetap dapet kok, cuma ada tanda kecilnya. |
 | `lose.skipYes` | Skip |
-| `lose.skipNo` | Gak, aku bisa! |
+| `lose.skipNo` | Gak, aku bisa |
 
 ## Shared · Pause
 
@@ -113,10 +113,10 @@ Siapa yang ngomong yang mana itu tebakan gue. **Cek ke Gilang** sebelum build: k
 | Key | Teks |
 |---|---|
 | `ch1.jumbo` | KERJA DI PERTAMINA AJA ATUH |
-| `ch1.jumboHint` | Tap terus! |
+| `ch1.jumboHint` | Tap terus |
 | `ch1.jumboReply` | Iya, Bu… tapi ini udah keterima di BCA Finance, Bu |
 | `ch1.lose` | Wejangan jilid 2 dimulai |
-| `ch1.win` | Sampai kantor! |
+| `ch1.win` | Sampai kantor |
 | `ch1.result.joke` | Dibekelin nasi, wejangan, dan doa. Yang terakhir paling berat. |
 | `ch1.result.delta` | Kenyang +15 (dibekelin) · Mental +10 |
 | `ch1.badge` | Anak Kesayangan, Dianter Sampai Lobi |
@@ -146,14 +146,16 @@ Antivirus (naik level tiap 6 dtk):
 | Key | Level | Teks |
 |---|---|---|
 | `ch2.av.scan` | – | Memindai hati… |
-| `ch2.av.1` | kuning | ⚠️ Ancaman terdeteksi: Batu.Akik.Trojan |
-| `ch2.av.2` | kuning | ⚠️ Ancaman terdeteksi: Patungan.Parkir.Worm (ngitung sampai Rp500) |
-| `ch2.av.3` | oranye | ⚠️ Ancaman terdeteksi: Minta.Disetirin.exe |
+| `ch2.av.1` | kuning | Ancaman terdeteksi: Batu.Akik.Trojan |
+| `ch2.av.2` | kuning | Ancaman terdeteksi: Patungan.Parkir.Worm (ngitung sampai Rp500) |
+| `ch2.av.3` | oranye | Ancaman terdeteksi: Minta.Disetirin.exe |
 | `ch2.av.3.ask` | oranye | Yakin mau dibales? |
 | `ch2.av.3.yes` | oranye | ya |
 | `ch2.av.3.no` | oranye | TIDAK |
-| `ch2.av.4` | merah | ⚠️ Gigi depan terdeteksi dari radius 3 meter |
+| `ch2.av.4` | merah | Gigi depan terdeteksi dari radius 3 meter |
 | `ch2.av.4.sub` | merah | SISTEM HATI KRITIS · 4 red flag |
+
+Ikon peringatan digambar (segitiga SVG), bukan emoji.
 
 Tombol "ya" sengaja kecil banget dan di-tap gak ngapa-ngapain selain goyang. "TIDAK" nutup popup.
 
@@ -267,10 +269,10 @@ Di Sapta Taruna, "Skip" gak lanjut ke mana-mana: kartunya goyang dan tombol "Amb
 | `ch5.counter` | Pukulan {n}/8 |
 | `ch5.hit.1` | Mantap |
 | `ch5.hit.2` | Ih jago |
-| `ch5.hit.3` | Smash! |
+| `ch5.hit.3` | Smash |
 | `ch5.miss` | Meleset |
 | `ch5.lose` | Kok-nya nyangkut di net. Alasan klasik. |
-| `ch5.win` | Menang! Orang kantor minta rematch Sabtu depan. |
+| `ch5.win` | Menang. Orang kantor minta rematch Sabtu depan. |
 | `ch5.win.cencih` | Badminton > tenis meja. Udah, itu aja. |
 | `ch5.result.joke` | Besoknya Senin, betis masih protes |
 | `ch5.result.delta` | Mental +10 · Kenyang −10 (capek) |

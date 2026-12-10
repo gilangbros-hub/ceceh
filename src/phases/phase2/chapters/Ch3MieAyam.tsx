@@ -72,6 +72,27 @@ export function Topping({ kind }: { kind: Kind }) {
   }
 }
 
+/** The classic mie ayam bowl: white, blue rim, red rooster. Soup darkens with every kecap. */
+function RoosterBowl({ kecap }: { kecap: number }) {
+  const soup = `hsl(28 ${40 + kecap * 8}% ${62 - kecap * 7}%)`;
+  return (
+    <svg class="bowl__svg" viewBox="0 0 120 64" aria-hidden="true">
+      <ellipse cx="60" cy="10" rx="56" ry="8" fill={soup} stroke="#1B2A4A" stroke-width="3" />
+      <path d="M4 10c4 30 24 48 56 48s52-18 56-48" fill="#fff" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round" />
+      <path d="M8 16c6 4 98 4 104 0" fill="none" stroke="#2f6db5" stroke-width="2.5" />
+      <rect x="44" y="56" width="32" height="6" rx="2" fill="#fff" stroke="#1B2A4A" stroke-width="2.5" />
+      <g transform="translate(46 22)">
+        <path d="M6 16c0-8 6-12 12-10 3-4 8-3 9 1-4 0-5 3-4 6 1 6-4 10-10 10-4 0-7-3-7-7z" fill="#D62839" />
+        <path d="M18 4l2-4 2 3 2-3 1 4" fill="#D62839" />
+        <path d="M6 14c-5-2-7-8-4-12 1 4 3 6 6 7" fill="#2E9E6B" />
+        <path d="M13 26v4M17 26v4" stroke="#C98F00" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="22" cy="8" r="1" fill="#1B2A4A" />
+        <path d="M27 9l3 1-3 1" fill="#C98F00" />
+      </g>
+    </svg>
+  );
+}
+
 /** Ch3: slide the bowl; kecap & kerupuk in, daun bawang out. */
 export function Ch3MieAyam({ difficulty, paused, onWin, onLose }: GameProps) {
   const p = PARAMS[difficulty];
@@ -171,7 +192,7 @@ export function Ch3MieAyam({ difficulty, paused, onWin, onLose }: GameProps) {
         </span>
       ))}
       <div class="bowl" style={{ left: `${st.bowl * 100}%`, width: `${p.bowl * 100}%`, top: `${CATCH_Y * 100}%` }}>
-        <span class="bowl__soup" style={{ background: `hsl(28 ${40 + st.kecap * 8}% ${62 - st.kecap * 7}%)` }} />
+        <RoosterBowl kecap={st.kecap} />
       </div>
       {miss && (
         <p key={miss.n} class="scribble miss-note">

@@ -4,7 +4,7 @@ import { sfx } from '../core/audio';
 
 interface Props {
   text: string;
-  tone?: 'red' | 'violet' | 'grey' | 'green';
+  tone?: 'red' | 'violet' | 'grey' | 'green' | 'yellow';
   rotate?: number;
   size?: 'm' | 'l' | 'xl';
   silent?: boolean;

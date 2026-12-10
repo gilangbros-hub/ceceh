@@ -19,22 +19,37 @@
   justify-content: center;
 }
 
-/* ---------- HUD ---------- */
-.hud {
-  background: var(--paper);
-  border-radius: 12px;
-  padding: 12px 16px;
-  box-shadow: 0 1px 0 #b9ccd6, 0 12px 24px -16px rgba(27, 42, 74, 0.35);
+/* ---------- HUD: Kartu Karyawan ---------- */
+.idcard {
+  position: relative;
   display: grid;
   gap: 8px;
+  padding: 0 12px 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 1px 0 #b9ccd6, 0 12px 24px -16px rgba(27, 42, 74, 0.35);
+}
+
+/* faint security print, same family as the Kartu Tanda Ceceh */
+.idcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 100% 0%, transparent 0 9px, rgba(74, 59, 156, 0.05) 9px 10px);
+  pointer-events: none;
+}
+
+.idcard > * {
+  position: relative;
 }
 
 /* First appearance only (Phase 2 intro): drop in, bars fill from zero. */
-.hud--intro {
+.idcard--intro {
   animation: hud-in 0.5s ease-out;
 }
 
-.hud--intro .hud__fill {
+.idcard--intro .idcard__fill {
   animation: fill-in 1.2s ease-out 0.4s backwards;
 }
 
@@ -42,108 +57,124 @@
   from { transform: translateY(-24px); opacity: 0; }
 }
 
-.hud--compact {
+@keyframes fill-in {
+  from { width: 0; }
+}
+
+.idcard--compact {
   padding: 8px 12px;
   gap: 0;
 }
 
-.hud__row {
+.idcard__strip {
   display: flex;
   justify-content: space-between;
+  margin: 0 -12px;
+  padding: 4px 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.idcard__strip span + span {
+  color: #b8c4d6;
+  font-weight: 400;
+}
+
+.idcard__body {
+  display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.hud__who {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* red frame: born 1999, odd year, same rule as the KTP photo. Shows if the image fails. */
+.idcard__photo {
+  flex: none;
+  width: 40px;
+  height: 52px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #c8414b;
 }
 
-.hud__avatar {
-  position: relative;
+.idcard__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.idcard--compact .idcard__photo {
+  width: 20px;
+  height: 26px;
+}
+
+.idcard__who {
+  flex: 1;
   display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--violet);
-  color: #fff;
-  font-weight: 600;
-  font-size: 15px;
+  min-width: 0;
 }
 
-.hud--compact .hud__avatar {
-  width: 24px;
-  height: 24px;
-  font-size: 13px;
-}
-
-.hud__badges {
-  position: absolute;
-  right: -6px;
-  bottom: -4px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: var(--yellow);
-  color: var(--ink);
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center;
-  font-weight: 600;
-}
-
-.hud__name {
+.idcard__name {
+  justify-self: start;
+  white-space: nowrap;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  display: inline-block;
 }
 
-.hud__name.is-bump {
+.idcard__name.is-bump {
   animation: age-bump 0.8s ease-out;
 }
 
 @keyframes age-bump {
-  30% { transform: scale(1.25); color: var(--violet); }
+  30% { transform: scale(1.2); color: var(--violet); }
 }
 
-.hud__date {
+.idcard__role {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.idcard__date {
   padding: 4px 8px;
   border-radius: 8px;
   background: var(--desk);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.hud__bars {
+.idcard__bars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 
-.hud__bar {
+.idcard__bar {
   position: relative;
   display: grid;
   gap: 4px;
 }
 
-.hud__label {
+.idcard__label {
   font-size: 12px;
   color: var(--ink-2);
   font-weight: 600;
 }
 
-.hud__track {
+.idcard__track {
   height: 8px;
   border-radius: 4px;
   background: #e8eef2;
   overflow: hidden;
 }
 
-.hud__fill {
+.idcard__fill {
   display: block;
   height: 100%;
   border-radius: 4px;
@@ -151,15 +182,11 @@
   transition: width 0.6s ease-out;
 }
 
-@keyframes fill-in {
-  from { width: 0; }
-}
+.idcard__track--full { --c: var(--yellow-edge); }
+.idcard__track--money { --c: var(--green); }
+.idcard__track--mental { --c: var(--violet); }
 
-.hud__track--full { --c: var(--yellow-edge); }
-.hud__track--money { --c: var(--green); }
-.hud__track--mental { --c: var(--violet); }
-
-.hud__float {
+.idcard__float {
   position: absolute;
   right: 0;
   top: -4px;
@@ -169,7 +196,7 @@
   animation: float-up 1.5s ease-out forwards;
 }
 
-.hud__float.is-neg {
+.idcard__float.is-neg {
   color: var(--red);
 }
 
@@ -177,7 +204,53 @@
   to { transform: translateY(-16px); opacity: 0; }
 }
 
-.hud__floor {
+/* stickers slapped on the card's top corner, one per chapter won */
+.idcard__stickers {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  display: flex;
+  pointer-events: none;
+}
+
+.idcard__sticker {
+  width: 16px;
+  height: 12px;
+  margin-left: -4px;
+  border-radius: 4px;
+  border: 1.5px solid #fff;
+  background: var(--c);
+  box-shadow: 0 1px 2px rgba(27, 42, 74, 0.3);
+  animation: sticker-plok 0.3s ease-out;
+}
+
+.idcard__sticker--yellow { --c: var(--yellow); }
+.idcard__sticker--violet { --c: var(--violet); }
+.idcard__sticker--green { --c: var(--green); }
+.idcard__sticker--red { --c: var(--red); }
+
+@keyframes sticker-plok {
+  from { transform: scale(1.8); opacity: 0; }
+}
+
+/* iPhone SE and other 320px screens: name, role and full date on one row */
+@media (max-width: 360px) {
+  .idcard__name {
+    font-size: 15px;
+  }
+
+  .idcard__photo {
+    width: 32px;
+    height: 42px;
+  }
+
+  .idcard__date {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+
+.idcard__floor {
   font-size: 16px;
 }
 
@@ -224,6 +297,17 @@
   border: 3px solid var(--ink);
   background: var(--yellow);
   animation: tap-hint 0.9s ease-in-out 3;
+}
+
+/* fingertip in the middle of the tap target */
+.howto__hand::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 15px auto 0;
+  border-radius: 50%;
+  background: var(--ink);
 }
 
 @keyframes tap-hint {
@@ -358,38 +442,29 @@
 .levelup {
   position: relative;
   flex: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   border-radius: 12px;
-  overflow: hidden;
+  /* small phones (iPhone SE): scroll instead of clipping the Lanjut button */
+  overflow-y: auto;
   background: #121c33;
   color: #fff;
   text-align: center;
 }
 
-.levelup__beam {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 160px;
-  transform: translateX(-50%);
-  transform-origin: top;
-  background: linear-gradient(to bottom, rgba(255, 197, 61, 0.45), rgba(255, 197, 61, 0));
-}
-
 .levelup__body {
   position: relative;
+  /* centred when it fits, starts at the top and scrolls when it doesn't */
+  margin: auto 0;
   display: grid;
   justify-items: center;
   gap: 12px;
   padding: 24px;
 }
 
-.levelup__title {
-  font: 800 44px/1 var(--doc);
-  color: var(--yellow);
-  letter-spacing: 0.02em;
+/* the stamp has to fit a 320px-wide iPhone SE */
+.levelup .stamp {
+  font-size: clamp(32px, 11vw, 50px);
 }
 
 .levelup__age {
@@ -460,7 +535,6 @@
   height: 18px;
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   background: var(--yellow);
-  box-shadow: 0 0 12px var(--yellow);
   animation: flicker 0.4s ease-in-out 6 alternate;
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { FunctionComponent, VNode } from 'preact';
 import { careerCopy } from './copy';
 import { difficultyFor, type GameProps } from './useLoop';
@@ -50,7 +50,8 @@ export function ChapterShell(p: Props) {
   const busy = useRef(false);
   const canLose = p.canLose ?? true;
 
-  useEffect(() => p.onPlaying(state === 'playing'), [state]);
+  // Layout effect: the HUD changes size with this, so it must happen before paint or the result screen jumps.
+  useLayoutEffect(() => p.onPlaying(state === 'playing'), [state]);
   useEffect(() => () => p.onPlaying(false), []);
 
   // title card: 2 s, or tap

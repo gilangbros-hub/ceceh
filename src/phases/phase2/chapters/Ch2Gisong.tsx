@@ -35,6 +35,30 @@ export function GisongIcon() {
   );
 }
 
+/** Drawn warning sign (no emoji). */
+function WarnIcon() {
+  return (
+    <svg class="warn-icon" viewBox="0 0 20 18" aria-hidden="true">
+      <path d="M10 1.5L19 16.5H1z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M10 6.5v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+      <circle cx="10" cy="13.8" r="1.1" fill="#fff" />
+    </svg>
+  );
+}
+
+/** Sheilla seen from above, dressed like her photo: auburn hair, blue cardigan with yellow flowers. */
+function SheillaTop() {
+  return (
+    <svg class="runner__svg" viewBox="0 0 48 48" aria-hidden="true">
+      <ellipse cx="24" cy="30" rx="20" ry="12" fill="#6f93d9" />
+      <circle cx="12" cy="30" r="2.4" fill="#e6c46a" />
+      <circle cx="36" cy="31" r="2.4" fill="#e6c46a" />
+      <path d="M12 24c0-9 6-14 12-14s12 5 12 14c0 6-3 10-4 12H16c-1-2-4-6-4-12z" fill="#7a3e22" />
+      <path d="M17 17q7-6 14 0" fill="none" stroke="#9a5634" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  );
+}
+
 /** Ch2: lane runner. Dodge Gisong's chats while the antivirus panics harder and harder. */
 export function Ch2Gisong({ difficulty, paused, onWin, onLose }: GameProps) {
   const p = PARAMS[difficulty];
@@ -108,8 +132,14 @@ export function Ch2Gisong({ difficulty, paused, onWin, onLose }: GameProps) {
   return (
     <div class={`arena arena--road${st.level >= 4 ? ' is-critical' : ''}`} ref={arena} onPointerDown={steer}>
       <div class={`av av--${av?.level ?? 'scan'}`}>
-        <span class="av__file">{c.file}</span>
-        <span class="av__text">{av?.text ?? c.scan}</span>
+        <span class="av__bar">
+          <span>Antivirus Hati</span>
+          <span class="av__file">{c.file}</span>
+        </span>
+        <span class="av__text">
+          {av && <WarnIcon />}
+          {av?.text ?? c.scan}
+        </span>
         {av?.sub && <span class="av__sub">{av.sub}</span>}
       </div>
       {Array.from({ length: p.lanes - 1 }, (_, i) => (
@@ -121,15 +151,18 @@ export function Ch2Gisong({ difficulty, paused, onWin, onLose }: GameProps) {
           <span>{o.text}</span>
         </div>
       ))}
-      <div class={`runner${st.t < st.safeUntil ? ' is-hit' : ''}`} style={{ left: `${st.lane * lw + lw / 2}%`, top: `${PLAYER_Y * 100}%` }}>
-        S
+      {/* the track is as wide as the arena, so translateX(%) moves by arena width: no layout animation */}
+      <div class="runner-track" style={{ transform: `translateX(${st.lane * lw + lw / 2}%)` }}>
+        <div class={`runner${st.t < st.safeUntil ? ' is-hit' : ''}`} style={{ top: `${PLAYER_Y * 100}%` }}>
+          <SheillaTop />
+        </div>
       </div>
       {hitFloat > 0 && (
         <span key={hitFloat} class="hit-float">
           {c.hit}
         </span>
       )}
-      <div class="ch2__lives" aria-label={`${p.hits - st.hits} nyawa`}>
+      <div class="lives ch2__lives" aria-label={`${p.hits - st.hits} nyawa`}>
         {Array.from({ length: p.hits }, (_, i) => (
           <span key={i} class={i < p.hits - st.hits ? 'is-on' : ''} />
         ))}

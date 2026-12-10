@@ -5,6 +5,7 @@ import { Stamp } from '../../../ui/Stamp';
 import { sfx } from '../../../core/audio';
 import { shake } from '../../../core/motion';
 import { celebrate } from '../../../core/confetti';
+import { Angkot, Car, KostRoom } from './KostRoom';
 
 const c = copy.ch4;
 // Map positions in %, purely illustrative. Start = BCA Finance, Lebak Bulus.
@@ -93,6 +94,7 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
 
   return (
     <div class="arena arena--map">
+      <span class={`rain rain--${pin}`} aria-hidden="true" />
       <p class="scribble map__intro">{c.intro}</p>
       <span class="map__weather">{c.weather[pin]}</span>
       <svg class="map__roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -116,8 +118,9 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
           <span class="pin__label">{c.kosts[i].area}</span>
         </button>
       ))}
-      <span class={`vehicle vehicle--${kost.ride}${stuck ? ' is-stuck' : ''}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }} aria-hidden="true">
-        {kost.ride === 'angkot' ? 'ANGKOT' : ''}
+      {/* full-size layer moved with translate(%), so the ride animates transform, not left/top */}
+      <span class="vehicle-track" style={{ transform: `translate(${pos.x}%, ${pos.y}%)` }} aria-hidden="true">
+        <span class={`vehicle${stuck ? ' is-stuck' : ''}`}>{kost.ride === 'angkot' ? <Angkot /> : <Car />}</span>
       </span>
       {view === 'travel' && (
         <p class="travel-note">{kost.ride === 'angkot' ? c.angkot.wait : stuck ? c.car.stuck : ''}</p>
@@ -126,10 +129,7 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
 
       {(view === 'card' || view === 'verdict') && (
         <div class="kost-card" ref={card}>
-          <div class="kost-card__photo" aria-hidden="true">
-            <span class="kost-card__window" />
-            <span class="kost-card__bed" />
-          </div>
+          <KostRoom i={pin} />
           <p class="kost-card__name">{kost.name}</p>
           <p class="kost-card__price">{kost.price}</p>
           <p class="kost-card__perks">{kost.perks.join(' · ')}</p>
@@ -168,6 +168,7 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
 
       {view === 'found' && (
         <div class="kost-card kost-card--found">
+          <KostRoom i={pin} />
           <Stamp text={c.found} tone="green" size="m" rotate={-5} />
           <p class="kost-card__name">{kost.name}</p>
           <p class="kost-card__note">{kost.note}</p>

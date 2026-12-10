@@ -136,11 +136,14 @@
   box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 5px var(--c);
   opacity: 0.92;
   white-space: nowrap;
+  /* it lands from 2.4x scale: never let it swallow a tap meant for the button under it */
+  pointer-events: none;
 }
 
 .stamp--violet { --c: var(--violet); }
 .stamp--grey { --c: #7b8796; }
 .stamp--green { --c: var(--green); }
+.stamp--yellow { --c: var(--yellow); }
 .stamp--m { font-size: 20px; border-width: 3px; }
 .stamp--xl { font-size: 50px; border-width: 5px; }
 

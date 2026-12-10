@@ -5,6 +5,7 @@ import { Button3D } from '../../ui/Button3D';
 import { reducedMotion } from '../../core/motion';
 import { sfx } from '../../core/audio';
 import { celebrate } from '../../core/confetti';
+import { Stamp } from '../../ui/Stamp';
 
 interface Props {
   age: number;
@@ -25,8 +26,7 @@ export function LevelUp({ age, bonus, onReward, onDone }: Props) {
     if (reducedMotion() || !root.current) return;
     const q = gsap.utils.selector(root.current);
     const tl = gsap.timeline();
-    tl.from(q('.levelup__beam'), { scaleY: 0, duration: 0.5, ease: 'power3.out' })
-      .from(q('.levelup__title'), { y: 30, opacity: 0, duration: 0.4, ease: 'power3.out' }, '-=0.2')
+    tl.add(() => {}, 0.5)
       .add(() => {
         setShownAge(age);
         sfx.ding();
@@ -46,9 +46,8 @@ export function LevelUp({ age, bonus, onReward, onDone }: Props) {
 
   return (
     <div class="levelup" ref={root}>
-      <div class="levelup__beam" aria-hidden="true" />
       <div class="levelup__body">
-        <p class="levelup__title">{careerCopy.levelUp.title}</p>
+        <Stamp text={careerCopy.levelUp.title} tone="yellow" size="xl" rotate={-6} />
         <p class="levelup__age">
           {careerCopy.levelUp.age(shownAge)}
         </p>
