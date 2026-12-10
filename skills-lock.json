@@ -28,6 +28,13 @@
       "source": "uizze/uizze",
       "sourceType": "github"
     },
+    "ui-ux-pro-max": {
+      "commit": "7a2be2524d438f1b9518172cdefcafde63d8ef9a",
+      "computedHash": "8f5a8f23ba055c8e8b8eb3a01d4e8104c24541a1ddd0513421ad4894e65c6dcf",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "uizze-ui": {
       "commit": "63e3b0903250dcbefbd13dbcd212afadafc52850",
       "computedHash": "f06dec4c69d265bd48487594cb5e663d5f5c0ea7bc96d568d82adcf6f6ed2bef",
