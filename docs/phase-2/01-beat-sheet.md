@@ -1,28 +1,30 @@
 # Phase 2 · Era BCA Finance · Beat Sheet
 
-Checkpoint 1 dari 5. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[GILANG]** butuh fakta dari lo sebelum copy deck.
+Checkpoint 1 dari 5, revisi 2 (sudah diisi jawaban Gilang). Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue atas izin Gilang, bukan fakta.
 
 ## Fakta & timeline
 
 Semua umur dihitung lewat satu fungsi, `getAge(tanggal)`, dengan tanggal lahir 5 Januari 1999. Gak ada angka umur yang ditulis manual, termasuk angka 28 di Phase 1 (nanti di-refactor saat build).
 
-| Kejadian | Tanggal in-game | Umur (getAge) | Status |
-|---|---|---|---|
-| Lamar ke BCA Finance (Phase 1) | Selasa, 5 Oktober 2021 | 22 | pasti |
-| Offering | akhir Oktober 2021 | 22 | pasti |
-| Ch1 · Hari pertama | November 2021 | 22 | bulan pasti, tanggal **[GILANG]** |
-| Ch2 · Ketemu mantan | Desember 2021 (usulan) | 22 | **[GILANG]** |
-| Ch3 · Mie ayam | Desember 2021 (usulan) | 22 | **[GILANG]** |
-| Interlude · Level up 23 | Rabu, 5 Januari 2022 | 23 | pasti |
-| Ch4 · Nyari kost | Februari 2022 (usulan) | 23 | **[GILANG]** |
-| Interlude · Level up 24 | Kamis, 5 Januari 2023 | 24 | cuma kalau pindah ke BAF setelah tanggal ini |
-| Ch5 · Badminton | **[GILANG]** | 23 atau 24 | ikut tanggalnya |
-| Rapor · Keluar dari BCA Finance | **[GILANG]** bulan & tahun pindah ke BAF | 23 atau 24 | |
+| Kejadian | Tanggal in-game | Tampil di HUD | Umur (getAge) | Sumber |
+|---|---|---|---|---|
+| Lamar ke BCA Finance (Phase 1) | 2021-10-05 | Selasa, 5 Okt 2021 | 22 | fakta |
+| Ch1 · Hari pertama | 2021-11-01 | Nov 2021 | 22 | bulan fakta, hari belum pasti |
+| Ch2 · Ketemu mantan | 2021-12-17 | Des 2021 | 22 | [KARANG] |
+| Ch3 · Mie ayam | 2021-12-30 | Akhir Des 2021 | 22 | [KARANG] |
+| Interlude · Level up 23 | 2022-01-05 | Rabu, 5 Jan 2022 | 23 | fakta |
+| Ch4 · Nyari kost | 2022-04-11 | Ramadan 2022 | 23 | [KARANG] |
+| Ch5 · Badminton | 2022-09-24 | Sep 2022 | 23 | [KARANG] |
+| Rapor · Pindah ke BAF | 2022-12-01 | Des 2022 | 23 | bulan fakta |
+
+**Konsekuensi pindah Desember 2022:**
+- Level up 24 **gak terjadi di Phase 2**. Sheilla keluar dari BCA Finance masih 23. Level up 24 (5 Januari 2023) jadi momen pertama di Phase 3, pas dia udah di BAF. Malah lebih manis: ultah pertamanya di kantor tempat kalian ketemu.
+- Rapor nampilin "Umur masuk 22 → keluar 23".
 
 **Aturan tanggal:**
-- Tiap chapter disimpan dengan tanggal lengkap (ISO) buat dihitung `getAge`. Kalau harinya belum pasti, HUD cuma nampilin bulan dan tahun ("Nov 2021"), gak pernah ngarang hari.
-- Chapter gak boleh ditaruh di 1–4 Januari kalau harinya gak pasti, karena "Januari 2022" bisa berarti 22 atau 23 tahun. Validator di build bakal nolak data chapter yang ambigu kayak gini.
-- Urutan tanggal chapter harus naik. Level up muncul otomatis kalau tanggal chapter berikutnya ngelewatin 5 Januari, bukan ditaruh manual.
+- Tiap chapter disimpan dengan tanggal lengkap (ISO) buat dihitung `getAge`. Kalau harinya gak pasti, HUD cuma nampilin bulan dan tahun, gak pernah ngarang hari.
+- Chapter gak boleh ditaruh di 1–4 Januari kalau harinya gak pasti, karena "Januari" bisa berarti dua umur berbeda. Validator di build bakal nolak data chapter yang ambigu.
+- Urutan tanggal chapter harus naik. Level up muncul otomatis kalau tanggal chapter berikutnya ngelewatin 5 Januari, bukan ditaruh manual. Dengan timeline di atas, cuma level up 23 yang muncul.
 
 ## Sistem lintas chapter
 
@@ -49,7 +51,7 @@ Tiap chapter yang menang dapat 1 stiker. Stiker nempel di kartu karakter HUD den
 
 - Kalah = layar lucu + tombol "Coba lagi". Bar gak di-reset.
 - Kalah 2x di chapter yang sama → difficulty turun satu tingkat + coretan Cencih ("Udah Cencih gampangin, jangan bilang siapa-siapa").
-- **Usulan tambahan:** kalah 3x → muncul tombol kecil "Skip aja, Cencih ikhlas". Ini jaring pengaman buat kriteria blind playtest "selesai tanpa dibantu". Badge tetap dapat, tapi versi "(dibantu)".
+- Kalah 3x → muncul tombol kecil "Skip aja, Cencih ikhlas". Jaring pengaman buat blind playtest. Badge tetap dapat, tapi versi "(dibantu)".
 
 ### Pola tiap chapter
 
@@ -70,104 +72,120 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan.
 - **Target reaksi:** "oh, ini jadi game beneran".
 - **Durasi:** 4 dtk.
 
-### Ch1 · Hari Pertama, Dianter Pak Odoy & Bu Ance 🟡
+### Ch1 · Hari Pertama, Dianter Pak Odoy & Bu Ance 🟢
 
-**[GILANG]** Pak Odoy & Bu Ance itu siapa buat Sheilla, dan 3–5 wejangan khas mereka (versi asli lebih lucu dari karangan gue).
+Pak Odoy & Bu Ance = bapak & ibunya Sheilla.
 
 - **Tanggal & umur:** Nov 2021 · 22 th.
-- **Opening sinematik (6 dtk, bisa di-tap buat skip):** tampak samping mobil jalan, Lebak Bulus di papan jalan, dua siluet di kursi depan. Gak ada wajah, cuma bentuk.
+- **Opening sinematik (6 dtk, bisa di-tap buat skip):** tampak samping mobil jalan, papan jalan "Lebak Bulus", dua siluet di kursi depan. Gak ada wajah, cuma bentuk.
 - **Mekanik: "Iya-iyain Wejangan".** Gelembung wejangan muncul dari kursi depan dan naik pelan. Tap gelembung = jawab "Iya, Pak" / "Iya, Bu" → gelembung pecah. Progress bar = jalan menuju kantor. Sampai kantor = menang.
+- **Isi gelembung (asli dari Gilang):**
+  - "Sehat-sehat yah"
+  - "Sok atuh"
+  - "Jangan isi pertamax atuh"
+  - "Kerja di Pertamina aja atuh"
+  - Gelembung yang sama boleh muncul berulang. Sengaja: wejangan orang tua emang diulang-ulang, itu bagian leluconnya. Gelembung ke-3 dan seterusnya dari jenis yang sama dikasih label kecil "(diulang)".
+- **Puncak:** di 5 dtk terakhir muncul satu gelembung jumbo "Kerja di Pertamina aja atuh" yang butuh 3 tap. Pecah → jawaban Sheilla: "Iya, Bu… tapi ini udah keterima di BCA Finance, Bu".
 - **Instruksi:** "Tap wejangannya sebelum numpuk".
 - **Kalah:** 5 gelembung numpuk di atas → "Wejangan jilid 2 dimulai" → coba lagi.
-- **Difficulty turun:** gelembung muncul lebih jarang dan naik lebih lambat.
-- **Kenapa bukan "masukin barang ke tas":** yang jadi inti chapter ini Pak Odoy & Bu Ance, bukan isi tas. Satu mekanik aja biar gak lewat 60 dtk.
-- **Hasil:** Mental +10, Kenyang +15 ("dibekelin"). Stiker: **[GILANG]** tergantung siapa mereka (contoh kalau orang tua: "Anak Kesayangan, Dianter Sampai Lobi").
-- **Target reaksi:** hangat + senyum, ngerasa diledek tapi disayang.
+- **Difficulty turun:** gelembung muncul lebih jarang dan naik lebih lambat; gelembung jumbo jadi 1 tap.
+- **Hasil:** Mental +10, Kenyang +15 ("dibekelin"). Stiker: "Anak Kesayangan, Dianter Sampai Lobi".
+- **Target reaksi:** ketawa karena kenal banget suaranya, terus hangat.
 - **Durasi:** 45–60 dtk.
 
 ### Ch2 · Ketemu Mantan 🔴
 
-**[GILANG]** Kejadian aslinya apa: ketemu di mana, kira-kira kapan, dan Sheilla tahu gak kalau lo bakal masukin ini.
+Fakta dari Gilang: mantannya ngedeketin lagi, red flag total. Ciri yang dikasih: suka batu akik, suka tenis meja, perhitungan, gak bisa nyetir jadi minta disetirin, tonggos, plus namanya.
 
-- **Tanggal & umur:** usulan Des 2021 · 22 th.
-- **Aturan keras:**
-  - Gak ada nama, foto, inisial, ciri fisik, pekerjaan, atau agama mantan di layar mana pun. Dia cuma muncul sebagai file `mantan.exe`.
-  - Gak ada kata "agama" atau simbol agama apa pun.
-  - Yang diledek: keadaannya (sistem panik berlebihan) dan Cencih yang cemburu dari masa depan. Bukan Sheilla, bukan mantannya.
-- **Mekanik: "Lari dari mantan.exe".** Mini endless-runner 3 jalur. Sheilla jalan terus ke atas layar; tap sisi kiri/kanan layar buat pindah jalur. Yang harus dihindari: popup bertuliskan "mantan.exe", "Pesan baru: 'hai'", "Story kamu dilihat", "Ngopi yuk?". Tap, bukan swipe, karena swipe di Safari sering ketuker sama scroll dan back.
-- **Sistem makin lebay:** tiap 8 dtk, overlay warning naik level: kuning "Peringatan: mantan.exe terdeteksi" → oranye + sirene "Yakin mau lanjut?" dengan tombol "Ya" super kecil → merah "SISTEM HATI KRITIS" (cuma visual, gak bisa di-tap, gak ngehalangin jalur).
+**Keputusan gue (rekomendasi, lo yang final):**
+- **Pakai** kebiasaannya: batu akik, tenis meja, perhitungan, minta disetirin. Ini red flag perilaku, lucu, dan gak nyerang badan orang.
+- **Buang** "tonggos" dan **buang nama aslinya**. Alasannya brief lo sendiri ("gak pakai nama, foto, atau ciri fisik") dan kriteria "bikin ketawa bukan canggung". Ngeledek fisik itu yang paling gampang bikin Sheilla meringis, bukan ketawa. Plus game ini nanti ada di link publik.
+- Di layar dia cuma muncul sebagai file `mantan.exe`.
+- Baris "versi tidak kompatibel" **dibuang**, digantiin daftar red flag di bawah yang lebih lucu dan gak nyenggol agama sama sekali.
+
+- **Tanggal & umur:** Des 2021 · 22 th.
+- **Mekanik: "Lari dari mantan.exe".** Mini endless-runner 3 jalur. Sheilla jalan terus ke atas layar; tap sisi kiri/kanan layar buat pindah jalur. Tap, bukan swipe, karena swipe di Safari sering ketuker sama scroll dan back.
+- **Rintangan (popup yang harus dihindari):**
+  - "Pesan baru: 'hai'"
+  - "Ngopi yuk? (bayar masing-masing)"
+  - "Mau liat koleksi akik aku gak?"
+  - "Main tenis meja yuk" (nyambung ke Ch5: Sheilla tim badminton)
+  - "Jemput aku dong, kamu yang nyetir"
+- **Sistem makin lebay (antivirus scan berjalan di atas layar):** tiap 6 dtk, satu ancaman baru terdeteksi dan warning naik level:
+  1. Kuning: "⚠️ Ancaman terdeteksi: Batu.Akik.Trojan"
+  2. Kuning: "⚠️ Ancaman terdeteksi: Patungan.Parkir.Worm (ngitung sampai Rp500)"
+  3. Oranye + sirene: "⚠️ Ancaman terdeteksi: Minta.Disetirin.exe" + popup "Yakin mau lanjut?" dengan tombol "Ya" super kecil dan "TIDAK" super besar
+  4. Merah: "SISTEM HATI KRITIS · 4 red flag ditemukan" (cuma visual, gak ngehalangin jalur)
 - **Kena popup:** layar goyang + Mental −5. Kena 3x = kalah: "Sistem crash. Restart hati…".
 - **Difficulty turun:** jalur jadi 2, popup lebih jarang.
-- **Menang (25 dtk bertahan):** layar biru antivirus "Firewall Hati Aktif". Coretan Cencih: "Antivirus ini dipasang dari masa depan oleh: Cencih".
-- **Usulan metafora:** di layar menang ada keterangan kecil "Alasan diblokir: versi tidak kompatibel". Ini nyinggung situasinya tanpa nyebut apa-apa. **[GILANG]** Pakai atau buang? Kalau ragu, buang. Lelucon tanpa baris itu tetap jalan.
+- **Menang (25 dtk bertahan):** layar biru antivirus "Firewall Hati Aktif · 4 ancaman dikarantina". Coretan Cencih: "Antivirus ini dipasang dari masa depan oleh: Cencih (bisa nyetir, gak koleksi akik)".
 - **Hasil:** Mental +15. Stiker: "Firewall Hati Aktif".
-- **Target reaksi:** ngakak di eskalasi warning-nya, terus "ih Cencih cemburu" di akhir. Jangan sampai canggung.
+- **Target reaksi:** ngakak di daftar ancamannya karena spesifik banget, terus "ih Cencih cemburu" di akhir.
 - **Durasi:** 45–60 dtk.
-- **Cadangan:** kalau lo baca ini dan merasa ragu, chapter ini paling aman dipotong (lihat prioritas di bawah).
+- **Cadangan:** masih chapter paling aman dipotong kalau pas playtest kerasa canggung.
 
 ### Ch3 · Mie Ayam Depan BCA Finance 🟢
 
-**[GILANG]** Nama warung (kalau ada), pesanan favoritnya, topping yang dia gak suka, harga kira-kira di 2021.
-
-- **Tanggal & umur:** usulan Des 2021 · 22 th.
-- **Mekanik: "Tangkap topping".** Kartu pesanan di atas layar ("Mie ayam + bakso, sambel 2, no sayur" sebagai placeholder). Topping jatuh dari atas; geser mangkok kiri-kanan pakai jari. Tangkap yang ada di pesanan, hindari yang gak.
-- **Instruksi:** "Geser mangkok, tangkap yang dipesan".
-- **Menang:** pesanan lengkap (misal 8 topping benar). Salah tangkap = topping nyemplung + coretan ("Sayurnya diumpetin ke pinggir aja").
-- **Kalah:** 4 salah tangkap → "Pesanan ketuker sama meja sebelah" → coba lagi.
-- **Difficulty turun:** jatuhnya lebih pelan, topping salah lebih jarang.
-- **Hasil:** Kenyang +30, Saldo −10 (muncul "−Rp[harga]"). Stiker: "Langganan Tetap Mie Ayam" (atau nama warungnya).
-- **Target reaksi:** "ih bener itu pesenan aku", ketawa liat topping yang dibenci.
+- **Tanggal & umur:** akhir Des 2021 · 22 th.
+- **Nama warung:** gak ada, pakai "Mie Ayam Depan Kantor".
+- **Mekanik: "Tangkap topping".** Kartu pesanan di atas layar: "Mie ayam. Kecap banyakin. Kerupuk banyakin. JANGAN daun bawang." Topping jatuh dari atas; geser mangkok kiri-kanan pakai jari.
+  - Tangkap: botol kecap, kerupuk.
+  - Hindari: daun bawang.
+  - Hiasan netral (gak ngaruh): ayam, sawi, pangsit, biar layar gak sepi.
+- **Instruksi:** "Geser mangkok. Kecap & kerupuk masuk, daun bawang jangan".
+- **Menang:** meteran "kecap" dan "kerupuk" dua-duanya penuh (masing-masing 5).
+- **Salah tangkap daun bawang:** daun bawang nyemplung + coretan Cencih bergiliran: "Sayurnya diumpetin ke pinggir aja", "Bilang aja itu rumput laut".
+- **Kalah:** 4 daun bawang masuk → "Mangkoknya udah jadi taman" → coba lagi.
+- **Difficulty turun:** jatuhnya lebih pelan, daun bawang lebih jarang, mangkok lebih lebar.
+- **Hasil:** Kenyang +30, Saldo −10 (muncul "−Rp15.000" [KARANG]). Stiker: "Kecap Lover, Daun Bawang Hater".
+- **Target reaksi:** "ih bener itu pesenan aku", ketawa liat daun bawang dikejar-kejar.
 - **Durasi:** 40–60 dtk.
 
 ### Interlude · LEVEL UP 23 🟢
 
-- **Trigger:** otomatis saat chapter berikutnya bertanggal setelah 5 Januari 2022.
+- **Trigger:** otomatis karena Ch4 bertanggal setelah 5 Januari 2022.
 - **Copy:** "LEVEL UP!" → "Sheilla sekarang 23" → bonus.
-- **Animasi:** layar gelap, kolom cahaya ala RPG, angka umur di HUD muter 22 → 23 (dari `getAge`), kue kecil dengan lilin. Tap kue = tiup lilin (gak pakai mikrofon). Lalu bonus: bar Mental ngisi penuh.
+- **Animasi:** layar gelap, kolom cahaya ala RPG, angka umur di HUD muter 22 → 23 (dari `getAge`), kue kecil dengan lilin. Tap kue = tiup lilin (gak pakai mikrofon). Lalu bar Mental ngisi penuh.
 - **Bonus:** Mental 100.
 - **Target reaksi:** senyum, ini momen manis di tengah ledekan.
 - **Durasi:** 8–10 dtk. Reduced motion: angka langsung ganti, kue tanpa animasi api.
-- **Komponen shared:** interlude yang sama dipakai buat 24 (kalau timeline lewat 5 Januari 2023) dan di phase berikutnya (25, 26, 27, 28). Angka dan bonus diisi dari data, bukan ditulis manual.
+- **Komponen shared:** interlude yang sama dipakai di Phase 3 dst (24, 25, 26, 27, 28). Angka dan bonus diisi dari data.
 
 ### Ch4 · Nyari Kost di Jaksel 🟡 (chapter terbesar)
 
-**[GILANG]** Kapan dia nyari kost, dan ada cerita asli per lokasi? Ciri kost Sapta Taruna yang akhirnya dipilih (warna pager, ibu kost, apa aja yang khas).
+Semua di chapter ini [KARANG] atas izin Gilang. Yang perlu lo cek cuma satu: alasan absurd per daerah jangan sampai nyenggol hal yang beneran sensitif buat Sheilla.
 
-- **Tanggal & umur:** usulan Feb 2022 · 23 th.
-- **Mekanik: peta + "swipe kost".**
+- **Tanggal & umur:** April 2022, pas **Ramadan** · 23 th. Nyari kost jam 2 siang sambil puasa, panas Jaksel, Saldo tipis jelang THR. Ini sumber absurdnya.
+  - ⚠️ Ini asumsi Sheilla puasa. Kalau salah, ganti ke "musim hujan Februari 2022" dan lelucon takjil diganti lelucon banjir.
+- **Mekanik: peta + kartu kost.**
   1. Peta ilustrasi Jaksel dengan 5 pin berurutan: Pondok Pinang → Rempoa → Blok A → Haji Nawi → Sapta Taruna. Yang aktif cuma pin berikutnya (berdenyut 3 kali).
-  2. Tap pin → animasi ojol jalan di rute (2 dtk), Saldo −4 ("ongkos ojol").
-  3. Kartu iklan kost muncul: ilustrasi kamar, harga, fasilitas. Dua tombol: "Ambil" / "Skip".
-  4. Tap "Ambil" di 4 kost pertama → alasan absurd muncul, distempel "DITOLAK", otomatis lanjut. Tap "Skip" juga lanjut, dengan satu baris ledekan. Jadi gak ada pilihan salah, cuma beda lelucon.
-  5. Sapta Taruna: "Ambil" → stempel **KOST DITEMUKAN** + confetti kecil.
+  2. Tap pin → animasi ojol jalan di rute (2 dtk), Saldo −4 ("ongkos ojol"), dan jam di pojok maju ("14.10 · 4 jam lagi buka").
+  3. Kartu iklan kost muncul: ilustrasi kamar, harga, 3 fasilitas. Dua tombol: "Ambil" / "Skip".
+  4. 4 kost pertama: "Ambil" → alasan absurd + stempel "DITOLAK". "Skip" → satu baris ledekan. Dua-duanya lanjut, gak ada pilihan salah.
+  5. Sapta Taruna: "Ambil" → stempel **KOST DITEMUKAN** + confetti kecil + azan maghrib (sfx pendek) + "Pas buka. Takjil dari ibu kost."
+- **Kartu kost [KARANG]:**
+  - **Pondok Pinang** · Rp1,4 jt · "Dekat tol, AC, WiFi" · Ditolak: "Fasilitas tambahan: suara klakson 24 jam, gratis. Sahur dibangunin truk."
+  - **Rempoa** · Rp900 rb · "Murah, tenang, asri" · Ditolak: "Masuk gang 7 tikungan. Google Maps nyerah di tikungan ke-4. Ojolnya ikut nangis."
+  - **Blok A** · Rp3,2 jt · "Dekat MRT, view kota" · Ditolak: "Dekat MRT (jalan kaki 40 menit). Kamar 2×3, harga kayak cicilan rumah di Bandung."
+  - **Haji Nawi** · Rp1,6 jt · "Parkir luas, dapur bersama" · Ditolak: "Parkir luas karena motornya masuk kamar. Ibu kost minta CV, KTP, dan surat rekomendasi RT."
+  - **Sapta Taruna** · Rp1,5 jt · "Bersih, ibu kost baik, dekat kantor" · KOST DITEMUKAN.
 - **Instruksi:** "Tap pin berikutnya".
-- **Arah alasan absurd (karang, khas daerah, perlu lo cek biar gak salah sasaran):**
-  - Pondok Pinang: deket tol, "fasilitas: suara klakson 24 jam, gratis".
-  - Rempoa: masuk gang 7 tikungan, "Google Maps nyerah di tikungan ke-4".
-  - Blok A: harga Jaksel, ukuran kamar mandi, "dekat MRT (jalan kaki 40 menit)".
-  - Haji Nawi: parkiran motor masuk kamar, atau ibu kost yang wawancaranya lebih susah dari HRD BCA Finance.
-- **Kalah:** gak ada. Ini chapter cerita, nadanya "petualangan", bukan tantangan skill.
-- **Hasil:** Saldo turun total ~20 dari ojol, Mental +20 di akhir. Stiker: "Anak Kost Jaksel".
-- **Target reaksi:** ngangguk-ngangguk "iya bener nyari kost tuh gini", ketawa di alasan absurdnya.
-- **Durasi:** 75–90 dtk. Ini paling panjang, jadi kartunya harus bisa dibaca dalam 5 dtk (judul, harga, 3 fasilitas, 1 alasan).
+- **Kalah:** gak ada. Ini chapter petualangan, bukan tantangan skill.
+- **Hasil:** Saldo turun total ~20 dari ojol, Mental +20 di akhir. Stiker: "Anak Kost Jaksel, Lulus Ramadan".
+- **Target reaksi:** "iya bener nyari kost tuh gini", ketawa di alasan absurdnya.
+- **Durasi:** 75–90 dtk. Kartu harus bisa dibaca dalam 5 dtk (judul, harga, 3 fasilitas, 1 alasan).
 
-### Interlude · LEVEL UP 24 (bersyarat) 🟢
+### Ch5 · Badminton Sama Orang Kantor 🟢
 
-- Sama persis dengan level up 23, angka 24, bonus beda (usulan: Saldo +30, "THR cair").
-- Cuma muncul kalau tanggal badminton atau tanggal pindah BAF ada setelah 5 Januari 2023.
-
-### Ch5 · Badminton 🟢
-
-**[GILANG]** Main sama siapa (temen kantor, komunitas, lo?) dan kapan.
-
-- **Tanggal & umur:** **[GILANG]** · 23 atau 24 th (otomatis).
-- **Mekanik: "Rally timing".** Tampak atas lapangan. Kok terbang ke arah Sheilla; ada zona hijau di dekat raket. Tap waktu kok masuk zona = pukul balik. Tiap pukulan, kok makin cepat.
+- **Tanggal & umur:** Sep 2022 · 23 th. [KARANG] bulan, hari Sabtu.
+- **Mekanik: "Rally timing".** Tampak atas lapangan, Sheilla lawan siluet "Orang Kantor". Kok terbang ke arah Sheilla; ada zona hijau di dekat raket. Tap waktu kok masuk zona = pukul balik. Tiap pukulan, kok makin cepat.
 - **Instruksi:** "Tap pas kok masuk lingkaran hijau".
-- **Menang:** 8 pukulan berturut-turut gak harus. Hitungannya total 8 pukulan masuk sebelum 3 kali miss.
+- **Menang:** total 8 pukulan masuk sebelum 3 kali miss (gak harus berturut-turut).
 - **Kalah:** 3 miss → "Kok-nya nyangkut di net. Alasan klasik." → coba lagi.
-- **Difficulty turun:** zona hijau lebih besar, kecepatan naik lebih pelan. Waktu respons tap di iPhone kadang telat sedikit, jadi zona dari awal dibikin longgar.
+- **Difficulty turun:** zona hijau lebih besar, kecepatan naik lebih pelan. Zona dari awal dibikin longgar karena tap di iPhone kadang telat sedikit.
+- **Callback Ch2:** pas menang, coretan Cencih: "Badminton > tenis meja. Udah, itu aja."
 - **Hasil:** Mental +10, Kenyang −10 ("capek"). Stiker: "Smash Dulu, Mikir Belakangan".
-- **Target reaksi:** kompetitif dikit, puas pas menang.
+- **Target reaksi:** kompetitif dikit, puas pas menang, nyengir di callback.
 - **Durasi:** 40–60 dtk.
 
 ### P2-R · Rapor Karyawan BCA Finance 🟢
@@ -175,10 +193,10 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan.
 - **Trigger:** selesai Ch5.
 - **Copy:** dokumen gaya rapor sekolah dikawinin sama penilaian kinerja:
   - Nama: Sheilla · Jabatan: Risk Management Officer
-  - Masa kerja: November 2021 – [bulan pindah] · Umur masuk 22 → keluar [getAge]
+  - Masa kerja: November 2021 – Desember 2022 · Umur masuk 22 → keluar 23 (dua-duanya dari `getAge`)
   - Koleksi stiker (5 atau kurang, yang "dibantu" diberi tanda kecil)
   - Status akhir: 3 bar
-  - "Catatan HRD" dengan tulisan tangan Cencih: 1–2 baris manis-ngeledek
+  - "Catatan HRD" tulisan tangan Cencih: 1–2 baris manis-ngeledek (final di copy deck)
 - **Animasi:** rapor naik dari bawah, stiker nempel satu per satu dengan "plok".
 - **Hook ke Phase 3:** notifikasi HP muncul dari atas: "JobStreet: Ada lowongan baru yang cocok buat kamu" → tombol "Buka JobStreet". Rasanya kayak "loh, cerita belum selesai".
 - **Target reaksi:** bangga + penasaran ke BAF (tempat kalian ketemu).
@@ -194,13 +212,10 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan.
 | Ch3 | 0:55 |
 | Level up 23 | 0:10 |
 | Ch4 | 1:30 |
-| Level up 24 (kalau ada) | 0:10 |
 | Ch5 | 0:55 |
 | Rapor | 0:20 |
 | **Total jalur mulus** | **±6 menit** |
 | Dengan 2–3 kali kalah | ±7,5 menit |
-
-Masih di bawah batas 8 menit, tapi gak ada ruang buat nambah chapter tanpa motong yang lain.
 
 ## Prioritas build (kalau waktu mepet)
 
@@ -209,16 +224,11 @@ Masih di bawah batas 8 menit, tapi gak ada ruang buat nambah chapter tanpa moton
 | Wajib | HUD, `getAge`, level up, badge, Rapor | gak bisa dipotong, ini kerangka yang dipakai Phase 3 dst |
 | Wajib | Ch1 Hari pertama | jangkar emosional Phase 2 |
 | Wajib | Ch4 Kost | chapter terbesar dan paling khas |
-| Bisa jadi cutscene | Ch3 Mie ayam | 8 dtk animasi mangkok + stiker, ceritanya tetap utuh |
+| Bisa jadi cutscene | Ch3 Mie ayam | 8 dtk animasi mangkok + stiker |
 | Bisa jadi cutscene | Ch5 Badminton | 8 dtk rally otomatis + stiker, lalu Rapor |
 | Bisa dipotong total | Ch2 Mantan | paling berisiko canggung; cerita gak bolong tanpa dia |
 
-## Pertanyaan buat Gilang (urut dari yang paling ngeblok)
+## Sisa yang perlu Gilang konfirmasi
 
-1. **Bulan & tahun pindah ke BAF.** Ini nentuin ada level up 24 atau gak, umur di badminton, dan masa kerja di Rapor.
-2. **Pak Odoy & Bu Ance** itu siapa buat Sheilla, plus 3–5 wejangan khas mereka.
-3. **Mantan:** kejadian aslinya, dan baris "versi tidak kompatibel" dipakai atau dibuang.
-4. **Mie ayam:** nama warung, pesanan favorit, topping yang dibenci, harga kira-kira.
-5. **Kost:** bulan nyari kost, cerita asli per lokasi, ciri kost Sapta Taruna.
-6. **Badminton:** main sama siapa, kapan.
-7. **Tanggal Ch2 dan Ch3:** usulan gue Desember 2021. Bener?
+1. Nama & "tonggos" dibuang dari Ch2. Setuju?
+2. Ch4 pakai Ramadan 2022, artinya asumsi Sheilla puasa. Bener?
