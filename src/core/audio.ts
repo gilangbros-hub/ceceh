@@ -95,6 +95,16 @@ export const sfx = {
   success() {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.4, 'triangle', 0.14));
   },
+  /** Two-tone alarm, 1.6 s. Kept under 2 s on purpose. */
+  siren() {
+    for (let i = 0; i < 4; i++) {
+      tone(880, i * 0.4, 0.2, 'sawtooth', 0.06);
+      tone(660, i * 0.4 + 0.2, 0.2, 'sawtooth', 0.06);
+    }
+  },
+  whoosh() {
+    noise(0, 0.25, 'bandpass', 600, 2400, 0.25);
+  },
   applause() {
     for (let i = 0; i < 26; i++) noise(i * 0.06 + Math.random() * 0.04, 0.09, 'bandpass', 2500, 1800, 0.22);
   },

@@ -132,11 +132,11 @@ let n = 0;
   await shot('offer');
   await tapText('Masuk kantor');
   await sleep(800);
-  await shot('phase2-placeholder');
+  await shot('phase2-intro');
 
   await page.reload();
   await sleep(1000);
-  await shot('reload-phase2');
+  await shot('reload-phase2-intro');
 
   console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no page errors');
   await browser.close();

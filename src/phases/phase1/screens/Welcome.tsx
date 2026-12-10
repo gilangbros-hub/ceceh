@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import gsap from 'gsap';
 import { copy } from '../copy';
+import { AGE_NOW } from '../facts';
 import { Button3D } from '../../../ui/Button3D';
 import { reducedMotion } from '../../../core/motion';
 import { sfx, unlock } from '../../../core/audio';
@@ -12,7 +13,7 @@ interface Props {
 
 export function Welcome({ dimmed, onThanks }: Props) {
   const root = useRef<HTMLElement>(null);
-  const [age, setAge] = useState(reducedMotion() ? 28 : 0);
+  const [age, setAge] = useState(reducedMotion() ? AGE_NOW : 0);
   const tapped = useRef(false);
 
   useLayoutEffect(() => {
@@ -22,7 +23,7 @@ export function Welcome({ dimmed, onThanks }: Props) {
     const tl = gsap.timeline();
     tl.from(q('.welcome__hello span'), { opacity: 0, y: 16, rotate: -8, stagger: 0.045, duration: 0.3, ease: 'power3.out' })
       .from(q('.welcome__title'), { opacity: 0, y: 10, duration: 0.3 }, '-=0.1')
-      .to(counter, { n: 28, duration: 1.2, ease: 'power2.out', onUpdate: () => setAge(Math.round(counter.n)) }, '<')
+      .to(counter, { n: AGE_NOW, duration: 1.2, ease: 'power2.out', onUpdate: () => setAge(Math.round(counter.n)) }, '<')
       .from(q('.welcome__cta'), { opacity: 0, y: 12, duration: 0.4, ease: 'power3.out' })
       .add(() => {
         // three slow breaths to say "tap me", then still
@@ -54,7 +55,7 @@ export function Welcome({ dimmed, onThanks }: Props) {
         </h1>
         <p class="welcome__title">
           {copy.welcome.titleBefore}
-          <span class="welcome__age" aria-label="28">
+          <span class="welcome__age" aria-label={String(AGE_NOW)}>
             {age}
           </span>
           {copy.welcome.titleAfter}

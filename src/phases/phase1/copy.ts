@@ -1,5 +1,7 @@
 // Every on-screen string of Phase 1. Keys match docs/phase-1/03-copy-deck.md.
 
+import { AGE_NOW } from './facts';
+
 export const copy = {
   global: {
     backToast: ['Eits, mau kabur ke mana, Ceh?', 'Teu bisa mundur. Hirup mah maju.', 'Tombol back-nya lagi cuti'],
@@ -81,7 +83,7 @@ export const copy = {
     date: 'Clue: yang tadi dibilang Jojo itu justru bener.',
     dateNoTroll: 'Clue: 2 hari setelah ultah Jojo.',
     city: 'Clue: kota kembang. Yang Persib-nya kamu tau tapi gak peduli.',
-    year: 'Clue: 2027 dikurang 28. Kalkulator boleh.',
+    year: `Clue: 2027 dikurang ${AGE_NOW}. Kalkulator boleh.`,
   },
   fake: {
     title: 'SALAH!',

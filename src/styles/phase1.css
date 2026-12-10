@@ -341,66 +341,6 @@
   transform: none;
 }
 
-/* ---------- Phase 2 placeholder ---------- */
-.access-card {
-  position: relative;
-  width: 240px;
-  height: 150px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
-  border: 2px solid var(--line);
-  display: flex;
-  gap: 16px;
-  padding: 40px 16px 16px;
-}
-
-.access-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 28px;
-  background: #0b4ea2;
-}
-
-.access-card__photo {
-  width: 64px;
-  height: 80px;
-  border-radius: 4px;
-  background: #e3e9ee;
-}
-
-.access-card__lines {
-  flex: 1;
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  padding-top: 8px;
-}
-
-.access-card__lines span {
-  height: 12px;
-  border-radius: 5px;
-  background: #e3e9ee;
-}
-
-.access-card__lines span + span {
-  width: 60%;
-}
-
-.access-card__printing {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 0 45%, rgba(255, 255, 255, 0.95) 50%, #fff 100%);
-  background-size: 100% 300%;
-  animation: printing 2.4s ease-in-out infinite;
-}
-
-@keyframes printing {
-  from { background-position: 0 100%; }
-  to { background-position: 0 0; }
-}
-
 /* ---------- Kartu Tanda Ceceh ---------- */
 .ktp {
   position: relative;

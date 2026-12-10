@@ -1,6 +1,7 @@
 import type { PhaseModule } from './types';
 import { phase1 } from './phase1';
 import { phase2 } from './phase2';
+import { phase3 } from './phase3';
 
 // Order is the story order. Adding Phase 3 = new folder + one line here.
-export const phases: PhaseModule[] = [phase1, phase2];
+export const phases: PhaseModule[] = [phase1, phase2, phase3];

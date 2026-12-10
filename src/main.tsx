@@ -6,6 +6,8 @@ import '@fontsource/kalam/latin-700.css';
 import './styles/base.css';
 import './styles/ui.css';
 import './styles/phase1.css';
+import './components/career/career.css';
+import './styles/phase2.css';
 import './components/jobstreet/jobstreet.css';
 import { App } from './App';
 import { resetAll } from './core/storage';

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { ANSWER, check, fresh, hintFor, hydrate, isJojoDate, resumeScreen, showDot } from './logic';
+import { AGE_NOW, ANSWER, check, fresh, hintFor, hydrate, isJojoDate, resumeScreen, showDot } from './logic';
 import { copy } from './copy';
 
 const right = { city: 'Bandung', day: 5, month: 1, year: 1999 };
 
 describe('facts', () => {
   it('turns 28 on 5 January 2027', () => {
-    expect(2027 - ANSWER.year).toBe(28);
+    expect(AGE_NOW).toBe(28);
+    expect(ANSWER.year).toBe(1999);
     expect(new Date(2027, 0, 5).getDay()).toBe(2); // Tuesday
     expect(new Date(2021, 9, 5).getDay()).toBe(2); // JobStreet date is a Tuesday
   });

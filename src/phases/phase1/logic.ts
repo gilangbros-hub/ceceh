@@ -2,6 +2,8 @@
 
 import { copy } from './copy';
 
+export { AGE_NOW, GAME_DAY } from './facts';
+
 export const ANSWER = { city: 'Bandung', day: 5, month: 1, year: 1999 } as const;
 
 export const CITIES = [

@@ -55,7 +55,6 @@ Ch4 (kost) gak punya `lost`. Mesinnya sama, tapi `playing` di Ch4 adalah urutan 
 | Field | Tipe | Fungsi |
 |---|---|---|
 | `ledger` | daftar `{id, deltas, badge?, assisted?}` | catatan tiap kejadian yang ngubah bar atau ngasih stiker, berurutan |
-| `celebratedAge` | angka | umur terakhir yang level up-nya udah tampil (awal: 22) |
 
 Bar status **gak disimpan sebagai angka**. Nilainya dihitung ulang dari `ledger`: mulai Kenyang 60 / Saldo 50 / Mental 70, terus tiap entri diterapkan berurutan dan dikunci di 10–100. Alasannya: kalau refresh terjadi tepat setelah bonus diterapkan, entri dengan `id` yang sama gak bakal dicatat dua kali. Bonus gak pernah dobel, bar gak pernah ngaco.
 
@@ -85,7 +84,7 @@ getAge(dateISO: string): number   // lahir 1999-01-05, dihitung dari tahun/bulan
 | 2027-01-05 | 28 |
 
 - Tanggal di-parse dari string, bukan `new Date()`, supaya gak geser sehari karena zona waktu iPhone.
-- **Level up diturunkan, bukan ditulis.** Sebelum masuk chapter, mesin phase ngecek `getAge(tanggal chapter)`. Kalau lebih besar dari `celebratedAge`, sisipin `levelUp` untuk tiap umur yang kelewat, terus naikin `celebratedAge`.
+- **Level up diturunkan, bukan ditulis.** `planSteps(timeline, umurAkhirPhaseSebelumnya)` jalan sekali saat phase dibuka dan nyisipin `levelUp` sebelum chapter pertama yang ngelewatin tiap ulang tahun. Gak perlu nyimpen "umur terakhir yang dirayain": urutannya selalu sama, dan bonusnya dijaga `ledger`.
 - **Validator (jalan di unit test, bukan di HP):** tanggal chapter harus naik; chapter dengan `precision: month` gak boleh di bulan Januari (umurnya ambigu); label HUD untuk `month` gak boleh nampilin hari.
 
 ## Path benar
@@ -93,9 +92,11 @@ getAge(dateISO: string): number   // lahir 1999-01-05, dihitung dari tahun/bulan
 | Dari | Event | Ke | Disimpan |
 |---|---|---|---|
 | offer (Phase 1) | TAP_MASUK_KANTOR | intro | `app.current = phase2`, `step = intro` |
-| intro | HUD selesai ngisi (4 dtk) | ch1.title | `step = ch1` |
-| chN.result | TAP_LANJUT | chapter berikutnya atau levelUp | entri `chN` masuk `ledger`, lalu `step` maju. Urutannya ledger dulu, step kemudian |
-| levelUp | animasi + tiup lilin selesai | ch4.title | entri `levelUp-23` di `ledger`, `celebratedAge = 23`, `step = ch4` |
+| intro | TAP "Mulai kerja" (muncul setelah bar selesai ngisi) | ch1.title | `step = ch1` |
+| chN menang | layar hasil tampil | chN.result | entri `p2.chN` masuk `ledger` saat itu juga, jadi bar berubah di layar hasil |
+| chN.result | TAP_LANJUT | chapter berikutnya atau levelUp | `step` maju |
+| levelUp | tap kue (tiup lilin) | levelUp, bonus tampil | entri `levelUp-23` di `ledger` |
+| levelUp | TAP_LANJUT | ch4.title | `step = ch4` |
 | ch5.result | TAP_LANJUT | rapor | `step = rapor` |
 | rapor | animasi stiker selesai | hook | `step = hook` |
 | hook | TAP_BUKA_JOBSTREET | Phase 3 | `app.current = phase3` (atau placeholder kalau Phase 3 belum ada) |
@@ -130,7 +131,7 @@ Arti difficulty per chapter:
 | chapter, layar judul / opening / howto | judul chapter itu | opening dilewati kalau `openingSeen` |
 | chapter, lagi main | judul chapter itu | progres mini-game hilang, `fails` tetap |
 | chapter, layar kalah | judul chapter itu | `fails` udah naik |
-| chapter, layar hasil (belum tap Lanjut) | layar hasil chapter itu | entri `ledger` belum ada, jadi aman diulang; animasi stiker diputar lagi |
+| chapter, layar hasil (belum tap Lanjut) | layar hasil chapter itu | entri `ledger` udah ada, jadi langsung buka layar hasil tanpa main ulang; bar gak berubah lagi |
 | Ch4, di tengah pin | peta, pin berikutnya setelah `kostPin` aktif | pin yang udah lewat tampil dengan stempel DITOLAK |
 | levelUp | levelUp | kalau entri `levelUp-23` udah ada di `ledger`, bonus gak dicatat dua kali |
 | rapor / hook | rapor | animasi diputar lagi, gak ada efek samping |
@@ -159,6 +160,12 @@ Back gak pernah ngeluarin pemain dari game atau mundur ke chapter sebelumnya. Pa
 ## Main ulang
 
 Gak ada tombol ulang chapter yang udah menang di Phase 2. "Main ulang" tetap di phase terakhir, sesuai keputusan Phase 1. `?reset=1` tetap jadi jalan pintas buat testing.
+
+## Perubahan saat build (checkpoint 4)
+
+- Hadiah chapter masuk `ledger` begitu layar hasil tampil, bukan saat tap Lanjut. Bar jadi kelihatan berubah di layar hasil, dan refresh di layar hasil langsung balik ke layar hasil.
+- `celebratedAge` dihapus. Level up diturunkan ulang dari timeline tiap phase dibuka.
+- Intro pakai tombol "Mulai kerja" (muncul setelah 2,4 dtk), bukan pindah otomatis.
 
 ## Keputusan checkpoint 2
 
