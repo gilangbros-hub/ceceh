@@ -24,7 +24,7 @@ export function Sheet({ open, title, onClose, children, tilt, labelledBy }: Prop
     gsap.fromTo(
       panel.current,
       { yPercent: 110, rotate: tilt ? -4 : 0 },
-      { yPercent: 0, rotate: 0, duration: 0.45, ease: 'back.out(1.4)' },
+      { yPercent: 0, rotate: 0, duration: 0.4, ease: 'power3.out' },
     );
   }, [open]);
   if (!open) return null;

@@ -84,7 +84,7 @@ function TimeTravel({ onDone }: { onDone: () => void }) {
           return n;
         });
       },
-    }).fromTo(page.current, { scale: 1.08 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' });
+    }).fromTo(page.current, { scale: 1.04 }, { scale: 1, duration: 0.3, ease: 'power3.out' });
     return () => tl.kill();
   }, []);
   const d = STEPS[i];

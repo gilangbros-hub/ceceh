@@ -25,7 +25,7 @@ Checkpoint 3 dari 5. Ini teks final yang bakal masuk ke kode. Tiap baris punya *
 |---|---|
 | `global.backToast.1` | Eits, mau kabur ke mana, Ceh? |
 | `global.backToast.2` | Teu bisa mundur. Hirup mah maju. |
-| `global.backToast.3` | Tombol back-nya lagi cuti. |
+| `global.backToast.3` | Tombol back-nya lagi cuti |
 | `global.resume` | Welcome back, Ceceh. Lanjut dari sini ya. |
 | `global.tapToSound` | (tanpa teks, tap pertama membuka audio diam-diam) |
 
@@ -60,8 +60,8 @@ Catatan: koma setelah "Halo Sheilla!" di brief gue ilangin, jadi dua baris terpi
 | `identity.error.title` | Ini bukan ceceh |
 | `identity.error.body` | Ceceh mah gak pernah ngenalin diri pake nama lengkap. Ini mah KTP-nya. |
 | `identity.error.dismiss` | tap buat balik |
-| `identity.ok.title` | Nah, ini baru Ceceh. |
-| `identity.ok.sub` | Verifikasi dikit lagi ya. |
+| `identity.ok.title` | Nah, ini baru Ceceh |
+| `identity.ok.sub` | Verifikasi dikit lagi ya |
 
 Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh dan kabur labelnya maju ke `.1`, `.2`, `.3` → setelah `.3`, tombolnya jatuh. Label `.1` sengaja panjang: tombolnya melebar dan gak muat, bagian dari leluconnya.
 
@@ -70,7 +70,7 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 | Key | Teks |
 |---|---|
 | `form.title` | Verifikasi data diri |
-| `form.sub` | Biar yakin ini Ceceh yang itu. |
+| `form.sub` | Biar yakin ini Ceceh yang itu |
 | `form.city.label` | Tempat lahir |
 | `form.city.placeholder` | Pilih kota |
 | `form.date.label` | Tanggal lahir |
@@ -96,9 +96,21 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 |---|---|
 | `jojo.troll.title` | ITU JOJO!! |
 | `jojo.troll.sub` | 5 Januari mah ultah Jojo. Masa ultah sendiri lupa, Ceh? |
-| `jojo.troll.tag` | diragukan Cencih |
 
-`jojo.troll.tag` itu label kecil abu-abu di samping tanggal yang udah terisi.
+### Kartu Tanda Ceceh (di atas form)
+
+Kartu mirip e-KTP yang ngisi sendiri tiap Ceceh milih kota atau tanggal. Callback ke "Ini mah KTP-nya" di B3. Warna latar foto ikut aturan e-KTP asli: merah untuk tahun lahir ganjil, biru untuk genap.
+
+| Key | Teks |
+|---|---|
+| `ktp.header` | KARTU TANDA CECEH |
+| `ktp.name` / `ktp.nameValue` | Nama / RADEN GEMALLA RACHMA DEWI WIRATMADJA |
+| `ktp.nick` / `ktp.nickValue` | Panggilan / CECEH |
+| `ktp.birth` | Tempat/Tgl Lahir (isinya ikut pilihan, format `BANDUNG, 05-01-1999`) |
+| `ktp.valid` / `ktp.validValue` | Berlaku Hingga / SEUMUR HIDUP |
+| `ktp.jojoNote` | Jojo? |
+
+Setelah troll "ITU JOJO!!", tanggal di kartu dicoret pulpen ungu dan dikasih coretan `ktp.jojoNote`. Ini pengganti label "diragukan Cencih" di field.
 
 ### Jawaban salah · tanggal
 
@@ -117,13 +129,13 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 | Key | Kota | Teks |
 |---|---|---|
 | `wrong.city.cimahi` | Cimahi | Cimahi mah tetangga. Deket, tapi bukan. |
-| `wrong.city.sumedang` | Sumedang | Itu mah tahu, bukan kamu. |
-| `wrong.city.garut` | Garut | Manis kayak dodol sih, tapi bukan. |
-| `wrong.city.jakarta` | Jakarta | Kamu mah kembang, bukan polusi. |
+| `wrong.city.sumedang` | Sumedang | Itu mah tahu, bukan kamu |
+| `wrong.city.garut` | Garut | Manis kayak dodol sih, tapi bukan |
+| `wrong.city.jakarta` | Jakarta | Kamu mah kembang, bukan polusi |
 | `wrong.city.bogor` | Bogor | Bogor kota hujan. Kamu mah bukan hujan, kamu badai. |
 | `wrong.city.yogyakarta` | Yogyakarta | Istimewa sih. Tapi bukan di situ. |
 | `wrong.city.surabaya` | Surabaya | Jauh amat. Logat kamu teu aya "cak"-nya. |
-| `wrong.city.semarang` | Semarang | Lumpia enak, tapi bukan. |
+| `wrong.city.semarang` | Semarang | Lumpia enak, tapi bukan |
 | `wrong.city.generic` | kota lain | Sanes atuh. Masa lupa lahir di mana. |
 | `hint.city` | 2x salah | Clue: kota kembang. Yang Persib-nya kamu tau tapi gak peduli. |
 
@@ -131,7 +143,7 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 
 | Key | Kapan | Teks |
 |---|---|---|
-| `wrong.year.1998` | 1998 | Setahun doang, tapi tetep salah. |
+| `wrong.year.1998` | 1998 | Setahun doang, tapi tetep salah |
 | `wrong.year.older` | 1997 ke bawah | Tuaan amat. Mau daftar diskon lansia? |
 | `wrong.year.younger` | 2000 ke atas | Ngaku-ngaku muda. Ketauan. |
 | `hint.year` | 2x salah | Clue: 2027 dikurang 28. Kalkulator boleh. |
@@ -143,7 +155,7 @@ Setelah 3x salah di satu field, jawaban benar di picker dikasih titik kecil. Tan
 | Key | Teks |
 |---|---|
 | `fake.title` | SALAH! |
-| `fake.sub` | Data tidak cocok dengan sistem. |
+| `fake.sub` | Data tidak cocok dengan sistem |
 | `fake.retry` | Coba Lagi |
 | `punch.title` | Eh iya deng, bener.. yang 3 Januari kan Jojo bukan Ceceh |
 | `punch.sub` | Maaf ya, Ceh. Cencih emang gitu. |
@@ -173,8 +185,8 @@ Setelah 3x salah di satu field, jawaban benar di picker dikasih titik kecil. Tan
 | `js.card.location` | Jakarta Selatan (BCA Finance: Lebak Bulus, Jakarta Selatan) |
 | `js.card.posted` | Diposting 2 hari lalu |
 | `js.card.badge` | Cocok buat kamu |
-| `js.allRejected` | Tinggal satu yang belum nolak kamu. |
-| `js.backToast` | Gak bisa balik ke 2020, udah lewat. |
+| `js.allRejected` | Tinggal satu yang belum nolak kamu |
+| `js.backToast` | Gak bisa balik ke 2020, udah lewat |
 | `js.detail.apply` | Lamar sekarang |
 | `js.detail.back` | Kembali |
 

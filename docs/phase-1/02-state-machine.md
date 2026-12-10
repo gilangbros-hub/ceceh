@@ -106,7 +106,7 @@ Validasi jawaban salah dicek saat SUBMIT. Satu-satunya pengecualian adalah troll
 
 | Kondisi | Hitungan | Respon 1x salah | Hint 2x salah | 3x salah ke atas |
 |---|---|---|---|---|
-| Konfirmasi 5 Januari di picker (benar), pertama kali | tidak dihitung, `jojoTrollSeen` | **"ITU JOJO!!"** layar penuh, flash + shake, 1,5 dtk, tanggal tetap terisi + label "diragukan suami" | – | – |
+| Konfirmasi 5 Januari di picker (benar), pertama kali | tidak dihitung, `jojoTrollSeen` | **"ITU JOJO!!"** layar penuh, flash + shake, 1,5 dtk, tanggal tetap terisi, dicoret "Jojo?" di Kartu Tanda Ceceh | – | – |
 | Tanggal = 3 Januari (saat submit) | `wrong.date` +1, `pickedThreeJan` | "Nah itu mah BENERAN ultah Jojo" | "Clue: yang tadi dibilang Jojo itu justru bener" | angka 5 di picker diberi titik |
 | Tanggal hampir (4 atau 6 Jan) | `wrong.date` +1 | "Nyaris, tapi nyaris gak dapet kado" | sama dengan di atas | sama |
 | Tanggal lain (bulan salah dll.) | `wrong.date` +1 | ledekan umum | "Clue: awal tahun, pas orang masih semangat resolusi" | titik di Januari dan 5 |

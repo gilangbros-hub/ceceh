@@ -74,10 +74,11 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 
 - **Trigger:** lolos B3.
 - **Copy:** judul semacam "Verifikasi data diri dulu ya, Ceceh"; field: Kota lahir, Tanggal, Bulan, Tahun; tombol "Kirim".
+- **Kartu Tanda Ceceh:** kartu mirip e-KTP di atas form (nama lengkap, panggilan CECEH, berlaku hingga SEUMUR HIDUP) yang ngisi sendiri tiap Ceceh milih. Jadi elemen utama layar ini.
 - **Animasi:** field muncul satu per satu (stagger 80 ms). Picker kota dan tanggal berupa bottom sheet custom, isinya grid yang bisa di-tap, bukan roda bawaan iOS.
 - **Path salah** (detail di state machine, copy di copy deck):
   - Kota salah → ledekan per kota.
-  - **Pilih 5 Januari (benar) → "ITU JOJO!!"** langsung saat tanggal dikonfirmasi di picker. Gilang yang ketuker, bukan Ceceh. Gak mengunci: setelah 1,5 dtk layar balik, tanggal 5 Januari tetap terisi dengan label kecil "diragukan suami". Cuma sekali.
+  - **Pilih 5 Januari (benar) → "ITU JOJO!!"** langsung saat tanggal dikonfirmasi di picker. Gilang yang ketuker, bukan Ceceh. Gak mengunci: setelah 1,5 dtk layar balik, tanggal 5 Januari tetap terisi, dan di Kartu Tanda Ceceh tanggalnya dicoret pulpen ungu dengan coretan "Jojo?". Cuma sekali.
   - Pilih 3 Januari → "Nah itu mah BENERAN ultah Jojo" (salah asli, dihitung).
   - Tahun salah → ledekan umur ("tuaan amat", "ngaku-ngaku muda").
   - Setelah 2x salah di field yang sama → hint muncul.

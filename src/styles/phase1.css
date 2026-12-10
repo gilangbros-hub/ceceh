@@ -1,7 +1,7 @@
 /* ---------- Welcome ---------- */
 .welcome {
   display: grid;
-  gap: 18px;
+  gap: 20px;
   justify-items: center;
 }
 
@@ -27,26 +27,26 @@
   min-width: 1.6em;
   padding: 0 0.2em;
   margin: 0 0.1em;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--ink);
   color: var(--yellow);
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
 .welcome__cta {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 /* ---------- Identity ---------- */
 .identity__arena {
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 16px;
   /* empty room the raden button runs into */
   min-height: 250px;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 .identity__raden {
@@ -62,7 +62,7 @@
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 18px 0 10px;
+  padding: 20px 0 12px;
   text-align: center;
 }
 
@@ -80,7 +80,7 @@
   position: absolute;
   left: 19px;
   top: 13px;
-  width: 14px;
+  width: 16px;
   height: 24px;
   border: solid #fff;
   border-width: 0 5px 5px 0;
@@ -89,7 +89,7 @@
 
 .identity__okTitle {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 @keyframes pop {
@@ -98,7 +98,7 @@
 
 /* ---------- Form ---------- */
 .doc-head {
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   margin-bottom: 20px;
   border-bottom: 3px double var(--ink);
 }
@@ -106,7 +106,7 @@
 .doc-head__title {
   font-size: 25px;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .doc-head__sub {
@@ -122,8 +122,8 @@
 
 .field {
   display: grid;
-  gap: 6px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .field__label {
@@ -136,12 +136,12 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: 4px 12px;
   width: 100%;
-  min-height: 54px;
-  padding: 10px 14px;
+  min-height: 56px;
+  padding: 12px 16px;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
   text-align: left;
   font-size: 18px;
@@ -162,14 +162,6 @@
   cursor: default;
 }
 
-.field__tag {
-  font-family: var(--hand);
-  font-size: 16px;
-  color: var(--violet);
-  transform: rotate(-3deg);
-  border-bottom: 2px solid var(--violet);
-  line-height: 1.1;
-}
 
 .field__hint {
   font-family: var(--hand);
@@ -182,7 +174,7 @@
   color: var(--red);
   font-size: 23px;
   transform: rotate(-1.5deg);
-  margin: 2px 0 14px;
+  margin: 2px 0 16px;
 }
 
 .form__submit {
@@ -192,7 +184,7 @@
 /* ---------- Story & time travel ---------- */
 .story {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   justify-items: center;
 }
 
@@ -207,7 +199,7 @@
   display: inline-block;
   width: 3px;
   height: 0.9em;
-  margin-left: 3px;
+  margin-left: 4px;
   vertical-align: -0.1em;
   background: var(--ink);
   animation: blink 0.8s steps(1) infinite;
@@ -242,7 +234,7 @@
 .calendar {
   position: relative;
   width: 230px;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   background: #fff;
   box-shadow: 0 1px 0 #b9ccd6, 0 24px 40px -20px rgba(27, 42, 74, 0.45);
@@ -253,26 +245,26 @@
   top: 8px;
   left: 0;
   right: 0;
-  height: 10px;
+  height: 12px;
   background:
     radial-gradient(circle at 30% 50%, var(--desk) 0 5px, transparent 6px),
     radial-gradient(circle at 70% 50%, var(--desk) 0 5px, transparent 6px);
 }
 
 .calendar__month {
-  padding: 26px 10px 12px;
+  padding: 28px 12px 12px;
   background: var(--red);
   color: #fff;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .calendar__day {
-  padding: 6px 0 14px;
+  padding: 8px 0 16px;
   font-size: 120px;
   line-height: 1;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .travel__caption {
@@ -283,9 +275,9 @@
 .letter {
   position: relative;
   display: grid;
-  gap: 14px;
+  gap: 16px;
   background: #fff;
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 24px 20px;
   box-shadow: 0 1px 0 #b9ccd6, 0 18px 30px -18px rgba(27, 42, 74, 0.35);
 }
@@ -294,23 +286,23 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 3px double var(--ink);
 }
 
 .letter__logo {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
   background: #0b4ea2;
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .letter__from {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .letter__date {
@@ -320,22 +312,22 @@
 
 .letter__title {
   font-size: 23px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .letter__sign {
   white-space: pre-line;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .letter__stamp {
   position: absolute;
-  top: 18px;
-  right: 14px;
+  top: 20px;
+  right: 16px;
 }
 
 .letter__teaser {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .offer__cta {
@@ -359,7 +351,7 @@
   background: #fff;
   border: 2px solid var(--line);
   display: flex;
-  gap: 14px;
+  gap: 16px;
   padding: 40px 16px 16px;
 }
 
@@ -367,14 +359,14 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 26px;
+  height: 28px;
   background: #0b4ea2;
 }
 
 .access-card__photo {
   width: 64px;
   height: 80px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #e3e9ee;
 }
 
@@ -382,12 +374,12 @@
   flex: 1;
   display: grid;
   align-content: start;
-  gap: 10px;
-  padding-top: 6px;
+  gap: 12px;
+  padding-top: 8px;
 }
 
 .access-card__lines span {
-  height: 10px;
+  height: 12px;
   border-radius: 5px;
   background: #e3e9ee;
 }
@@ -407,4 +399,127 @@
 @keyframes printing {
   from { background-position: 0 100%; }
   to { background-position: 0 0; }
+}
+
+/* ---------- Kartu Tanda Ceceh ---------- */
+.ktp {
+  position: relative;
+  margin: 0 0 24px;
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #e8f5f9, #c9e5ee);
+  box-shadow:
+    0 1px 0 rgba(27, 42, 74, 0.12),
+    0 8px 16px -8px rgba(27, 42, 74, 0.35);
+  transform: rotate(-1.5deg);
+}
+
+.ktp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(circle at 85% 120%, transparent 0 8px, rgba(74, 59, 156, 0.07) 8px 9px),
+    repeating-radial-gradient(circle at 0% -20%, transparent 0 11px, rgba(46, 158, 107, 0.07) 11px 12px);
+  pointer-events: none;
+}
+
+.ktp__head {
+  position: relative;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ktp__body {
+  position: relative;
+  display: flex;
+  gap: 12px;
+}
+
+.ktp__rows {
+  flex: 1;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ktp__rows dt {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.ktp__rows dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ktp__fill {
+  border-radius: 2px;
+  animation: ktp-fill 0.6s ease-out;
+}
+
+@keyframes ktp-fill {
+  from { background: rgba(255, 197, 61, 0.8); }
+}
+
+.ktp__fill.is-struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 2px;
+}
+
+.ktp__note {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--violet);
+  transform: rotate(-8deg);
+}
+
+.ktp__photo {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #b8c4cd;
+  transition: background-color 0.3s;
+}
+
+.ktp__photo--odd { background: #c8414b; }
+.ktp__photo--even { background: #2f6db5; }
+
+/* silhouette: head and shoulders */
+.ktp__photo::before,
+.ktp__photo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.ktp__photo::before {
+  top: 16px;
+  width: 28px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.ktp__photo::after {
+  bottom: -16px;
+  width: 56px;
+  height: 40px;
+  border-radius: 50% 50% 0 0;
 }

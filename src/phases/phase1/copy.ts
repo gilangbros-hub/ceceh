@@ -2,7 +2,7 @@
 
 export const copy = {
   global: {
-    backToast: ['Eits, mau kabur ke mana, Ceh?', 'Teu bisa mundur. Hirup mah maju.', 'Tombol back-nya lagi cuti.'],
+    backToast: ['Eits, mau kabur ke mana, Ceh?', 'Teu bisa mundur. Hirup mah maju.', 'Tombol back-nya lagi cuti'],
     resume: 'Welcome back, Ceceh. Lanjut dari sini ya.',
   },
   welcome: {
@@ -19,12 +19,12 @@ export const copy = {
     errorTitle: 'Ini bukan ceceh',
     errorBody: 'Ceceh mah gak pernah ngenalin diri pake nama lengkap. Ini mah KTP-nya.',
     errorDismiss: 'tap buat balik',
-    okTitle: 'Nah, ini baru Ceceh.',
-    okSub: 'Verifikasi dikit lagi ya.',
+    okTitle: 'Nah, ini baru Ceceh',
+    okSub: 'Verifikasi dikit lagi ya',
   },
   form: {
     title: 'Verifikasi data diri',
-    sub: 'Biar yakin ini Ceceh yang itu.',
+    sub: 'Biar yakin ini Ceceh yang itu',
     cityLabel: 'Tempat lahir',
     cityPlaceholder: 'Pilih kota',
     dateLabel: 'Tanggal lahir',
@@ -38,10 +38,20 @@ export const copy = {
     cancel: 'Batal',
     checking: 'Mengecek data…',
   },
+  ktp: {
+    header: 'KARTU TANDA CECEH',
+    name: 'Nama',
+    nameValue: 'RADEN GEMALLA RACHMA DEWI WIRATMADJA',
+    nick: 'Panggilan',
+    nickValue: 'CECEH',
+    birth: 'Tempat/Tgl Lahir',
+    valid: 'Berlaku Hingga',
+    validValue: 'SEUMUR HIDUP',
+    jojoNote: 'Jojo?',
+  },
   jojo: {
     title: 'ITU JOJO!!',
     sub: '5 Januari mah ultah Jojo. Masa ultah sendiri lupa, Ceh?',
-    tag: 'diragukan Cencih',
   },
   wrong: {
     date: {
@@ -52,17 +62,17 @@ export const copy = {
     },
     city: {
       Cimahi: 'Cimahi mah tetangga. Deket, tapi bukan.',
-      Sumedang: 'Itu mah tahu, bukan kamu.',
-      Garut: 'Manis kayak dodol sih, tapi bukan.',
-      Jakarta: 'Kamu mah kembang, bukan polusi.',
+      Sumedang: 'Itu mah tahu, bukan kamu',
+      Garut: 'Manis kayak dodol sih, tapi bukan',
+      Jakarta: 'Kamu mah kembang, bukan polusi',
       Bogor: 'Bogor kota hujan. Kamu mah bukan hujan, kamu badai.',
       Yogyakarta: 'Istimewa sih. Tapi bukan di situ.',
       Surabaya: 'Jauh amat. Logat kamu teu aya "cak"-nya.',
-      Semarang: 'Lumpia enak, tapi bukan.',
+      Semarang: 'Lumpia enak, tapi bukan',
       generic: 'Sanes atuh. Masa lupa lahir di mana.',
     } as Record<string, string>,
     year: {
-      y1998: 'Setahun doang, tapi tetep salah.',
+      y1998: 'Setahun doang, tapi tetep salah',
       older: 'Tuaan amat. Mau daftar diskon lansia?',
       younger: 'Ngaku-ngaku muda. Ketauan.',
     },
@@ -75,7 +85,7 @@ export const copy = {
   },
   fake: {
     title: 'SALAH!',
-    sub: 'Data tidak cocok dengan sistem.',
+    sub: 'Data tidak cocok dengan sistem',
     retry: 'Coba Lagi',
     skip: 'Data cocok. Ini Ceceh asli.',
   },

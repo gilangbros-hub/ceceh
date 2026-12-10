@@ -20,12 +20,13 @@ export function Welcome({ dimmed, onThanks }: Props) {
     const q = gsap.utils.selector(root.current);
     const counter = { n: 0 };
     const tl = gsap.timeline();
-    tl.from(q('.welcome__hello span'), { opacity: 0, y: 18, rotate: -8, stagger: 0.045, duration: 0.3, ease: 'back.out(2)' })
+    tl.from(q('.welcome__hello span'), { opacity: 0, y: 16, rotate: -8, stagger: 0.045, duration: 0.3, ease: 'power3.out' })
       .from(q('.welcome__title'), { opacity: 0, y: 10, duration: 0.3 }, '-=0.1')
       .to(counter, { n: 28, duration: 1.2, ease: 'power2.out', onUpdate: () => setAge(Math.round(counter.n)) }, '<')
-      .from(q('.welcome__cta'), { opacity: 0, scale: 0.6, duration: 0.4, ease: 'back.out(2.5)' })
+      .from(q('.welcome__cta'), { opacity: 0, y: 12, duration: 0.4, ease: 'power3.out' })
       .add(() => {
-        gsap.to(q('.welcome__cta .btn3d'), { scale: 1.03, repeat: -1, yoyo: true, duration: 0.9, ease: 'sine.inOut' });
+        // three slow breaths to say "tap me", then still
+        gsap.to(q('.welcome__cta .btn3d'), { scale: 1.03, repeat: 5, yoyo: true, duration: 0.9, ease: 'sine.inOut' });
       });
     return () => tl.kill();
   }, []);

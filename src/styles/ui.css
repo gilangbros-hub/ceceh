@@ -7,8 +7,8 @@
   display: inline-block;
   border: 0;
   padding: 0;
-  margin-top: 6px;
-  border-radius: 16px;
+  margin-top: 6px; /* = depth of the 3D edge */
+  border-radius: 12px;
   background: var(--edge);
   user-select: none;
   -webkit-user-select: none;
@@ -17,12 +17,12 @@
 .btn3d__face {
   display: block;
   min-height: 52px;
-  padding: 14px 24px;
-  border-radius: 16px;
+  padding: 16px 24px;
+  border-radius: 12px;
   border: 2px solid var(--edge);
   background: var(--face);
   color: var(--text);
-  font: 800 18px/1.2 var(--doc);
+  font: 600 18px/1.2 var(--doc);
   transform: translateY(-6px);
   transition: transform 0.08s ease-out;
 }
@@ -83,26 +83,26 @@
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--paper);
-  border-radius: 22px 22px 0 0;
-  padding: 22px calc(var(--safe-r) + 20px) calc(var(--safe-b) + 22px) calc(var(--safe-l) + 20px);
+  border-radius: 20px 20px 0 0;
+  padding: 24px calc(var(--safe-r) + 20px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 20px);
   box-shadow: 0 -10px 30px rgba(27, 42, 74, 0.25);
 }
 
 .sheet__title {
   font-size: 22px;
   line-height: 1.25;
-  font-weight: 800;
-  margin-bottom: 6px;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .sheet__sub {
   color: var(--ink-2);
   font-size: 15px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .sheet__note {
-  margin: 10px 0 18px;
+  margin: 12px 0 20px;
 }
 
 .sheet__actions {
@@ -154,7 +154,6 @@
   justify-content: center;
   padding: calc(var(--safe-t) + 24px) 24px calc(var(--safe-b) + 24px);
   background:
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 18px, transparent 18px 36px),
     var(--red);
   color: #fff;
   text-align: center;
@@ -162,7 +161,7 @@
 
 .alarm__body {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   justify-items: center;
   max-width: 340px;
 }
@@ -232,7 +231,7 @@
   left: 50%;
   transform: translateX(-50%);
   max-width: calc(100% - 32px);
-  padding: 10px 18px;
+  padding: 12px 20px;
   border-radius: 999px;
   background: var(--ink);
   color: #fff;
@@ -257,7 +256,7 @@
   border-radius: 999px;
   background: var(--green);
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
   animation: toast-in 0.3s ease-out;
 }
@@ -275,10 +274,10 @@
 
 .chip {
   position: relative;
-  min-height: 46px;
-  padding: 8px 6px;
+  min-height: 48px;
+  padding: 8px 8px;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
   font-weight: 600;
   font-size: 16px;
@@ -298,10 +297,10 @@
 .chip.has-dot::after {
   content: '';
   position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 7px;
-  height: 7px;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--violet);
 }
@@ -316,7 +315,7 @@
 .tabs__tab {
   display: grid;
   gap: 2px;
-  padding: 8px 4px 10px;
+  padding: 8px 4px 12px;
   background: none;
   border: 0;
   border-bottom: 3px solid var(--line);
@@ -335,5 +334,5 @@
 
 .tabs__value {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
 }

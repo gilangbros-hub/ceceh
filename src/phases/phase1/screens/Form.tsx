@@ -4,6 +4,7 @@ import { ANSWER, CITIES, YEARS, check, hintFor, isComplete, isJojoDate, showDot,
 import { Sheet } from '../../../ui/Sheet';
 import { Button3D } from '../../../ui/Button3D';
 import { Alarm } from '../../../ui/Alarm';
+import { KtpCard } from './KtpCard';
 import { shake, wait } from '../../../core/motion';
 import { sfx } from '../../../core/audio';
 
@@ -99,6 +100,8 @@ export function Form({ saved, update, onDone }: Props) {
           <p class="doc-head__sub">{copy.form.sub}</p>
         </header>
 
+        <KtpCard value={value} doubted={showJojoTag} />
+
         <div class="field">
           <span class="field__label" id="lbl-city">{copy.form.cityLabel}</span>
           <button
@@ -123,7 +126,6 @@ export function Form({ saved, update, onDone }: Props) {
             onClick={() => setSheet('date')}
           >
             {dateText ?? copy.form.datePlaceholder}
-            {showJojoTag && <span class="field__tag">{copy.jojo.tag}</span>}
           </button>
           {hint('date') && <p class="field__hint">{hint('date')}</p>}
           {hint('year') && <p class="field__hint">{hint('year')}</p>}

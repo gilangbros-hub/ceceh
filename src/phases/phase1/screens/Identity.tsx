@@ -27,7 +27,7 @@ export function Identity({ saved, update, onPass }: Props) {
 
   useLayoutEffect(() => {
     if (gone && ceceh.current && !reducedMotion()) {
-      gsap.to(ceceh.current, { scale: 1.1, repeat: -1, yoyo: true, duration: 0.6, ease: 'sine.inOut' });
+      gsap.to(ceceh.current, { scale: 1.06, repeat: 5, yoyo: true, duration: 0.6, ease: 'sine.inOut' });
     }
   }, [gone]);
 
