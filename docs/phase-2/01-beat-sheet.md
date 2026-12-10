@@ -150,22 +150,24 @@ Fakta dari Gilang: Gisong belum mantan, dia orang yang naksir dan ngedeketin She
 
 Semua di chapter ini [KARANG] atas izin Gilang. Yang perlu lo cek cuma satu: alasan absurd per daerah jangan sampai nyenggol hal yang beneran sensitif buat Sheilla.
 
-- **Tanggal & umur:** Senin, 14 Februari 2022 · 23 th. Hari Valentine, musim hujan. Orang-orang dinner romantis, Sheilla naik ojol nembus genangan nyari kost sendirian. Itu sumber absurdnya. Gak ada referensi agama atau ibadah di chapter ini.
+- **Tanggal & umur:** Senin, 14 Februari 2022 · 23 th. Hari Valentine, musim hujan. Orang-orang dinner romantis, Sheilla nyari kost sendirian nembus genangan, gonta-ganti angkot dan mobil. Itu sumber absurdnya. Gak ada referensi agama atau ibadah di chapter ini.
 - **Mekanik: peta + kartu kost.**
   1. Peta ilustrasi Jaksel dengan 5 pin berurutan: Pondok Pinang → Rempoa → Blok A → Haji Nawi → Sapta Taruna. Yang aktif cuma pin berikutnya (berdenyut 3 kali).
-  2. Tap pin → animasi ojol jalan di rute (2 dtk), Saldo −4 ("ongkos ojol"), dan ikon cuaca di pojok makin parah (gerimis → hujan → "banjir sebetis").
+  2. Tap pin → animasi perjalanan di rute (2 dtk), ikon cuaca di pojok makin parah (gerimis → hujan → "banjir sebetis"). Kendaraannya gantian:
+     - **Angkot** (Pondok Pinang, Rempoa): angkot ngetem dulu, teks "Ngetem… nunggu penuh" sambil jam muter, Saldo −3 ("ongkos angkot").
+     - **Mobil** (Blok A, Haji Nawi, Sapta Taruna): lancar di jalan besar, terus mentok di mulut gang kecil. Animasi mobil maju-mundur, teks "Parkir di mana ini…", Saldo −5 ("parkir + bensin").
   3. Kartu iklan kost muncul: ilustrasi kamar, harga, 3 fasilitas. Dua tombol: "Ambil" / "Skip".
   4. 4 kost pertama: "Ambil" → alasan absurd + stempel "DITOLAK". "Skip" → satu baris ledekan. Dua-duanya lanjut, gak ada pilihan salah.
   5. Sapta Taruna: "Ambil" → stempel **KOST DITEMUKAN** + confetti kecil + "Happy Valentine. Pasangan kamu: kamar 3×4 ini."
 - **Kartu kost [KARANG]:**
   - **Pondok Pinang** · Rp1,4 jt · "Dekat tol, AC, WiFi" · Ditolak: "Fasilitas tambahan: suara klakson 24 jam, gratis. Alarm pagi: truk."
-  - **Rempoa** · Rp900 rb · "Murah, tenang, asri" · Ditolak: "Masuk gang 7 tikungan. Google Maps nyerah di tikungan ke-4. Ojolnya ikut nangis."
+  - **Rempoa** · Rp900 rb · "Murah, tenang, asri" · Ditolak: "Masuk gang 7 tikungan. Google Maps nyerah di tikungan ke-4. Supir angkot cuma bilang 'turun sini aja, Neng'."
   - **Blok A** · Rp3,2 jt · "Dekat MRT, view kota" · Ditolak: "Dekat MRT (jalan kaki 40 menit). Kamar 2×3, harga kayak cicilan rumah di Bandung."
-  - **Haji Nawi** · Rp1,6 jt · "Parkir luas, dapur bersama" · Ditolak: "Parkir luas karena motornya masuk kamar. Ibu kost minta CV, KTP, dan surat rekomendasi RT."
-  - **Sapta Taruna** · Rp1,5 jt · "Bersih, ibu kost baik, dekat kantor" · KOST DITEMUKAN.
+  - **Haji Nawi** · Rp1,6 jt · "Parkir mobil tersedia" · Ditolak: "Parkir mobil tersedia: di gang depan, selebar spion. Ibu kost minta CV, KTP, dan surat rekomendasi RT."
+  - **Sapta Taruna** · Rp1,5 jt · "Bersih, ibu kost baik, dekat kantor" · KOST DITEMUKAN. Catatan kaki di kartu: "Parkir mobil: gak ada. Gangnya cuma muat satu motor dan satu tukang sayur." Mobil akhirnya dititip di mulut gang, Sheilla jalan kaki masuk sambil payungan.
 - **Instruksi:** "Tap pin berikutnya".
 - **Kalah:** gak ada. Ini chapter petualangan, bukan tantangan skill.
-- **Hasil:** Saldo turun total ~20 dari ojol, Mental +20 di akhir. Stiker: "Anak Kost Jaksel, Valentine Edition".
+- **Hasil:** Saldo turun total ~21 dari angkot, parkir, dan bensin, Mental +20 di akhir. Stiker: "Anak Kost Jaksel, Valentine Edition".
 - **Target reaksi:** "iya bener nyari kost tuh gini", ketawa di alasan absurdnya.
 - **Durasi:** 75–90 dtk. Kartu harus bisa dibaca dalam 5 dtk (judul, harga, 3 fasilitas, 1 alasan).
 
@@ -225,4 +227,5 @@ Semua di chapter ini [KARANG] atas izin Gilang. Yang perlu lo cek cuma satu: ala
 ## Keputusan revisi 3
 
 - Gisong = orang yang naksir, bukan mantan. Nama dan tonggos masuk (keputusan Gilang).
+- Ch4: transportasi angkot + mobil (susah parkir, kost di gang kecil), bukan ojol.
 - Asumsi Ramadan salah → Ch4 pindah ke 14 Februari 2022 (Valentine + musim hujan). Gak ada referensi agama atau ibadah di seluruh Phase 2.
