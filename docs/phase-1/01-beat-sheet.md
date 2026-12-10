@@ -77,10 +77,11 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 - **Animasi:** field muncul satu per satu (stagger 80 ms). Picker kota dan tanggal berupa bottom sheet custom, isinya grid yang bisa di-tap, bukan roda bawaan iOS.
 - **Path salah** (detail di state machine, copy di copy deck):
   - Kota salah → ledekan per kota.
-  - Tanggal 3 Januari → "ITU JOJO!!" (troll gede, flash + shake).
+  - **Pilih 5 Januari (benar) → "ITU JOJO!!"** langsung saat tanggal dikonfirmasi di picker. Gilang yang ketuker, bukan Ceceh. Gak mengunci: setelah 1,5 dtk layar balik, tanggal 5 Januari tetap terisi dengan label kecil "diragukan suami". Cuma sekali.
+  - Pilih 3 Januari → "Nah itu mah BENERAN ultah Jojo" (salah asli, dihitung).
   - Tahun salah → ledekan umur ("tuaan amat", "ngaku-ngaku muda").
   - Setelah 2x salah di field yang sama → hint muncul.
-- **Target reaksi:** "apaan sih" sambil senyum; kalau dia sengaja milih 3 Januari, ngakak.
+- **Target reaksi:** "apaan sih" sambil senyum; pas dia milih tanggal lahirnya sendiri terus dibilang Jojo, ngakak.
 - **Durasi:** 20–60 dtk.
 - **Catatan:** error asli di beat ini form-nya tetap bisa diedit dan field yang salah ditandai. Beda jelas dengan B5.
 
@@ -95,7 +96,8 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
   - "Coba Lagi" aktif setelah 800 ms. Tap → langsung popup punchline. Form gak di-reset, gak ada loop.
   - Field dikunci selama layar SALAH, supaya dia gak ganti jawaban yang benar.
   - Cuma sekali seumur perangkat. Kalau refresh setelah ini, langsung lanjut ke B6.
-  - **Bentrok Jojo:** kalau di B4 dia sudah kena "ITU JOJO!!", punchline B5 pakai varian: "Eh iya deng bener. Tuh kan, gue ketuker lagi sama Jojo." Lelucon Jojo jadi callback, bukan diulang mentah.
+  - **Busur Jojo:** B4 (picker bilang 5 Januari itu Jojo) → B5 (SALAH!) → punchline ("Eh iya deng… yang 3 Januari kan Jojo"). Satu lelucon dengan setup, eskalasi, dan pengakuan. Risikonya: dua troll beruntun nyerang jawaban yang benar, jadi troll di B4 wajib pendek dan gak mengunci.
+  - Kalau dia sempat percaya dan milih 3 Januari, punchline dapat tambahan: "…dan kamu sempet ikut ketuker juga."
 
 ### B6 · "Hmm.. Oke... Oke..Oke...." → napak tilas 🟢
 
@@ -169,3 +171,8 @@ Legenda risiko: 🟢 aman · 🟡 perlu batas · 🔴 rawan nyebelin, batasnya w
 2. Offering akhir Oktober 2021, masuk November 2021.
 3. "Congratulation" dibenerin jadi "Congratulations".
 4. B8b jalan: penolakan yang ngenye dan ngehe.
+
+## Keputusan Gilang (checkpoint 2)
+
+1. "ITU JOJO!!" muncul saat dia milih **5 Januari** (tanggal yang benar), bukan 3 Januari.
+2. "Main lagi dari awal" gak ada di Phase 1, dipindah ke phase terakhir.

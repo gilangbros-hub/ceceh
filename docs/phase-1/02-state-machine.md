@@ -32,11 +32,11 @@ stateDiagram-v2
         editing --> citySheet: OPEN_CITY
         citySheet --> editing: CONFIRM_CITY / CANCEL
         editing --> dateSheet: OPEN_DATE
-        dateSheet --> editing: CONFIRM_DATE / CANCEL
+        dateSheet --> editing: CONFIRM_DATE / CANCEL [bukan 5 Jan, atau troll sudah]
+        dateSheet --> itsJojo: CONFIRM_DATE [5 Jan, jojoTrollSeen = false]
+        itsJojo --> editing: 1,5 dtk (tanggal tetap terisi)
         editing --> checking: SUBMIT [semua terisi]
-        checking --> itsJojo: tgl = 3 Jan
         checking --> realWrong: ada field salah
-        itsJojo --> editing: DISMISS
         realWrong --> editing: otomatis / tap
     }
     form --> fakeWrong: SUBMIT benar [fakeWrong belum pernah]
@@ -69,7 +69,8 @@ stateDiagram-v2
 | `identityPassed` | bool | ya | lewati B2–B3 saat buka ulang |
 | `form.city / day / month / year` | nilai | tidak | sengaja gak disimpan, form-nya pendek |
 | `wrong.city / date / year` | angka | ya | hint tetap muncul walau refresh, biar gak stuck |
-| `jojoSeen` | bool | ya | pilih varian punchline B5 |
+| `jojoTrollSeen` | bool | ya | troll "ITU JOJO!!" saat pilih 5 Januari cuma sekali |
+| `pickedThreeJan` | bool | ya | tambahan kalimat di punchline B5 |
 | `fakeWrongSeen` | bool | ya | troll "SALAH!" palsu cuma sekali |
 | `rejected` | daftar id | ya | badge "Cocok buat kamu" + catatan penolakan |
 | `hired` | bool | ya | phase 1 selesai |
@@ -82,7 +83,7 @@ stateDiagram-v2
 | welcome | TAP_THANKS | identityPrompt | unlock audio, bunyi "ding" |
 | identityPrompt | PICK_CECEH | identityOk → form | simpan `identityPassed` |
 | form | SUBMIT (Bandung, 5, Januari, 1999) | fakeWrong | troll B5 |
-| fakeWrong | TAP_RETRY | jojoPunchline | varian bergantung `jojoSeen` |
+| fakeWrong | TAP_RETRY | jojoPunchline | tambahan kalimat kalau `pickedThreeJan` |
 | jojoPunchline | TAP_CONTINUE | storyIntro | simpan milestone `story` |
 | storyIntro | TAP_NEXT | timeTravel → jobstreet.list | simpan milestone `jobstreet` |
 | jobstreet | APPLY(bca-finance) | applying → hired | simpan `hired`, milestone `offer` |
@@ -90,7 +91,7 @@ stateDiagram-v2
 
 ## Path salah dan kesempatan lelucon
 
-Validasi dicek saat SUBMIT, bukan saat milih, supaya cuma ada satu titik pemeriksaan. Urutan prioritas kalau ada beberapa yang salah: **Jojo dulu**, lalu kota, tanggal, tahun. Semua field yang salah ditandai merah, tapi lelucon yang muncul cuma satu, yaitu yang prioritasnya paling tinggi, biar gak numpuk.
+Validasi jawaban salah dicek saat SUBMIT. Satu-satunya pengecualian adalah troll "ITU JOJO!!", yang muncul saat milih 5 Januari di picker. Itu troll, bukan validasi, dan gak mengunci apa pun. Urutan prioritas kalau ada beberapa yang salah: tanggal 3 Januari dulu, lalu kota, tanggal lain, tahun. Semua field yang salah ditandai merah, tapi lelucon yang muncul cuma satu, yaitu yang prioritasnya paling tinggi, biar gak numpuk.
 
 ### Identitas (B3)
 
@@ -105,7 +106,8 @@ Validasi dicek saat SUBMIT, bukan saat milih, supaya cuma ada satu titik pemerik
 
 | Kondisi | Hitungan | Respon 1x salah | Hint 2x salah | 3x salah ke atas |
 |---|---|---|---|---|
-| Tanggal = 3 Januari | `wrong.date` +1, `jojoSeen` | **"ITU JOJO!!"** layar penuh, flash + shake | "Clue: 2 hari setelah ultah Jojo" | angka 5 di picker diberi titik |
+| Konfirmasi 5 Januari di picker (benar), pertama kali | tidak dihitung, `jojoTrollSeen` | **"ITU JOJO!!"** layar penuh, flash + shake, 1,5 dtk, tanggal tetap terisi + label "diragukan suami" | – | – |
+| Tanggal = 3 Januari (saat submit) | `wrong.date` +1, `pickedThreeJan` | "Nah itu mah BENERAN ultah Jojo" | "Clue: yang tadi dibilang Jojo itu justru bener" | angka 5 di picker diberi titik |
 | Tanggal hampir (4 atau 6 Jan) | `wrong.date` +1 | "Nyaris, tapi nyaris gak dapet kado" | sama dengan di atas | sama |
 | Tanggal lain (bulan salah dll.) | `wrong.date` +1 | ledekan umum | "Clue: awal tahun, pas orang masih semangat resolusi" | titik di Januari dan 5 |
 | Kota tetangga Bandung (Cimahi, Sumedang, dll.) | `wrong.city` +1 | "Deket, tapi bukan" | "Clue: kota kembang" | Bandung diberi titik |
@@ -121,7 +123,7 @@ Hint itu per field: salah 2x di tahun gak bikin hint kota muncul. Setelah 3x sal
 | Kondisi | Respon |
 |---|---|
 | Submit benar, `fakeWrongSeen = false` | layar SALAH, field dikunci, "Coba Lagi" aktif setelah 800 ms |
-| Tap "Coba Lagi" | punchline Jojo (varian A kalau `jojoSeen = false`, varian B callback kalau `true`) |
+| Tap "Coba Lagi" | punchline Jojo, plus kalimat tambahan kalau `pickedThreeJan` |
 | Submit benar, `fakeWrongSeen = true` (sudah pernah, misal setelah refresh) | langsung ke storyIntro dengan centang hijau |
 | Back/refresh saat layar SALAH | `fakeWrongSeen` sudah tersimpan begitu layar SALAH tampil, jadi buka ulang langsung ke punchline |
 
@@ -168,7 +170,7 @@ Progress disimpan di `localStorage` key `ceceh:v1`, per phase: `{ version, phase
 - **Audio terkunci lagi setiap kali halaman dimuat.** Kalau resume di layar selain welcome, tap pertama di mana saja membuka audio. Gak ada bunyi yang wajib sebelum tap itu.
 - **Mode privat Safari / storage diblokir:** penyimpanan dibungkus `try/catch`, fallback ke memori. Game tetap jalan, cuma gak bisa resume.
 - **Versi skema:** kalau `version` beda dari yang diharapkan kode, data lama dibuang dan mulai dari welcome. Ini cuma kejadian kalau Gilang update struktur sebelum hari H.
-- **Main ulang:** di layar offer ada link kecil "Main lagi dari awal" dengan konfirmasi. Fungsinya reset `p1` saja, termasuk semua flag troll, supaya Ceceh bisa pamer ke orang lain.
+- **Main ulang:** gak ada di Phase 1. Ditaruh di phase terakhir (keputusan Gilang).
 - **Reset buat Gilang:** `?reset=1` di URL menghapus semua progress. Gak ditampilkan di UI.
 
 ## Penjaga umum
