@@ -1,0 +1,67 @@
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import gsap from 'gsap';
+import { copy } from '../copy';
+import { Button3D } from '../../../ui/Button3D';
+import { reducedMotion } from '../../../core/motion';
+import { sfx, unlock } from '../../../core/audio';
+
+interface Props {
+  dimmed: boolean;
+  onThanks: () => void;
+}
+
+export function Welcome({ dimmed, onThanks }: Props) {
+  const root = useRef<HTMLElement>(null);
+  const [age, setAge] = useState(reducedMotion() ? 28 : 0);
+  const tapped = useRef(false);
+
+  useLayoutEffect(() => {
+    if (reducedMotion() || !root.current) return;
+    const q = gsap.utils.selector(root.current);
+    const counter = { n: 0 };
+    const tl = gsap.timeline();
+    tl.from(q('.welcome__hello span'), { opacity: 0, y: 18, rotate: -8, stagger: 0.045, duration: 0.3, ease: 'back.out(2)' })
+      .from(q('.welcome__title'), { opacity: 0, y: 10, duration: 0.3 }, '-=0.1')
+      .to(counter, { n: 28, duration: 1.2, ease: 'power2.out', onUpdate: () => setAge(Math.round(counter.n)) }, '<')
+      .from(q('.welcome__cta'), { opacity: 0, scale: 0.6, duration: 0.4, ease: 'back.out(2.5)' })
+      .add(() => {
+        gsap.to(q('.welcome__cta .btn3d'), { scale: 1.03, repeat: -1, yoyo: true, duration: 0.9, ease: 'sine.inOut' });
+      });
+    return () => tl.kill();
+  }, []);
+
+  const thanks = () => {
+    if (tapped.current) return;
+    tapped.current = true;
+    unlock();
+    sfx.ding();
+    setTimeout(() => {
+      sfx.scratch();
+      onThanks();
+    }, 500);
+  };
+
+  return (
+    <main class={`desk desk--center${dimmed ? ' is-dimmed' : ''}`} ref={root} inert={dimmed}>
+      <section class="welcome">
+        <h1 class="welcome__hello scribble" aria-label={copy.welcome.hello}>
+          {[...copy.welcome.hello].map((ch, i) => (
+            <span key={i} aria-hidden="true">
+              {ch === ' ' ? ' ' : ch}
+            </span>
+          ))}
+        </h1>
+        <p class="welcome__title">
+          {copy.welcome.titleBefore}
+          <span class="welcome__age" aria-label="28">
+            {age}
+          </span>
+          {copy.welcome.titleAfter}
+        </p>
+        <div class="welcome__cta">
+          <Button3D onClick={thanks}>{copy.welcome.cta}</Button3D>
+        </div>
+      </section>
+    </main>
+  );
+}

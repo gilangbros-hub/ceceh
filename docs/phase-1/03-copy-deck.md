@@ -4,7 +4,7 @@ Checkpoint 3 dari 5. Ini teks final yang bakal masuk ke kode. Tiap baris punya *
 
 ## Suara
 
-- **Yang ngomong:** Gilang, sebagai "aku". Ceceh dipanggil "Ceceh", "Ceh", atau "kamu". Di surat-surat HRD yang ngomong si HRD, dengan bahasa sok formal.
+- **Yang ngomong:** Gilang, yang nyebut dirinya "Cencih". Ceceh dipanggil "Ceceh", "Ceh", atau "kamu". Di surat-surat HRD yang ngomong si HRD, dengan bahasa sok formal.
 - **Nada:** manja-ngeledek. Ngeledek Ceceh boleh, ngeledek diri sendiri (Gilang si pelupa ultah) wajib.
 - **Sunda:** bumbu, bukan bahasa utama. Paling sering satu kata per layar: atuh, euy, mah, teh, pisan, punten, enya, sanes, muhun.
 - **Tanda baca:** tanpa em dash. Kapital penuh cuma buat momen teriak (SALAH!, ITU JOJO!!, HIRED).
@@ -96,7 +96,7 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 |---|---|
 | `jojo.troll.title` | ITU JOJO!! |
 | `jojo.troll.sub` | 5 Januari mah ultah Jojo. Masa ultah sendiri lupa, Ceh? |
-| `jojo.troll.tag` | diragukan suami |
+| `jojo.troll.tag` | diragukan Cencih |
 
 `jojo.troll.tag` itu label kecil abu-abu di samping tanggal yang udah terisi.
 
@@ -108,7 +108,7 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 | `wrong.date.near` | 4 atau 6 Januari | Nyaris. Tapi nyaris gak dapet kado. |
 | `wrong.date.newYear` | 1 Januari | Itu mah tahun baru, Ceh. Kamu bukan kembang api. |
 | `wrong.date.generic.1` | lainnya | Ini ultah siapa atuh? |
-| `wrong.date.generic.2` | lainnya, kedua | Yakin? Kok aku gak inget. Eh, aku emang gak pernah inget sih. |
+| `wrong.date.generic.2` | lainnya, kedua | Yakin? Kok Cencih gak inget. Eh, Cencih emang gak pernah inget sih. |
 | `hint.date` | 2x salah | Clue: yang tadi dibilang Jojo itu justru bener. |
 | `hint.date.noTroll` | 2x salah, troll Jojo belum muncul | Clue: 2 hari setelah ultah Jojo. |
 
@@ -125,7 +125,7 @@ Urutan label tombol raden: `.0` awal → setelah layar error, tiap kali disentuh
 | `wrong.city.surabaya` | Surabaya | Jauh amat. Logat kamu teu aya "cak"-nya. |
 | `wrong.city.semarang` | Semarang | Lumpia enak, tapi bukan. |
 | `wrong.city.generic` | kota lain | Sanes atuh. Masa lupa lahir di mana. |
-| `hint.city` | 2x salah | Clue: kota kembang. Yang Persib-nya nomor satu. |
+| `hint.city` | 2x salah | Clue: kota kembang. Yang Persib-nya kamu tau tapi gak peduli. |
 
 ### Jawaban salah · tahun
 
@@ -146,8 +146,8 @@ Setelah 3x salah di satu field, jawaban benar di picker dikasih titik kecil. Tan
 | `fake.sub` | Data tidak cocok dengan sistem. |
 | `fake.retry` | Coba Lagi |
 | `punch.title` | Eh iya deng, bener.. yang 3 Januari kan Jojo bukan Ceceh |
-| `punch.sub` | Maaf ya, Ceh. Suamimu emang gitu. |
-| `punch.sub.pickedThreeJan` | Maaf ya, Ceh. Suamimu emang gitu. Kamu juga sempet ikut ketuker sih, jodoh emang. |
+| `punch.sub` | Maaf ya, Ceh. Cencih emang gitu. |
+| `punch.sub.pickedThreeJan` | Maaf ya, Ceh. Cencih emang gitu. Kamu juga sempet ikut ketuker sih, jodoh emang. |
 | `punch.cta` | Lanjutkan |
 | `fake.skip` | Data cocok. Ini Ceceh asli. |
 
@@ -170,6 +170,7 @@ Setelah 3x salah di satu field, jawaban benar di picker dikasih titik kecil. Tan
 | `js.search` | Risk Management Officer |
 | `js.count` | 5 lowongan ditemukan |
 | `js.card.salary` | Gaji dirahasiakan |
+| `js.card.location` | Jakarta Selatan (BCA Finance: Lebak Bulus, Jakarta Selatan) |
 | `js.card.posted` | Diposting 2 hari lalu |
 | `js.card.badge` | Cocok buat kamu |
 | `js.allRejected` | Tinggal satu yang belum nolak kamu. |
@@ -233,7 +234,7 @@ Semua lowongan berbagi struktur yang sama: **Tentang perusahaan**, **Tanggung ja
 - Teliti, analitis, dan bisa kerja dengan data besar.
 - ⟡ Dipanggil "Teteh" atau "Ceceh" oleh minimal satu orang.
 
-**Benefit:** BPJS, THR, meja kerja yang udah ada papan namanya (kok bisa?).
+**Benefit:** BPJS, THR, makan siang Gyukaku tiap Jumat, Bakso Samrat tiap Senin, Bubur Yuyu buat sarapan, Bakso Gilang (Gilang-nya belum termasuk). Kok tau semua?
 
 ### BCA Finance
 
@@ -280,7 +281,7 @@ Struktur: label status "Tidak Lolos", sapaan "Yth. Sheilla,", isi, penutup "Horm
 
 | Key | Teks isi |
 |---|---|
-| `reject.leftgroup` | Terima kasih atas lamarannya. Setelah pertimbangan matang, kami memutuskan tidak menerima orang yang nantinya bakal ninggalin kami juga. Cukup satu orang aja yang begitu. (Salam buat calon suamimu. Kamu belum kenal dia, santai.) |
+| `reject.leftgroup` | Terima kasih atas lamarannya. Kami memutuskan tidak menerima Anda. Bukan karena kurang, tapi calon suami Anda lagi kerja di sini, dan kalian belum waktunya ketemu. Nanti aja, di kantor lain. (Dia juga belum tau kamu ada. Kasian.) |
 | `reject.ngadira` | Kualifikasi Anda terlalu masuk akal. Kami mencari kandidat yang lebih ngadi-ngadi. Silakan coba lagi setelah Anda cukup ngadi-ngadi. |
 | `reject.aceceh` | Posisi ini khusus untuk Ceceh. Sistem kami mendeteksi Anda sebagai Raden Gemalla Rachma Dewi Wiratmadja. Ketauan dari KTP. |
 | `reject.tough` | Mohon maaf, Anda terlalu soft untuk kami. Saat interview Anda tersenyum. Di perusahaan kami, senyum tergolong risiko operasional. |
@@ -309,14 +310,14 @@ Struktur: label status "Tidak Lolos", sapaan "Yth. Sheilla,", isi, penutup "Horm
 | `offer.greeting` | Yth. Sheilla, |
 | `offer.body` | Selamat! Kamu resmi bergabung sebagai Risk Management Officer di BCA Finance, mulai November 2021. |
 | `offer.teaser` | Hari pertama kamu dimulai… |
-| `offer.cta` | Masuk kantor → |
+| `offer.cta` | Masuk kantor |
 | `offer.placeholder` | Kartu akses kamu lagi dicetak HRD. Balik lagi nanti ya, Ceh. |
 
 `offer.placeholder` cuma dipakai selama Phase 2 belum ada.
 
-## Pertanyaan buat Gilang
+## Keputusan Gilang (checkpoint 3)
 
-1. **Suara "aku" dan "suamimu".** Gue asumsiin narator itu lo, ngomong ke Ceceh pakai aku/kamu. Kalau sehari-hari kalian pakai sapaan lain, misalnya "Aa" atau nama, kasih tahu, gue ganti semua sekaligus.
-2. **Lokasi kantor BCA Finance** Ceceh dulu di mana? Kartu lowongan butuh lokasi, dan ini fakta yang harus cocok. Semua lowongan lain bakal disamain lokasinya.
-3. **"Salam buat calon suamimu, kamu belum kenal dia"** di penolakan LeftGROUP: timeline-nya bener kan, kalian ketemu di BAF jadi Oktober 2021 belum kenal?
-4. **Persib** di hint kota: aman, atau Ceceh malah gak peduli bola sama sekali?
+1. Gilang = **Cencih**, Sheilla = **Ceceh**. Narator nyebut dirinya Cencih.
+2. BCA Finance di **Lebak Bulus**, Jakarta Selatan.
+3. Oktober 2021 belum kenal sama sekali. Boleh spill: calon suaminya lagi kerja di LeftGROUP.
+4. Ceceh gak peduli bola tapi tau Persib. Suka kuliner: Bakso Samrat, Gyukaku, Bakso Gilang, Bubur Yuyu.
