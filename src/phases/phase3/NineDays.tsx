@@ -4,6 +4,7 @@ import { useLoop } from '../../components/career/useLoop';
 import { useBackHandler } from '../../core/backGuard';
 import { formatDate } from '../../core/age';
 import { sfx } from '../../core/audio';
+import { Person } from './chapters/People';
 import { Button3D } from '../../ui/Button3D';
 
 const c = copy.nine;
@@ -107,7 +108,7 @@ export function NineDays({ onDate, onDone }: Props) {
               <g key={x}>
                 <ellipse cx={x} cy="40" rx="22" ry="16" fill="#fff" stroke="#1B2A4A" stroke-width="2" />
                 <circle cx={x} cy="42" r="8" fill="#7a3e22" />
-                <rect x={x - 24} y="22" width="48" height={34 * lid.current} fill="#f0c7a4" />
+                <rect x={x - 24} y="22" width="48" height={34 * Math.max(0, lid.current)} fill="#f0c7a4" />
                 <circle cx={x} cy="40" r="20" fill="none" stroke="#e88aa8" stroke-width="3" />
               </g>
             ))}
@@ -120,13 +121,12 @@ export function NineDays({ onDate, onDone }: Props) {
           {peek && (
             <div class="peek">
               <span class="peek__label">{c.peek}</span>
-              <svg viewBox="0 0 80 48" class="peek__svg" aria-hidden="true">
-                <rect x="6" y="30" width="68" height="6" fill="#8a6a4a" />
-                <circle cx="40" cy="14" r="9" fill="#2b2522" />
-                <path d="M26 30c2-8 8-10 14-10s12 2 14 10z" fill="#1B2A4A" />
+              <svg viewBox="0 0 80 56" class="peek__svg" aria-hidden="true">
+                <Person look="cencih" box={[20, 0, 40, 45]} />
+                <rect x="4" y="38" width="72" height="6" rx="1" fill="#8a6a4a" />
                 {/* the laptop is upside down: screen below the hinge */}
-                <rect x="28" y="36" width="24" height="10" fill="#56637b" />
-                <rect x="28" y="28" width="24" height="3" fill="#9aa7bd" />
+                <rect x="28" y="44" width="24" height="11" rx="1" fill="#56637b" />
+                <rect x="26" y="35" width="28" height="3" rx="1" fill="#9aa7bd" />
               </svg>
             </div>
           )}

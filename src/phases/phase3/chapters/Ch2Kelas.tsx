@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { copy } from '../copy';
 import { useLoop, type GameProps } from '../../../components/career/useLoop';
 import { sfx } from '../../../core/audio';
+import { Person } from './People';
 
 const c = copy.ch2;
 const PARAMS = [
@@ -112,21 +113,10 @@ export function Ch2Kelas({ difficulty, paused, onWin, onLose }: GameProps) {
       </div>
 
       <div class="seat seat--me">
-        <svg viewBox="0 0 48 56" class="seat__svg" aria-hidden="true">
-          <path d="M8 56c2-12 8-18 16-18s14 6 16 18z" fill="#6f93d9" />
-          <circle cx="16" cy="48" r="2" fill="#e6c46a" />
-          <circle cx="33" cy="50" r="2" fill="#e6c46a" />
-          <path d="M10 30c-2-16 6-24 14-24s16 8 14 24c-2 8-4 12-6 14H16c-2-2-4-6-6-14z" fill="#7a3e22" />
-          <circle cx="24" cy="24" r="9" fill="#f0c7a4" />
-          <circle cx={st.looking ? 26 : 20} cy="24" r="3.4" fill="none" stroke="#e88aa8" stroke-width="1.6" />
-          <circle cx={st.looking ? 33 : 28} cy="24" r="3.4" fill="none" stroke="#e88aa8" stroke-width="1.6" />
-        </svg>
+        <Person look="sheilla" mood={st.looking ? 'look' : 'smile'} class="seat__svg" />
       </div>
       <div class={`seat seat--him${st.looking ? ' is-seen' : ''}`}>
-        <svg viewBox="0 0 48 56" class="seat__svg" aria-hidden="true">
-          <path d="M8 56c2-12 8-18 16-18s14 6 16 18z" fill="#1B2A4A" />
-          <circle cx="24" cy="24" r="10" fill="#2b2522" />
-        </svg>
+        <Person look="cencih" class="seat__svg" />
         <span class="seat__tag">{c.nametag}</span>
       </div>
 

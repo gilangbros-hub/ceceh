@@ -2,6 +2,7 @@ import { useRef, useState } from 'preact/hooks';
 import { copy } from '../copy';
 import { useLoop, type GameProps } from '../../../components/career/useLoop';
 import { sfx } from '../../../core/audio';
+import { Person } from './People';
 
 const c = copy.ch4;
 const START = 18;
@@ -238,14 +239,7 @@ export function Ch4Lembur({ difficulty, paused, onWin, onLose, startHour, onChec
             </svg>
             <span class="ot__lcd">{c.radio}</span>
           </span>
-          <svg viewBox="0 0 64 64" class="ot__face" aria-hidden="true">
-            <path d="M10 40c-4-24 8-34 22-34s26 10 22 34c-2 10-6 16-8 20H18c-2-4-6-10-8-20z" fill="#7a3e22" />
-            <circle cx="32" cy="32" r="14" fill="#f0c7a4" />
-            <circle cx="26" cy="31" r="5" fill="none" stroke="#e88aa8" stroke-width="2" />
-            <circle cx="38" cy="31" r="5" fill="none" stroke="#e88aa8" stroke-width="2" />
-            <path d="M27 41c3-2 7-2 10 0" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round" />
-            <path class="ot__tear" d="M24 36c-1.5 3-1.5 5 0 6 1.5-1 1.5-3 0-6z" fill="#6f93d9" />
-          </svg>
+          <Person look="sheilla" mood="sad" class="ot__face" />
           <span class="ot__card">{c.cry}</span>
           <span class="ot__hint">{c.cryHint}</span>
         </button>

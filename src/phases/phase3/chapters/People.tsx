@@ -1,50 +1,220 @@
-// Small drawn people for Phase 3. Told apart by hair and top colour; Sheilla keeps her portrait look
-// (wavy auburn hair, pink round glasses, blue cardigan with yellow flowers).
+// Drawn people for Phase 3: flat bust portraits on one 64x72 grid, same face construction for everyone,
+// told apart by hair, clothes and accessories. Sheilla follows her portrait (wavy auburn hair,
+// pink round glasses, blue cardigan with yellow flowers over a black top).
 
-export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita';
+export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita' | 'cencih';
+export type Mood = 'smile' | 'look' | 'sad';
 
-const SKIN = '#f0c7a4';
+const SKIN = '#f3cfb0';
+const SKIN_SHADE = '#e2b08c';
+const INK = '#2a1f1a';
 
-export function Person({ look }: { look: Look }) {
+const TOP: Record<Look, string> = {
+  sheilla: '#6f93d9',
+  bunga: '#E8667F',
+  sisi: '#2E9E6B',
+  anggita: '#F2B632',
+  cencih: '#3d5f8f',
+};
+
+const HAIR: Record<Look, string> = {
+  sheilla: '#7a3e22',
+  bunga: '#3a2a22',
+  sisi: '#1f1a17',
+  anggita: '#4a3020',
+  cencih: '#241d1a',
+};
+
+/** Hair behind the head and shoulders. */
+function HairBack({ look }: { look: Look }) {
+  const c = HAIR[look];
+  switch (look) {
+    case 'sheilla':
+      return (
+        <>
+          <path d="M15 31C13 15 23 9 32 9c10 0 19 6 17 22 0 10 5 16 3 26-3 6-7 8-10 8 2-6 1-9 0-10H22c-1 4-2 9-1 10-3 0-7-2-10-8-2-10 4-16 4-26z" fill={c} />
+          {/* wave strands */}
+          <path d="M16 44c3 4 1 8 3 12M48 44c-3 4-1 8-3 12M14 52c2 3 1 6 3 8M50 52c-2 3-1 6-3 8" fill="none" stroke="#5e2d18" stroke-width="1.4" stroke-linecap="round" />
+        </>
+      );
+    case 'bunga':
+      return <path d="M16 33C14 16 23 10 32 10s18 6 16 23c0 5-1 10-3 13H19c-2-3-3-8-3-13z" fill={c} />;
+    case 'sisi':
+      return (
+        <>
+          <path d="M43 13c10-2 15 6 14 16-1 8-4 13-6 16 0-8-2-15-6-19z" fill={c} />
+          <rect x="41" y="12" width="6" height="5" rx="2.5" transform="rotate(-20 44 14)" fill="#FFC53D" />
+        </>
+      );
+    case 'anggita':
+      return <path d="M16 30C15 15 24 10 32 10s17 5 16 20l2 30H14z" fill={c} />;
+    default:
+      return null;
+  }
+}
+
+/** Hair on top of the head: fringe, parting, cap. */
+function HairFront({ look }: { look: Look }) {
+  const c = HAIR[look];
+  switch (look) {
+    case 'sheilla':
+      return (
+        <>
+          <path d="M18 31c-1-12 6-18 15-18 9 0 15 6 14 18-3-7-8-10-13-10-2 3-6 5-9 5-3 1-5 3-7 5z" fill={c} />
+          <path d="M33 14c-4 4-6 8-7 12" fill="none" stroke="#9c5434" stroke-width="1.4" stroke-linecap="round" />
+        </>
+      );
+    case 'bunga':
+      return (
+        <>
+          <path d="M18 31c-1-12 6-18 14-18s15 6 14 18c-1-3-2-5-3-6H21c-1 1-2 3-3 6z" fill={c} />
+          <path d="M20 26c3-1 21-1 24 0" stroke="#55402f" stroke-width="1.2" />
+        </>
+      );
+    case 'sisi':
+      return (
+        <>
+          <path d="M18 29c-1-11 6-16 14-16s15 5 14 16c-4-6-9-8-14-8s-10 2-14 8z" fill={c} />
+          <path d="M24 17c4-2 12-2 16 0" fill="none" stroke="#3a322c" stroke-width="1.2" stroke-linecap="round" />
+        </>
+      );
+    case 'anggita':
+      return (
+        <>
+          <path d="M18 32c0-12 6-18 14-18-2 6-7 12-14 18z" fill={c} />
+          <path d="M46 32c0-12-6-18-14-18 2 6 7 12 14 18z" fill={c} />
+        </>
+      );
+    case 'cencih':
+      return (
+        <>
+          <path d="M18 28c-1-11 6-17 15-17 9 0 15 6 13 17-2-5-6-7-10-7-4 1-6 3-10 3-3 0-6 1-8 4z" fill={c} />
+          <path d="M28 15c4-2 10-1 13 2" fill="none" stroke="#4a3d36" stroke-width="1.2" stroke-linecap="round" />
+        </>
+      );
+  }
+}
+
+function Clothes({ look }: { look: Look }) {
+  const top = TOP[look];
+  switch (look) {
+    case 'sheilla':
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          {/* black top showing through the open cardigan */}
+          <path d="M25 53c2 6 12 6 14 0l3 19H22z" fill="#1B2A4A" />
+          {[
+            [13, 63],
+            [49, 61],
+            [17, 70],
+            [47, 69],
+          ].map(([x, y]) => (
+            <g key={`${x}-${y}`} fill="#e6c46a">
+              <circle cx={x} cy={y - 1.6} r="1.3" />
+              <circle cx={x + 1.6} cy={y} r="1.3" />
+              <circle cx={x} cy={y + 1.6} r="1.3" />
+              <circle cx={x - 1.6} cy={y} r="1.3" />
+              <circle cx={x} cy={y} r="0.9" fill="#fff6dc" />
+            </g>
+          ))}
+          <path d="M25 53l-2 19M39 53l2 19" stroke="#5a7bc0" stroke-width="1.2" />
+        </>
+      );
+    case 'bunga':
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          <path d="M24 52l8 6 8-6 3 4-11 4-11-4z" fill="#fff" />
+        </>
+      );
+    case 'cencih':
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          <path d="M25 52l7 9 7-9" fill="#e9eef5" />
+          <path d="M32 61v11" stroke="#2c4870" stroke-width="1.2" />
+        </>
+      );
+    default:
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          <path d="M25 53c2 4 12 4 14 0" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.4" />
+        </>
+      );
+  }
+}
+
+function Face({ look, mood }: { look: Look; mood: Mood }) {
+  const dx = mood === 'look' ? 1.6 : 0;
   return (
-    <svg viewBox="0 0 48 56" class="person" aria-hidden="true">
-      {look === 'anggita' && <path d="M10 22c0-12 6-16 14-16s14 4 14 16v20H10z" fill="#4a3020" />}
-      {look === 'sheilla' && <path d="M8 26c-2-14 6-20 16-20s18 6 16 20c-1 8-3 14-5 18H13c-2-4-4-10-5-18z" fill="#7a3e22" />}
+    <>
+      <circle cx="19.5" cy="32" r="3" fill={SKIN_SHADE} />
+      <circle cx="44.5" cy="32" r="3" fill={SKIN_SHADE} />
+      {look === 'anggita' && (
+        <>
+          <circle cx="19" cy="36" r="1.3" fill="#FFC53D" />
+          <circle cx="45" cy="36" r="1.3" fill="#FFC53D" />
+        </>
+      )}
+      <ellipse cx="32" cy="30" rx="13" ry="14.5" fill={SKIN} />
+      {/* brows */}
       <path
-        d="M6 56c1-10 8-16 18-16s17 6 18 16z"
-        fill={{ sheilla: '#6f93d9', bunga: '#E8667F', sisi: '#2E9E6B', anggita: '#FFC53D' }[look]}
+        d={mood === 'sad' ? 'M23.5 26.5l5 -1.2M35.5 25.3l5 1.2' : 'M23.5 26c2-1 4-1 5 0M35.5 26c1-1 3-1 5 0'}
+        fill="none"
+        stroke={HAIR[look]}
+        stroke-width="1.4"
+        stroke-linecap="round"
       />
+      {/* eyes */}
+      <ellipse cx={26.5 + dx} cy="31.5" rx="1.8" ry="2.3" fill={INK} />
+      <ellipse cx={37.5 + dx} cy="31.5" rx="1.8" ry="2.3" fill={INK} />
+      <circle cx={27.1 + dx} cy="30.7" r="0.6" fill="#fff" />
+      <circle cx={38.1 + dx} cy="30.7" r="0.6" fill="#fff" />
+      <ellipse cx="23.5" cy="36.5" rx="2.6" ry="1.5" fill="#f08f8f" opacity="0.45" />
+      <ellipse cx="40.5" cy="36.5" rx="2.6" ry="1.5" fill="#f08f8f" opacity="0.45" />
+      <path d="M32 33c.8 1.4.6 2.4-.8 2.6" fill="none" stroke={SKIN_SHADE} stroke-width="1.2" stroke-linecap="round" />
+      <path
+        d={mood === 'sad' ? 'M29 40.5c2-1.6 4-1.6 6 0' : 'M28.5 38.5c2 2.4 5 2.4 7 0'}
+        fill="none"
+        stroke="#8a3b3b"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
+      {mood === 'sad' && <path class="person__tear" d="M26 35c-1.4 2.4-1.4 4 0 4.6 1.4-.6 1.4-2.2 0-4.6z" fill="#6f93d9" />}
       {look === 'sheilla' && (
         <>
-          <circle cx="15" cy="50" r="1.8" fill="#e6c46a" />
-          <circle cx="33" cy="51" r="1.8" fill="#e6c46a" />
-          <path d="M20 41l4 8 4-8" fill="#1B2A4A" />
+          <circle cx="26.5" cy="31.5" r="4.8" fill="rgba(232,138,168,0.22)" stroke="#e88aa8" stroke-width="1.5" />
+          <circle cx="37.5" cy="31.5" r="4.8" fill="rgba(232,138,168,0.22)" stroke="#e88aa8" stroke-width="1.5" />
+          <path d="M31.3 31.2c.5-.5 1-.5 1.4 0M21.7 31l-2-1M42.3 31l2-1" fill="none" stroke="#e88aa8" stroke-width="1.3" stroke-linecap="round" />
         </>
       )}
-      <circle cx="24" cy="24" r="10" fill={SKIN} />
-      {look === 'bunga' && <path d="M13 26c-1-10 4-15 11-15s12 5 11 15c-3-6-6-8-11-8s-8 2-11 8z" fill="#3a2a22" />}
-      {look === 'sisi' && (
-        <>
-          <path d="M14 22c0-8 4-11 10-11s10 3 10 11c-4-4-16-4-20 0z" fill="#1f1a17" />
-          <path d="M33 16c6 0 8 6 6 14-2-4-4-6-6-7z" fill="#1f1a17" />
-        </>
-      )}
-      {look === 'anggita' && <path d="M14 22c0-8 4-11 10-11s10 3 10 11c-4-5-16-5-20 0z" fill="#4a3020" />}
-      {look === 'sheilla' && (
-        <>
-          <path d="M14 22c0-8 4-12 10-12s10 4 10 12c-3-5-7-6-10-6s-7 1-10 6z" fill="#7a3e22" />
-          <circle cx="20" cy="25" r="3.4" fill="rgba(232,138,168,0.25)" stroke="#e88aa8" stroke-width="1.4" />
-          <circle cx="28" cy="25" r="3.4" fill="rgba(232,138,168,0.25)" stroke="#e88aa8" stroke-width="1.4" />
-          <path d="M23.4 25h1.2" stroke="#e88aa8" stroke-width="1.2" />
-        </>
-      )}
-      {look !== 'sheilla' && (
-        <>
-          <circle cx="20" cy="25" r="1.4" fill="#1B2A4A" />
-          <circle cx="28" cy="25" r="1.4" fill="#1B2A4A" />
-        </>
-      )}
-      <path d="M21 29.5c2 1.5 4 1.5 6 0" fill="none" stroke="#1B2A4A" stroke-width="1.2" stroke-linecap="round" />
+    </>
+  );
+}
+
+/** A head-and-shoulders portrait. `mood` changes the face only. */
+export function Person({
+  look,
+  mood = 'smile',
+  class: cls = 'person',
+  box,
+}: {
+  look: Look;
+  mood?: Mood;
+  class?: string;
+  /** x, y, width, height when nested inside another svg */
+  box?: [number, number, number, number];
+}) {
+  const at = box ? { x: box[0], y: box[1], width: box[2], height: box[3] } : {};
+  return (
+    <svg viewBox="0 0 64 72" class={box ? undefined : cls} aria-hidden="true" {...at}>
+      <HairBack look={look} />
+      <Clothes look={look} />
+      <path d="M27 42h10v11c-3 2-7 2-10 0z" fill={SKIN_SHADE} />
+      <Face look={look} mood={mood} />
+      <HairFront look={look} />
     </svg>
   );
 }
