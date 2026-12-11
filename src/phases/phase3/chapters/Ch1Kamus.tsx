@@ -23,18 +23,34 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-/** Bro Yuls: div head with slicked hair, lanyard, and a laugh that grows. */
-export function BroYuls() {
+/** Bro Yuls, div head: tall quiff, thin moustache, patterned shirt, BAF lanyard. Covers his mouth to laugh. */
+export function BroYuls({ laughing }: { laughing?: boolean }) {
   return (
-    <svg viewBox="0 0 64 72" class="yuls__svg" aria-hidden="true">
-      <path d="M8 72c2-16 12-24 24-24s22 8 24 24z" fill="#2E9E6B" />
-      <path d="M28 48l4 14 4-14" fill="#fff" />
-      <path d="M22 50l10 22 10-22" fill="none" stroke="#D62839" stroke-width="2" />
-      <circle cx="32" cy="28" r="15" fill="#e8b98f" />
-      <path d="M16 24c2-12 30-14 32 0-6-6-22-8-32 0z" fill="#1B2A4A" />
-      <circle cx="26" cy="29" r="2" fill="#1B2A4A" />
-      <circle cx="38" cy="29" r="2" fill="#1B2A4A" />
-      <path d="M25 36c4 4 10 4 14 0" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" />
+    <svg viewBox="0 0 72 84" class="yuls__svg" aria-hidden="true">
+      <path d="M8 84c2-18 13-26 28-26s26 8 28 26z" fill="#1F6E5A" />
+      {[16, 28, 44, 56, 22, 50].map((x, i) => (
+        <circle key={i} cx={x} cy={i < 4 ? 74 : 66} r="2.4" fill="#FFC53D" opacity="0.85" />
+      ))}
+      <path d="M28 58l8 10 8-10" fill="#fff" />
+      <path d="M26 60l10 16 10-16" fill="none" stroke="#D62839" stroke-width="2.4" />
+      <rect x="30" y="72" width="12" height="10" rx="2" fill="#fff" stroke="#1B2A4A" stroke-width="1" />
+      <text x="36" y="79.5" text-anchor="middle" font-size="5" font-weight="600" fill="#0B6E4F">BAF</text>
+      <circle cx="36" cy="36" r="16" fill="#e8b98f" />
+      <path d="M19 34c-2-14 6-24 20-24 10 0 16 6 15 14-4-6-12-8-20-6-6 2-12 8-15 16z" fill="#1B2A4A" />
+      {laughing ? (
+        <>
+          <path d="M26 35q3-3 6 0M40 35q3-3 6 0" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" />
+          <path d="M28 41c4 1 12 1 16 0" stroke="#1B2A4A" stroke-width="2" />
+          <path d="M30 44c0-4 12-4 13 0l1 8c-4 2-10 2-14 0z" fill="#e8b98f" stroke="#c99470" stroke-width="1" />
+        </>
+      ) : (
+        <>
+          <circle cx="29" cy="35" r="2" fill="#1B2A4A" />
+          <circle cx="43" cy="35" r="2" fill="#1B2A4A" />
+          <path d="M29 42c4 1.5 10 1.5 14 0" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" />
+          <path d="M31 46c3 2 7 2 10 0" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round" />
+        </>
+      )}
     </svg>
   );
 }
@@ -114,7 +130,7 @@ export function Ch1Kamus({ difficulty, paused, onWin, onLose }: GameProps) {
         </span>
       </p>
       <div class="yuls">
-        <BroYuls />
+        <BroYuls laughing={fb?.kind === 'right'} />
         <div class="yuls__bubble">
           <span class="yuls__abbr">{question.abbr}</span>
           <span class="yuls__who">{c.speaker}</span>

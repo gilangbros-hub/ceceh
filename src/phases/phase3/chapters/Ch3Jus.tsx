@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'preact/hooks';
 import { copy, type Fruit } from '../copy';
 import { useLoop, type GameProps } from '../../../components/career/useLoop';
 import { sfx } from '../../../core/audio';
+import { JuiceCart, Person, type Look } from './People';
 
 const c = copy.ch3;
 const ALL: Fruit[] = ['mangga', 'wortel', 'alpukat', 'jambu', 'sirsak', 'melon'];
@@ -130,9 +131,7 @@ export function Ch3Jus({ difficulty, paused, onWin, onLose }: GameProps) {
           ))}
         </span>
       </p>
-      <div class="stall">
-        <span class="stall__sign">{c.vendor}</span>
-      </div>
+      <JuiceCart name={c.vendor} />
       <div class="gang">
         {orders.map((o, i) => {
           const done = o.ready ? mode === 'pick' : todo.indexOf(o) < served;
@@ -141,7 +140,7 @@ export function Ch3Jus({ difficulty, paused, onWin, onLose }: GameProps) {
             <div key={`${round}-${i}`} class={`friend${active ? ' is-active' : ''}${o.who === 'Sheilla' ? ' is-me' : ''}`}>
               {mode === 'show' && speaking === o && <span class="friend__bubble">{o.say}</span>}
               {mode === 'pick' && p.keep && !done && <span class="friend__note">{o.say}</span>}
-              <span class="friend__head" aria-hidden="true" />
+              <Person look={o.who.toLowerCase() as Look} />
               <span class="friend__name">{o.who}</span>
               {done && <Glass fruits={o.fruits} />}
             </div>
