@@ -1,6 +1,6 @@
 # Phase 3 · Era BAF · Beat Sheet
 
-Checkpoint 1 dari 5, revisi 3. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
+Checkpoint 1 dari 5, revisi 4. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
 
 ## Batas phase
 
@@ -9,8 +9,8 @@ Phase 3 dimulai pas Sheilla masuk BAF (Des 2022) dan selesai di hari jadian, **2
 | Phase | Isi | Kantor |
 |---|---|---|
 | 3 | BAF sampai jadian | BAF |
-| 4 | Pacaran, pindah ke Kreditplus (bulan belum tahu), lamaran Apr 2025, nikah Nov 2025, resign | Kreditplus |
-| 5 | Cuti nikah, BNI Finance Des 2025 (commute capek), Mitsui Leasing Feb 2026 (depan MRT), ending ulang tahun ke-28 (5 Jan 2027) | BNI Finance → Mitsui Leasing |
+| 4 | Pacaran, pindah ke Kreditplus Jun 2024, lamaran Apr 2025, nikah Sabtu 29 Nov 2025, resign dari Kreditplus | Kreditplus |
+| 5 | Cuti nikah seminggu, BNI Finance Des 2025 (masuk Senin setelah cuti) (commute capek), Mitsui Leasing Feb 2026 (depan MRT), ending ulang tahun ke-28 (5 Jan 2027) | BNI Finance → Mitsui Leasing |
 
 ## Fakta & timeline
 
@@ -152,7 +152,7 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
   - Keputusan: stempel **DITERIMA** · tanggal 2 Juni 2024
   - Catatan kaki: "Waktu penilaian: 9 hari sejak chat pertama. Penilai gak objektif."
   - Koleksi stiker Phase 3 dan status 3 bar
-- **Hook ke Phase 4:** notifikasi HP "Kreditplus mengundang kamu interview" → "Buka email". [KARANG] sampai Gilang ngasih cerita pindahnya.
+- **Hook ke Phase 4:** notifikasi HP "Kreditplus: Offering letter kamu udah siap" → "Buka email". Fakta: Sheilla pindah ke Kreditplus di bulan yang sama dengan jadian, Jun 2024. Coretan Cencih: "Baru jadian, langsung pindah kantor. Gak sabar ya, Ceh."
 - **Durasi:** 20 dtk.
 
 ## Anggaran waktu
@@ -198,6 +198,6 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
 
 ## Yang perlu dicek Gilang
 
-1. **Kapan pindah dari BAF ke Kreditplus?** Bulan aja cukup.
-2. **Cuti nikah 2 bulan** gak pas sama nikah Nov dan masuk BNI Des. Mungkin resign dari Kreditplus-nya sekitar Sep–Okt, terus libur sampai Desember? Atau BNI-nya Januari?
-3. **Tanggal telponan sampai subuh** gue karang Senin 27 Mei 2024. Kalau lo inget harinya, ganti.
+1. **Tanggal telponan sampai subuh** gue karang Senin 27 Mei 2024. Kalau lo inget harinya, ganti.
+
+Udah dijawab: Kreditplus Jun 2024; nikah 29 Nov 2025, cuti seminggu, Senin berikutnya masuk BNI Finance (bukan cuti 2 bulan).
