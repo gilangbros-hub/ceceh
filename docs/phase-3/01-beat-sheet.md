@@ -1,16 +1,16 @@
 # Phase 3 · Era BAF · Beat Sheet
 
-Checkpoint 1 dari 5, revisi 2. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
+Checkpoint 1 dari 5, revisi 3. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
 
 ## Batas phase
 
-Phase 3 dimulai pas Sheilla masuk BAF (Des 2022) dan selesai di hari jadian, **2 Juni 2024**. Peta sisanya (disetujui Gilang, tanggal masih ditunggu):
+Phase 3 dimulai pas Sheilla masuk BAF (Des 2022) dan selesai di hari jadian, **2 Juni 2024**. Peta sisanya (disetujui Gilang):
 
 | Phase | Isi | Kantor |
 |---|---|---|
 | 3 | BAF sampai jadian | BAF |
-| 4 | Pacaran, pindah ke Kreditplus, nikah, resign | Kreditplus |
-| 5 | Cuti nikah 2 bulan, BNI Finance (commute capek), Mitsui Leasing (depan MRT), ending ulang tahun ke-28 | BNI Finance → Mitsui Leasing |
+| 4 | Pacaran, pindah ke Kreditplus (bulan belum tahu), lamaran Apr 2025, nikah Nov 2025, resign | Kreditplus |
+| 5 | Cuti nikah, BNI Finance Des 2025 (commute capek), Mitsui Leasing Feb 2026 (depan MRT), ending ulang tahun ke-28 (5 Jan 2027) | BNI Finance → Mitsui Leasing |
 
 ## Fakta & timeline
 
@@ -30,7 +30,7 @@ Fakta dari Gilang:
 - Jabatan: **Risk Management Junior Specialist**, divisi **RMC** (Risk Management & Compliance).
 - Gilang udah di BAF duluan. Mereka ikut kelas bahasa Inggris yang sama tapi gak pernah ngobrol.
 - Sheilla yang chat duluan, nanya sertifikat kelas. Kelasnya udah hampir setahun, dan Gilang bukan adminnya. Modus.
-- Atasannya **Bro Yuls**: heboh dan dramatis, suka bikin singkatan aneh yang cringe, ketawanya "xixixixi".
+- **Ka There** = dept head Sheilla. **Bro Yuls** = div head: heboh dan dramatis, suka bikin singkatan aneh yang cringe, ketawanya "xixixixi".
 - Sheilla deket sama Bunga, Sisi, dan Anggita.
 - Lemburnya parah. Dia pernah nangis dengerin "Locked Out of Heaven" Bruno Mars saking stresnya.
 - Dia suka beli jus. Pesanannya: **mangga mix wortel**.
@@ -63,7 +63,8 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
   - "KPI" → Kita Pasti Imut
   - "ASAP" → Aku Sayang Anak-anak Pinter
   - "RMC" → Rapat Mulu, Cuy
-  - Puncak: "LOH" → Lembur Oh Hore. Semua kartu jawabannya sama. Gak bisa salah.
+  - "LOH" → Lembur Oh Hore. Semua kartu jawabannya sama. Gak bisa salah.
+  - Puncak, **singkatan asli Bro Yuls:** "BAF" → Bismillah Amanah Fatonah. Pilihan jebakan [KARANG]: "Bos Anti Fomo", "Butuh Asupan Food". Benar → Bro Yuls ketawa paling panjang, stempel "ASLI, BUKAN KARANGAN".
 - **Menang:** 6 benar. **Kalah:** 3 salah → "Kamu dikirim training singkatan" → coba lagi.
 - **Difficulty turun:** timer lebih panjang, pilihan jadi 2.
 - **Hasil:** Mental −5 ("cringe"), Saldo +10 (gaji pertama BAF). Stiker: "Lulus Kamus Bro Yuls, Xixixi".
@@ -130,8 +131,13 @@ Isi chat diambil persis dari screenshot WhatsApp yang dikirim Gilang.
 
 ### Transisi · 9 hari 🟢
 
-- Kalender di HUD loncat cepat dari 24 Mei ke 2 Juni 2024, satu hari per ketukan. Tiap hari muncul satu potongan chat [KARANG] yang makin akrab ("mba" → "kamu"). Tap buat skip.
-- **Durasi:** 6–8 dtk.
+Fakta dari Gilang: telponan dari jam 10 malam sampai jam 5 pagi, jam 7 udah ngantor lagi. Cencih sengaja duduk di lantai 5 (lantai kerja Sheilla) buat ngeliatin dia.
+
+- **Tanggal:** Senin malam, 27 Mei 2024 [KARANG]. Pas "senin ajaaa" dari chat pertama.
+- **Bagian 1, telponan (8 dtk):** layar panggilan WhatsApp, timer jalan dan jam di pojok lari dari 22.00 ke 05.00. Langit di jendela berubah dari gelap ke biru subuh. Coretan Cencih: "Sertifikatnya gak dibahas sama sekali."
+- **Bagian 2, "Melek" (15 dtk, gak bisa kalah):** jam 07.00, kantor. Mata Sheilla (tampak dari depan, kelopak kartun) pelan-pelan nutup. Tap terus buat melek. Tiap kali hampir merem, layar ngintip ke meja seberang: Cencih di lantai 5, pura-pura kerja, laptopnya kebalik. Selesai: kartu "Cencih gak ada meja di lantai 5. Dia tetep duduk di situ."
+- **Bagian 3, kalender:** HUD loncat 28 Mei → 2 Juni, satu hari per ketukan.
+- **Durasi:** 25–30 dtk total.
 
 ### P3-R · Risk Register: Cencih 🟢
 
@@ -161,10 +167,10 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
 | Ch4 | 1:15 |
 | Level up 25 | 0:10 |
 | Ch5 | 1:05 |
-| Transisi 9 hari | 0:08 |
+| Transisi 9 hari | 0:30 |
 | Risk Register | 0:20 |
-| **Total jalur mulus** | **±6,6 menit** |
-| Dengan 2–3 kali kalah | ±8 menit |
+| **Total jalur mulus** | **±7 menit** |
+| Dengan 2–3 kali kalah | ±8,5 menit |
 
 ## Prioritas build
 
@@ -183,9 +189,15 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
 - Bos = Bro Yuls. Jus Sheilla = mangga mix wortel.
 - Risk Register gak nulis "sampai sekarang" lagi, karena Sheilla udah pindah kantor setelah itu.
 
+## Keputusan revisi 3
+
+- Ka There = dept head, Bro Yuls = div head.
+- Singkatan asli "BAF = Bismillah Amanah Fatonah" jadi soal terakhir Ch1. Ini satu-satunya kata religius di game, dan itu ucapan Bro Yuls, bukan Sheilla, jadi tetap aman sama aturan "gak ada ibadah".
+- Transisi 9 hari jadi 30 dtk: telponan sampai subuh, terus mini-game "Melek" dengan Cencih ngintip dari lantai 5.
+- Tanggal Phase 4 dan 5 masuk peta.
+
 ## Yang perlu dicek Gilang
 
-1. **"Ka There"** di chat pertama itu siapa? Atasan langsung Sheilla di bawah Bro Yuls? Cuma buat mastiin gue gak salah nampilin dia di tempat lain.
-2. **Singkatan asli Bro Yuls**, kalau lo inget satu aja. Sisanya tetap karangan gue.
-3. **Isi 9 hari** antara chat pertama dan jadian: ada momen yang lo inget (makan bareng pertama, chat sampai pagi, siapa yang nembak)? Kalau gak, gue karang di transisi.
-4. **Buat Phase 4 dan 5**, tanggal (bulan juga cukup): pindah dari BAF ke Kreditplus, lamaran, nikah, masuk BNI Finance, masuk Mitsui Leasing.
+1. **Kapan pindah dari BAF ke Kreditplus?** Bulan aja cukup.
+2. **Cuti nikah 2 bulan** gak pas sama nikah Nov dan masuk BNI Des. Mungkin resign dari Kreditplus-nya sekitar Sep–Okt, terus libur sampai Desember? Atau BNI-nya Januari?
+3. **Tanggal telponan sampai subuh** gue karang Senin 27 Mei 2024. Kalau lo inget harinya, ganti.
