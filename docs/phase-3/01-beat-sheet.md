@@ -1,36 +1,43 @@
 # Phase 3 · Era BAF · Beat Sheet
 
-Checkpoint 1 dari 5, revisi 1. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
+Checkpoint 1 dari 5, revisi 2. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** adalah karangan gue, bukan fakta. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, kalah & retry, ChapterShell) dipakai ulang dari Phase 2, jadi dokumen ini cuma nulis yang beda.
 
 ## Batas phase
 
-Phase 3 dimulai pas Sheilla masuk BAF (Des 2022) dan selesai di hari jadian, **2 Juni 2024**. Alasannya: itu penutup cerita "kantor" yang paling enak, dan pacaran sampai nikah sampai ulang tahun ke-28 bisa jadi phase sendiri. Phase berikutnya nunggu jawaban Gilang (lihat bawah).
+Phase 3 dimulai pas Sheilla masuk BAF (Des 2022) dan selesai di hari jadian, **2 Juni 2024**. Peta sisanya (disetujui Gilang, tanggal masih ditunggu):
+
+| Phase | Isi | Kantor |
+|---|---|---|
+| 3 | BAF sampai jadian | BAF |
+| 4 | Pacaran, pindah ke Kreditplus, nikah, resign | Kreditplus |
+| 5 | Cuti nikah 2 bulan, BNI Finance (commute capek), Mitsui Leasing (depan MRT), ending ulang tahun ke-28 | BNI Finance → Mitsui Leasing |
 
 ## Fakta & timeline
 
 | Kejadian | Tanggal in-game | Tampil di HUD | Umur (getAge) | Sumber |
 |---|---|---|---|---|
 | Buka JobStreet → diterima BAF | 2022-12-01 | Des 2022 | 23 | bulan fakta |
-| Ch1 · Kamus Singkatan Bos | 2022-12-12 | Des 2022 | 23 | bulan fakta, hari [KARANG] |
+| Ch1 · Kamus Singkatan Bro Yuls | 2022-12-12 | Des 2022 | 23 | bulan fakta, hari [KARANG] |
 | Interlude · Level up 24 | 2023-01-05 | Kamis, 5 Jan 2023 | 24 | fakta |
-| Ch2 · Kelas Bahasa Inggris | 2023-03-15 | Mar 2023 | 24 | [KARANG] |
-| Ch3 · Geng Jus | 2023-07-14 | Jul 2023 | 24 | [KARANG] |
+| Ch2 · Kelas Bahasa Inggris | 2023-06-15 | Jun 2023 | 24 | [KARANG], dihitung mundur "hampir setahun" dari chat pertama |
+| Ch3 · Geng Jus | 2023-08-18 | Agu 2023 | 24 | [KARANG] |
 | Ch4 · Lembur | 2023-11-22 | Nov 2023 | 24 | [KARANG] |
 | Interlude · Level up 25 | 2024-01-05 | Jumat, 5 Jan 2024 | 25 | fakta |
-| Ch5 · Chat Modus Sertifikat | 2024-02-20 | Feb 2024 | 25 | [KARANG], tapi nyambung: kelas mulai Mar 2023, chat Feb 2024 = "hampir setahun" |
+| Ch5 · Chat Modus Sertifikat | 2024-05-24 | Jumat, 24 Mei 2024 | 25 | fakta (screenshot WhatsApp) |
 | Penutup · Jadian | 2024-06-02 | Minggu, 2 Jun 2024 | 25 | fakta |
 
 Fakta dari Gilang:
 - Jabatan: **Risk Management Junior Specialist**, divisi **RMC** (Risk Management & Compliance).
 - Gilang udah di BAF duluan. Mereka ikut kelas bahasa Inggris yang sama tapi gak pernah ngobrol.
 - Sheilla yang chat duluan, nanya sertifikat kelas. Kelasnya udah hampir setahun, dan Gilang bukan adminnya. Modus.
-- Atasannya heboh dan dramatis, suka bikin singkatan aneh yang cringe, ketawanya "xixixixi".
+- Atasannya **Bro Yuls**: heboh dan dramatis, suka bikin singkatan aneh yang cringe, ketawanya "xixixixi".
 - Sheilla deket sama Bunga, Sisi, dan Anggita.
 - Lemburnya parah. Dia pernah nangis dengerin "Locked Out of Heaven" Bruno Mars saking stresnya.
-- Dia suka beli jus.
+- Dia suka beli jus. Pesanannya: **mangga mix wortel**.
+- Chat pertama: Jumat, 24 Mei 2024, 19.38. Cencih baru bales 20.44 (66 menit). Jadian 9 hari kemudian.
 
 **Batasan:**
-- Atasan diledek dari singkatan dan ketawanya, bukan dari gaya atau gendernya. Namanya gak dipakai; di game dia cuma "Bos" [KARANG].
+- Bro Yuls diledek dari singkatan dan ketawanya, bukan dari gaya atau gendernya.
 - Lagu Bruno Mars cuma disebut judulnya, gak ada lirik dan gak ada audio lagunya (hak cipta). Momen nangisnya diperlakukan hangat, bukan diketawain.
 - Bunga, Sisi, Anggita tampil sebagai teman yang nolong, gak ada yang diledek.
 
@@ -47,19 +54,19 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
 - **HUD:** Kartu Karyawan ganti strip perusahaan jadi BAF. Bar dan stiker dari Phase 2 kebawa, gak reset.
 - **Durasi:** 20–30 dtk.
 
-### Ch1 · Kamus Singkatan Bos 🟢
+### Ch1 · Kamus Singkatan Bro Yuls 🟢
 
 - **Tanggal & umur:** Des 2022 · 23 th.
-- **Mekanik: kuis cepat.** Bos muncul dengan gelembung singkatan. Di bawahnya ada 3 kartu arti, tap yang benar sebelum timer habis. Tiap jawaban benar, Bos ketawa "xixixixi" (teksnya makin panjang tiap ronde).
+- **Mekanik: kuis cepat.** Bro Yuls muncul dengan gelembung singkatan. Di bawahnya ada 3 kartu arti, tap yang benar sebelum timer habis. Tiap jawaban benar, Bro Yuls ketawa "xixixixi" (teksnya makin panjang tiap ronde).
 - **Contoh singkatan [KARANG], biar cringe tapi aman:**
   - "GWS" → Gaskeun Wae, Sist
   - "KPI" → Kita Pasti Imut
   - "ASAP" → Aku Sayang Anak-anak Pinter
-  - "RMC" → Rapat Mulu, Cyin
+  - "RMC" → Rapat Mulu, Cuy
   - Puncak: "LOH" → Lembur Oh Hore. Semua kartu jawabannya sama. Gak bisa salah.
 - **Menang:** 6 benar. **Kalah:** 3 salah → "Kamu dikirim training singkatan" → coba lagi.
 - **Difficulty turun:** timer lebih panjang, pilihan jadi 2.
-- **Hasil:** Mental −5 ("cringe"), Saldo +10 (gaji pertama BAF). Stiker: "Lulus Kamus Bos, Xixixi".
+- **Hasil:** Mental −5 ("cringe"), Saldo +10 (gaji pertama BAF). Stiker: "Lulus Kamus Bro Yuls, Xixixi".
 - **Durasi:** 45–60 dtk.
 
 ### Interlude · LEVEL UP 24 🟢
@@ -68,7 +75,7 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
 
 ### Ch2 · Kelas Bahasa Inggris 🟢
 
-- **Tanggal & umur:** Mar 2023 · 24 th.
+- **Tanggal & umur:** Jun 2023 · 24 th.
 - **Mekanik: lampu merah lampu hijau.** Kelas tampak depan. Guru nulis di papan. Tahan jempol = Sheilla ngelirik ke cowok di pojok (Gilang, digambar siluet + nametag "Cencih"). Meteran "penasaran" naik selama ditahan. Guru balik badan → lepas jempol, kalau gak, ketahuan: "Sheilla, what's the answer?"
 - **Twist:** sampai akhir, mereka gak ngobrol sama sekali. Meteran penuh = menang, dan yang terjadi cuma Cencih minjem pulpen... ke orang lain.
 - **Menang:** meteran penuh. **Kalah:** ketahuan 3x.
@@ -79,9 +86,10 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
 
 ### Ch3 · Geng Jus 🟢
 
-- **Tanggal & umur:** Jul 2023 · 24 th.
+- **Tanggal & umur:** Agu 2023 · 24 th.
 - **Mekanik: memori pesanan.** Bunga, Sisi, Anggita, dan Sheilla nyebut pesanan jus satu-satu (gelembung muncul 2 dtk terus hilang). Sheilla ke abang jus, tap urutan jus yang bener dari 6 pilihan buah. 3 ronde, makin banyak pesanan.
-- **Isi pesanan [KARANG]:** alpukat tanpa susu, mangga, jambu, sirsak, campur, dan Sheilla: "Yang kayak kemarin" (dia sendiri lupa kemarin apa).
+- **Isi pesanan:** pesanan Bunga, Sisi, Anggita [KARANG] ganti-ganti tiap ronde (alpukat tanpa susu, jambu, sirsak, melon). Pesanan Sheilla gak pernah berubah: **mangga mix wortel** (fakta). Di ronde 3 abangnya udah bikin duluan sebelum Sheilla ngomong.
+- **Pilihan buah:** mangga, wortel, alpukat, jambu, sirsak, melon. Mix = tap dua buah.
 - **Menang:** 3 ronde. **Kalah:** salah 3x → "Abangnya bikin es teh aja buat semua".
 - **Difficulty turun:** gelembung pesanan tampil lebih lama, pilihan buah jadi 4.
 - **Hasil:** Kenyang +15, Saldo −10, Mental +15. Stiker: "Bendahara Geng Jus".
@@ -101,19 +109,29 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
 
 ### Interlude · LEVEL UP 25 🟢
 
-- Bonus [KARANG]: Mental 100 ("ada yang mulai nyapa di lift").
+- Bonus [KARANG]: Mental 100 ("jus mangga wortel dibayarin geng").
 
 ### Ch5 · Chat Modus Sertifikat 🟡
 
-- **Tanggal & umur:** Feb 2024 · 25 th.
-- **Mekanik: pilih balasan + meteran modus.** Tampilan WhatsApp. Sheilla nyusun chat ke Cencih dengan milih 1 dari 3 opsi tiap giliran. Meteran di atas punya zona hijau di tengah: terlalu kiri = "kaku banget", terlalu kanan = "ketahuan banget". Tiap opsi geser meteran. Ada tombol hapus-ketik yang bisa dipake sekali per giliran (Sheilla ngetik, hapus, ngetik lagi).
-- **Pembuka (fakta):** "Kak, sertifikat kelas bahasa Inggris udah keluar belum ya?"
-- **Balasan Cencih [KARANG]:** "Wah aku bukan adminnya sih… tapi nanti aku tanyain ya." Coretan Cencih di pojok: "Kelasnya udah hampir setahun. Sertifikat apa, Ceh. Xixixi." (callback ke Bos).
-- **Menang:** 4 giliran dengan meteran tetap di zona hijau di akhir. Opsi selalu ada yang aman, jadi gak butuh skill, cuma baca.
-- **Kalah:** meteran mentok kiri atau kanan → "Chat dihapus, ganti hari" → coba lagi.
+Isi chat diambil persis dari screenshot WhatsApp yang dikirim Gilang.
+
+- **Tanggal & umur:** Jumat, 24 Mei 2024 · 25 th. Jam 19.38.
+- **Mekanik: rangkai chat.** Tampilan WhatsApp dengan kolom ketik kosong. Di bawahnya ada kepingan kalimat yang diacak. Tap kepingan sesuai urutan buat nyusun pesan asli Sheilla. Meteran **modus** di atas: kepingan asli bikin meteran tetap di zona hijau, kepingan jebakan bikin meteran mentok "ketahuan banget".
+- **Kepingan asli (fakta):** "hi mas Gilang," · "aku Sheilla dari RMC timnya Ka There." · "Sorry menghubungi via WA dan diluar jam kerja yaa," · "kuliat mas teamsnya lagi on leave," · "izin aku dapet nomor mas dari grup English Class yang dulu 🙏"
+- **Kepingan jebakan [KARANG]:** "aku udah merhatiin mas dari kelas" · "mas jomblo kan?" · "btw aku suka jus mangga wortel". Tap jebakan = kepingannya mental balik + meteran loncat + Sheilla ngehapus sambil panik.
+- **Kirim → nunggu balasan.** Jam di HP lari dari 19.38 ke 20.44. Sheilla ngecek HP berkali-kali (animasi), status "online" muncul-hilang. Coretan Cencih: "Maaf, 66 menit. Lagi sok cool."
+- **Balasan (fakta):** Cencih: "Hi mba Sheilla, it's okay mba. Ada yang bisa dibantu kah mba?" → Sheilla 20.45: "tadinya mo nanya sertif english class dimana tapi gajadi urgent mas senin ajaaa hahaha makasii"
+- **Coretan Cencih penutup:** "Gak urgent. Tapi nge-WA jumat malem, nomornya diambil dari grup yang udah bubar. Oke, Ceh. Oke."
+- **Menang:** pesan lengkap terkirim. **Kalah:** jebakan 3x → "Chat dihapus, ganti hari" → coba lagi.
+- **Difficulty turun:** jebakan berkurang jadi 1, kepingan berikutnya berdenyut pelan.
 - **Hasil:** Mental +15. Stiker: "Modus Sertifikat, Sukses".
-- **Target reaksi:** malu ketahuan, ngakak, terus "iya aku yang duluan, terus kenapa".
+- **Target reaksi:** malu ketahuan, ngakak di jebakan, terus "iya aku yang duluan, terus kenapa".
 - **Durasi:** 50–70 dtk.
+
+### Transisi · 9 hari 🟢
+
+- Kalender di HUD loncat cepat dari 24 Mei ke 2 Juni 2024, satu hari per ketukan. Tiap hari muncul satu potongan chat [KARANG] yang makin akrab ("mba" → "kamu"). Tap buat skip.
+- **Durasi:** 6–8 dtk.
 
 ### P3-R · Risk Register: Cencih 🟢
 
@@ -126,8 +144,9 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
   - Kemungkinan: Tinggi · Dampak: Seumur hidup
   - Mitigasi: Tidak tersedia
   - Keputusan: stempel **DITERIMA** · tanggal 2 Juni 2024
-  - Koleksi stiker Phase 3, status 3 bar, masa kerja Des 2022 – sekarang
-- **Hook ke phase berikutnya:** tergantung jawaban Gilang soal phase setelah jadian.
+  - Catatan kaki: "Waktu penilaian: 9 hari sejak chat pertama. Penilai gak objektif."
+  - Koleksi stiker Phase 3 dan status 3 bar
+- **Hook ke Phase 4:** notifikasi HP "Kreditplus mengundang kamu interview" → "Buka email". [KARANG] sampai Gilang ngasih cerita pindahnya.
 - **Durasi:** 20 dtk.
 
 ## Anggaran waktu
@@ -142,8 +161,9 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
 | Ch4 | 1:15 |
 | Level up 25 | 0:10 |
 | Ch5 | 1:05 |
+| Transisi 9 hari | 0:08 |
 | Risk Register | 0:20 |
-| **Total jalur mulus** | **±6,5 menit** |
+| **Total jalur mulus** | **±6,6 menit** |
 | Dengan 2–3 kali kalah | ±8 menit |
 
 ## Prioritas build
@@ -152,14 +172,20 @@ Pengganti Rapor, sesuai kerjaan Sheilla di RMC.
 |---|---|---|
 | Wajib | Diterima BAF, Ch2 Kelas, Ch5 Chat Modus, Risk Register | ini inti cerita kalian ketemu |
 | Wajib | Ch4 Lembur | momen emosional phase ini |
-| Bisa jadi cutscene | Ch1 Bos | 8 dtk Bos ngomong 3 singkatan + xixixi |
+| Bisa jadi cutscene | Ch1 Bro Yuls | 8 dtk Bro Yuls ngomong 3 singkatan + xixixi |
 | Bisa jadi cutscene | Ch3 Geng Jus | 8 dtk geng pesan jus + stiker |
+
+## Keputusan revisi 2
+
+- Ch5 pakai teks chat asli dari screenshot (24 Mei 2024). Mekanik ganti jadi "rangkai chat" biar kalimat aslinya yang dibaca Sheilla.
+- Kelas bahasa Inggris geser ke Jun 2023, Geng Jus ke Agu 2023, supaya "hampir setahun" tetap masuk akal.
+- Ditambah transisi 9 hari antara chat pertama dan jadian.
+- Bos = Bro Yuls. Jus Sheilla = mangga mix wortel.
+- Risk Register gak nulis "sampai sekarang" lagi, karena Sheilla udah pindah kantor setelah itu.
 
 ## Yang perlu dicek Gilang
 
-1. **Peta phase setelah ini.** Usulan gue: Phase 4 = pacaran sampai nikah, Phase 5 = ending ulang tahun ke-28 (5 Jan 2027). Butuh tanggal lamaran dan nikah.
-2. **Sekarang Sheilla masih di BAF?** Ngaruh ke tulisan "Des 2022 – sekarang" di Risk Register.
-3. **Bos:** mau pakai nama atau panggilan aslinya, atau tetap "Bos"? Kalau lo inget singkatan aslinya yang paling cringe, itu jauh lebih lucu dari karangan gue.
-4. **Kelas bahasa Inggris** mulai kapan, kira-kira? Gue taruh Mar 2023 dan chat sertifikat Feb 2024 biar pas "hampir setahun".
-5. **Isi chat pertama** Sheilla aslinya gimana, kalau masih ada di WhatsApp? Kalau ada, Ch5 pakai teks asli.
-6. **Jus favorit** Sheilla, kalau ada.
+1. **"Ka There"** di chat pertama itu siapa? Atasan langsung Sheilla di bawah Bro Yuls? Cuma buat mastiin gue gak salah nampilin dia di tempat lain.
+2. **Singkatan asli Bro Yuls**, kalau lo inget satu aja. Sisanya tetap karangan gue.
+3. **Isi 9 hari** antara chat pertama dan jadian: ada momen yang lo inget (makan bareng pertama, chat sampai pagi, siapa yang nembak)? Kalau gak, gue karang di transisi.
+4. **Buat Phase 4 dan 5**, tanggal (bulan juga cukup): pindah dari BAF ke Kreditplus, lamaran, nikah, masuk BNI Finance, masuk Mitsui Leasing.
