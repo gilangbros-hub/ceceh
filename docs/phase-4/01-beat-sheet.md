@@ -1,10 +1,10 @@
 # Phase 4 · Pacaran → Nikah → BNI Finance · Beat Sheet
 
-Checkpoint 1 dari 5. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** karangan gue, yang ditandai **[ISI GILANG]** butuh jawaban lo sebelum copy deck. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, ChapterShell, kalah & retry, Rapor) dipakai ulang dari Phase 2 dan 3, jadi dokumen ini cuma nulis yang beda.
+Checkpoint 1 dari 5, revisi 2. Gilang ngisi dua jabatan dan bilang "sisanya kamu atur", jadi semua [ISI GILANG] di revisi 1 sekarang jadi keputusan gue dan ditandai **[KARANG]**. Gilang tinggal coret yang salah di copy deck. Copy di sini masih draf arah; copy final ada di copy deck (checkpoint 3). Yang ditandai **[KARANG]** karangan gue. Kerangka (HUD Kartu Karyawan, bar, level up, stiker, ChapterShell, kalah & retry, Rapor) dipakai ulang dari Phase 2 dan 3, jadi dokumen ini cuma nulis yang beda.
 
 ## Batas phase (berubah dari peta lama)
 
-Brief ini masukin BNI Finance ke Phase 4. Peta yang lama naruh BNI di Phase 5. Gue ikut brief terbaru:
+Brief ini masukin BNI Finance ke Phase 4. Peta yang lama naruh BNI di Phase 5. Gue ikut brief terbaru (Gilang: "sisanya kamu atur"):
 
 | Phase | Isi | Kantor |
 |---|---|---|
@@ -27,7 +27,7 @@ Hari dicek pakai kalender, umur dari `getAge()` dengan lahir 5 Jan 1999.
 | Ch4 · Ngomong ke Ortu | 2024-12-01 | Minggu, 1 Des 2024 | 25 | Udah Dilamar Personal | fakta |
 | Interlude · Level up 26 | 2025-01-05 | Minggu, 5 Jan 2025 | 26 | Udah Dilamar Personal | fakta |
 | Ch5 · Lamaran | 2025-04-05 | Sabtu, 5 Apr 2025 | 26 | → Tunangan | fakta |
-| Ch6 · Hidup normal | 2025-05-20 (sore) | Selasa, 20 Mei 2025 | 26 | Tunangan | jembatan ke Ch7 |
+| Ch7 pembuka · Hidup normal | 2025-05-20 (sore) | Selasa, 20 Mei 2025 | 26 | Tunangan | jembatan ke Ch7 |
 | Ch7 · Insiden Trotoar Sapta Taruna | 2025-05-20 | Selasa, 20 Mei 2025 | 26 | Tunangan + ikon kursi roda | fakta |
 | Ch8 · Boss Fight Penghulu | 2025-11-10 | Nov 2025 | 26 | Tunangan (ikon kursi roda hilang di awal chapter) | bulan fakta, hari [KARANG] |
 | Ch9 · Nikah di BEC | 2025-11-29 | Sabtu, 29 Nov 2025 | 26 | → Menikah | fakta |
@@ -81,7 +81,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 ### P4-0 · Diterima Kreditplus 🌙 🟢
 
 - **Trigger:** tap "Buka email" di Risk Register Phase 3.
-- **Isi:** JobStreet versi singkat kayak P3-0. Satu lowongan: Kreditplus, jabatan **[ISI GILANG]**. Lamar → diterima → Kartu Karyawan ganti strip ke Kreditplus. Chip status hubungan muncul pertama kali: "Pacaran", dengan cap kecil.
+- **Isi:** JobStreet versi singkat kayak P3-0. Satu lowongan: Kreditplus, **IT Op Risk Junior Specialist** (fakta). Lamar → diterima → Kartu Karyawan ganti strip ke Kreditplus. Chip status hubungan muncul pertama kali: "Pacaran", dengan cap kecil.
 - **Copy arah:** "Kantor baru, pacar baru. Bulan yang sibuk ya, Ceh."
 - **Target reaksi:** senyum, "oh iya ya bulannya sama".
 
@@ -94,7 +94,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 - **Hint gagal ke-2:** "Sendoknya goyang dulu sebelum nyolong. Liatin pinggir mangkok."
 - **Callback:** layar akhir menamai Bakso Samrat "Makanan Resmi Era Pacaran" (stiker). Dipakai lagi di Ch6 dan Ch7.
 - **Animasi:** bakso pop scale, sendok translate dari luar layar, uap mangkok.
-- **[ISI GILANG]:** pesanan dia di Bakso Samrat (urat? halus? pakai mie apa?), dan apakah Cencih beneran suka nyomot dari mangkok dia.
+- **[KARANG]:** pesanannya gak disebut spesifik, cukup "bakso campur". Cencih yang nyomot itu bumbu cerita.
 - **Hadiah:** Kenyang +20, Saldo −5.
 
 ### Ch2 · Propose di Bogor 🌙 🟡
@@ -104,7 +104,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
   1. Joke kecil pembuka: Cencih ngajak "jalan-jalan ke Bogor" dengan alasan yang terlalu dibuat-buat **[KARANG]**, Sheilla curiga. Satu tap.
   2. Suasana: ilustrasi hijau, hujan rintik (garis tipis translate), suara hujan halus pakai noise WebAudio. Tap buat maju, pelan.
   3. Cencih ngeluarin kotak cincin. **Hold** kotaknya: tutup kebuka pelan seiring lama tahan (lepas = nutup lagi pelan, gak ada hukuman). Penuh → cincin berkilau sekali.
-  4. Kalimat Cencih tampil satu-satu. **[ISI GILANG]: tempat spesifiknya di Bogor, dan kalimat yang lo bilang.** Kalau lo gak mau ngasih kalimat persisnya, gue tulis yang pendek dan jujur, tapi ini momen yang paling enak pakai kata-kata asli.
+  4. Kalimat Cencih tampil satu-satu, pendek dan jujur **[KARANG]**. Tempatnya cuma "Bogor", gak nyebut lokasi spesifik biar gak salah (dia pasti inget tempat aslinya).
   5. Satu tombol: "Iya". Gak ada tombol "Nggak", gak ada tombol yang kabur (itu udah dipakai di Phase 1 dan di sini bakal ngerusak momen).
   6. Chip status dicap ulang: "Udah Dilamar Personal". Stiker cincin.
 - **Target reaksi:** diem, terus senyum. Gak ketawa.
@@ -118,7 +118,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 - **Menang:** akurasi ≥ 60% (normal), 45% (gampang), 30% (paling gampang). **Kalah:** "Kamu goyang, tapi beatnya pergi duluan."
 - **Hint gagal ke-2:** "Tap pas bulatannya nyentuh garis, bukan pas baru muncul."
 - **Hadiah akhir:** layar ala app musik (desain original): "Lagu baru terbuka" → kartu **Dara** dengan nama artis. Dua tombol: "Buka di Spotify" dan "Buka di YouTube", buka tab baru. Stiker **"Sekarang Suka Dara"**.
-- **[ISI GILANG]:** konfirmasi artisnya (gue asumsi "Dara" oleh Bilal Indrajaya, tapi gue gak bisa ngecek dari sini) dan, kalau bisa, paste link Spotify dan YouTube lagunya. Kalau gak ada, tombolnya pakai link pencarian (`open.spotify.com/search/...` dan `youtube.com/results?...`) yang pasti kebuka walau gak langsung ke lagunya.
+- **[KARANG]:** artis ditulis "Bilal Indrajaya" (asumsi, belum dicek). Tombolnya pakai link pencarian "Dara Bilal Indrajaya" (`open.spotify.com/search/...` dan `youtube.com/results?...`), jadi tetap kebuka walau gak langsung ke lagunya. Kalau nanti ada link asli, tinggal ganti satu baris di copy.
 - **Hadiah:** Mental +15, Saldo −10 (tiket).
 
 ### Ch4 · Ngomong ke Ortu 🔊→🌙 ⚖️ 🟡
@@ -128,13 +128,13 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 - **Mekanik: meter grogi.** Meter vertikal di samping Cencih, naik terus pelan. Tap Cencih buat nenangin (usap punggung, meter turun dikit). Tiga kali muncul pertanyaan dari Pak Odoy atau Bu Ance; Sheilla milih satu dari 3 bisikan buat Cencih. Bisikan bener nurunin meter banyak; bisikan salah bikin Cencih keringetan (tetes keringat) dan meter loncat. Contoh bisikan salah **[KARANG]**: "Bilang aja gajinya naik tahun depan." Meter mentok atas = kalah: "Cencih pamit ke toilet. Udah 20 menit."
 - **Ending (tanpa kalah, pelan):** meter turun ke nol sendiri. Kalimat Pak Odoy dan Bu Ance, sedikit Sunda, tulus. Layar melambat, musik berhenti, satu kalimat penutup. Stiker "Restu".
 - **Hint gagal ke-2:** "Jawaban yang jujur selalu yang paling aman."
-- **[ISI GILANG]:** apa yang lo omongin ke ortu dia, dan apa jawaban Pak Odoy atau Bu Ance. Bisikan yang bener sebaiknya diambil dari situ.
+- **[KARANG]:** bisikan yang bener itu kalimat jujur sederhana ("Aku mau serius sama Teteh"). Jawaban ortu nge-callback wejangan Phase 2: Pak Odoy "Sok atuh", Bu Ance "Sehat-sehat yah". Callback ini satu-satunya yang pasti cocok sama dunia game.
 - **Hadiah:** Mental +20.
 
 ### Interlude · Level up 26 🌙 🟢
 
 - **Tanggal:** Minggu, 5 Jan 2025. Komponen LevelUp yang sama, dengan baris `cencih` kayak Phase 3.
-- **Bonus [KARANG]:** "Mental full. Ulang tahun pertama yang dirayain bareng Cencih." Baris Cencih: "Tahun depan kado-nya udah resmi." **[ISI GILANG]:** kalau ada momen nyata ulang tahun ke-26 dia, ganti.
+- **Bonus [KARANG]:** "Mental full. Ulang tahun pertama yang dirayain bareng Cencih." Baris Cencih: "Tahun depan kado-nya udah resmi." Tetap [KARANG].
 
 ### Ch5 · Lamaran ⚖️ 🟡
 
@@ -143,7 +143,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 - **Kalah:** waktu habis atau 3 barang absurd masuk nampan. "Seserahannya ada kalkulatornya. Keluarga besar mulai bisik-bisik."
 - **Hint gagal ke-2:** "Barang yang kebanyakan dipakai buat kerja, bukan buat seserahan."
 - **Bagian B, cutscene pelan:** dua keluarga duduk, Sheilla dan Cencih di tengah. Tap buat maju, 3–4 panel. Satu hold buat "cincin dipasangin". Chip status dicap: "Tunangan".
-- **[ISI GILANG]:** isi seserahan yang beneran (biar nampan yang "pantas" sesuai aslinya) dan satu momen kecil dari hari itu.
+- **[KARANG]:** nampan yang pantas: tas, sepatu, skincare, kain, kue, buah. Gak ada perlengkapan ibadah (batasan phase).
 - **Hadiah:** Saldo −20, Mental +15.
 
 ### Ch6 · Hidup normal 🌙 🟢
@@ -160,7 +160,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
   - Kalau dia kalah di obstacle sebelumnya (bukan yang terakhir), itu kalah biasa dan retry. Yang terakhir gak dihitung kalah, gak nambah fails.
 - **Bagian B: Mode Kursi Roda unlocked.** Cap "Mode Kursi Roda: Unlocked". Ikon kursi roda nempel di HUD. Mini-game 20 dtk: Cencih dorong kursi roda, pemain tilt kiri/kanan pakai tombol buat lewatin polisi tidur dan genangan. Kursi roda gak bisa jatuh; nabrak cuma bikin goyang dan Sheilla ngomel lucu. Gak ada kondisi kalah di bagian ini.
 - **Copy arah:** fokus ke drama lebay dan situasinya ("Trotoar Sapta Taruna 1, Sheilla 0"), bukan ke sakitnya.
-- **[ISI GILANG]:** berapa lama kursi rodanya kepake, dan apa yang lucu dari periode itu (biar Bagian B punya isi nyata).
+- **[KARANG]:** durasi kursi roda gak disebut. Bagian B isinya Sheilla ngomel ke Cencih soal cara dorong.
 - **Hadiah:** Mental −10, lalu +5 "Didorong Cencih".
 
 ### Ch8 · Boss Fight: Penghulu Misterius 🔊 🔴
@@ -172,8 +172,8 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
   3. **Boss kalah:** "LAPORAN DITERIMA" menghantam HP bar sampai nol, siluet ngecil dan ilang.
 - **Kalah:** bukti kurang dari 5 saat waktu habis. "Berkas belum lengkap. Silakan kembali minggu depan."
 - **Hint gagal ke-2:** "Pecahin gelembungnya dulu, baru ambil buktinya."
-- **Cutscene penutup:** Kepala Penghulu (siluet beda, lebih rapi) dateng ketemu Pak Odoy, nawarin "kalau ada masalah" **[ISI GILANG: siapa yang jadi saksi di cerita aslinya]**. Lalu layar kosong, teks besar: **"(Gak ada masalah.)"**
-- **Kenapa 🔴:** ini cerita soal orang nyata dengan masalah nyata. Gue butuh tau garis besar masalahnya (cukup kategorinya, misal "minta biaya di luar aturan" atau "jadwal dibatalin sepihak") biar "bukti" dan isian form nyambung, tanpa nyebut atau ngarah ke orangnya. Tanpa itu, gue bikin semuanya generik ("berkas", "syarat tambahan").
+- **Cutscene penutup:** Kepala Penghulu (siluet beda, lebih rapi) dateng ketemu Pak Odoy, nawarin Pak Odoy jadi saksi "kalau ada masalah" (persis brief). Lalu layar kosong, teks besar: **"(Gak ada masalah.)"**
+- **Kenapa 🔴:** cerita soal orang nyata. Keputusan: masalahnya dibikin generik ("syarat tambahan", "berkas kurang", "jadwal digeser"), gak nuduh apa pun yang spesifik, jadi gak ada yang bisa ngarah ke orangnya.
 - **Hadiah:** Mental +10, stiker "Pelapor Teladan".
 
 ### Ch9 · Nikah di BEC 🌙 🟡
@@ -186,7 +186,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
   4. Penuh → kelopak dan confetti meledak (canvas-confetti, warna palet), chip status dicap besar: **"Menikah"**, dengan animasi level-up terbesar sejauh ini (kartu karyawan muter, stiker emas).
   5. Satu kalimat penutup yang tulus dari Cencih. Copy final di checkpoint 3.
 - **Gak ada:** teks ijab kabul, doa, atau ayat (lihat batasan).
-- **[ISI GILANG]:** satu detail visual nikahan yang lo pengen ada (warna baju, dekor), dan kalimat penutupnya kalau lo mau nulis sendiri.
+- **[KARANG]:** dekor pakai palet game (krem, emas, sentuhan biru Sheilla). Kalimat penutup gue tulis di copy deck.
 - **Target reaksi:** terharu.
 - **Hadiah:** semua bar penuh.
 
@@ -196,13 +196,13 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 - **Bagian A: peta jajan Singapore.** Peta ilustrasi dengan hub hotel Mi Bencoolen di tengah. 4 pin: Mr Coconut, Great Nanyang, Oriental Kopi (bolo bun), Oriental Kopi (kaya toast). Tap pin → Sheilla jalan ke sana (translate di jalur peta) → kartu koleksi kebalik dengan rating lebay **[KARANG]** ("Kaya toast: 11/10, nangis dikit"). Bar Kenyang naik, Saldo turun tiap kartu. Gak ada kondisi kalah; tantangannya cuma "kumpulin semua", jamnya jalan dari pagi ke malam di HUD buat suasana.
 - **Lengkap:** stiker **"Food Tour Selesai"**.
 - **Bagian B: Malaysia.** Transisi 10 dtk: paspor dicap (tap paspor), kereta/bus ilustrasi lewat, tanggal HUD jalan 3 → 6 Des.
-- **[ISI GILANG]:** kota di Malaysia dan satu momen spesifik di sana; kalau ada, Bagian B dapet satu kartu tambahan.
+- **[KARANG]:** kotanya gak disebut, cukup "Malaysia". Gak ada kartu tambahan.
 - **Hadiah:** Kenyang +30, Saldo −30, Mental +20.
 
 ### Ch11 · BNI Finance 🔊 🟡
 
 - **Tanggal & umur:** Senin, 8 Des 2025 · 26 th.
-- **Pembuka (10 dtk):** email resign Kreditplus terkirim (satu tap), lalu JobStreet versi kilat: BNI Finance, jabatan **[ISI GILANG]**. Strip Kartu Karyawan ganti ke BNI Finance.
+- **Pembuka (10 dtk):** email resign Kreditplus terkirim (satu tap), lalu JobStreet versi kilat: BNI Finance, **IT Op Risk Specialist** (fakta, naik dari Junior). Strip Kartu Karyawan ganti ke BNI Finance.
 - **Bagian A: upacara pagi (20 dtk).** Sheilla berdiri tegap di barisan. Tahan tombol "Tegap" buat jaga meter Fokus; meter turun kalau dilepas, dan kantuk datang dalam gelombang (layar agak buram, kepala mau nunduk). Joke cuma soal ngantuk dan pegel ("Baru hari pertama udah pegel."). Gak ada audio lagu kebangsaan, gak ada teks liriknya; latarnya sunyi dengan suara angin.
   - Kalah: meter Fokus habis. "Kamu ketiduran sambil berdiri. Talenta langka, tapi bukan hari ini."
 - **Bagian B: commute gauntlet (70 dtk), 4 stage berurutan.** Cuaca diundi sekali per percobaan dan diumumin di awal: **Hujan** (jalan licin, kontrol sedikit ngeloyor, Sheilla pakai jas hujan) atau **Panas** (bar Mental turun lebih cepat sepanjang gauntlet).
@@ -237,16 +237,9 @@ Kalau waktu mepet, ini urutannya:
 
 Alasannya: momen pelan (prioritas 1) yang bikin terharu dan murah dibikin, jadi dikerjain duluan. Kalau terpaksa motong, Ch10 turun jadi deretan kartu tanpa peta, dan Ch4/Ch5 turun jadi cutscene dengan satu pilihan.
 
-## Yang perlu lo isi
+## Keputusan revisi 2
 
-1. **Kreditplus:** jabatan Sheilla di sana. Dan konfirmasi peta baru: BNI masuk Phase 4, Phase 5 tinggal Mitsui + ulang tahun ke-28.
-2. **BNI Finance:** jabatan Sheilla.
-3. **Ch1:** pesanan Bakso Samrat dia.
-4. **Ch2:** tempat di Bogor dan kalimat lo.
-5. **Ch3:** artis "Dara" dan link Spotify/YouTube-nya.
-6. **Ch4:** apa yang lo omongin ke ortu dan jawaban mereka.
-7. **Ch5:** isi seserahan yang asli, satu momen dari hari lamaran.
-8. **Ch7:** berapa lama kursi roda, dan apa yang lucu dari masa itu.
-9. **Ch8:** garis besar masalah sama penghulu (kategori aja), dan siapa yang ditawarin jadi saksi di adegan Kepala Penghulu.
-10. **Ch9:** satu detail visual nikahan, kalimat penutup kalau mau nulis sendiri.
-11. **Ch10:** kota dan momen di Malaysia.
+- Jabatan: Kreditplus **IT Op Risk Junior Specialist**, BNI Finance **IT Op Risk Specialist**. Di HUD keliatan naik jabatan.
+- Peta baru dipakai: BNI di Phase 4, Phase 5 = Mitsui + ulang tahun ke-28.
+- Semua detail yang gak dikasih dibikin generik atau ditandai [KARANG], bukan ditebak spesifik. Prinsipnya: lebih baik samar daripada salah, karena Sheilla tau cerita aslinya.
+- Ch6 dilebur jadi pembuka Ch7 (lihat state machine): tanggalnya sama, dan validator timeline butuh tanggal naik.
