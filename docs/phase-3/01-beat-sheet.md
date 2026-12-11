@@ -102,7 +102,7 @@ Mekanik Phase 3 sengaja beda semua dari Phase 2 (tap gelembung, runner 3 jalur, 
 - **Mekanik: sortir berkas.** Berkas jatuh ke meja satu-satu. Geser ke kiri (Risk) atau kanan (Compliance) sesuai label. Jam dinding jalan dari 18.00 ke 23.00. Bar Mental turun pelan sepanjang main.
 - **Power-up:** gelas jus muncul sesekali, tap = Mental naik. Di tengah, Bunga, Sisi, Anggita masing-masing nongol sekali dan nyortir 3 berkas sekaligus.
 - **Puncak (jam 22.00):** radio kantor muter "Locked Out of Heaven". Layar berhenti sebentar, Sheilla di meja, satu tetes air mata, kartu: "Gak apa-apa. Nangis dulu, abis itu pulang." Tap = lanjut. Geng nongol bareng, sisa berkas beres sendiri.
-- **Menang:** sampai jam 23.00. Gak bisa kalah total: kalau salah sortir 5x, berkas berceceran → coba lagi dari jam 22.00.
+- **Menang:** sampai jam 23.00. Gak bisa kalah total: kalau salah sortir 5x sebelum jam 22.00, berkas berceceran → coba lagi dari jam bulat terakhir yang udah lewat. Setelah jam 22.00 gak bisa kalah.
 - **Difficulty turun:** berkas lebih lambat, labelnya diwarnai.
 - **Hasil:** Mental +20 (pulang, tidur), Kenyang −10. Stiker: "Survivor Lembur RMC".
 - **Target reaksi:** ngerasa diliat. Ini satu-satunya chapter yang boleh bikin mata panas.
