@@ -290,7 +290,7 @@ Batas copy: gak ada nama orang, nama KUA, atau nama daerah. Gak ada tuduhan spes
 | `ch9.name` | 29 November |
 | `ch9.p1` | Sabtu pagi di BEC. Kelopak bunga di mana-mana. |
 | `ch9.p2` | Pak Odoy pakai jas. Bu Ance udah nangis dari subuh. |
-| `ch9.p3` | Bunga, Sisi, Anggita dateng. Yang paling heboh tetep Anggita. [KARANG] |
+| `ch9.p3` | Bunga, Sisi, Anggita dateng. Geng jus lengkap. |
 | `ch9.p4` | Cencih udah nunggu. Kali ini gak ada kotak kecil, gak ada alasan "liat ijo-ijo". |
 | `ch9.hold` | Tahan |
 | `ch9.sah` | SAH |
@@ -302,7 +302,7 @@ Batas copy: gak ada nama orang, nama KUA, atau nama daerah. Gak ada tuduhan spes
 | `ch9.result.delta` | Semua bar full |
 | `ch9.badge` | Menikah |
 
-`ch9.close*` nge-callback Ch5 Phase 3 (Sheilla yang chat duluan). [KARANG] untuk kalimat Anggita; ganti nama kalau yang paling heboh orang lain.
+`ch9.close*` nge-callback Ch5 Phase 3 (Sheilla yang chat duluan). `ch9.p3` nge-callback geng jus Ch3 Phase 3.
 
 ## Ch10 · Honeymoon
 
