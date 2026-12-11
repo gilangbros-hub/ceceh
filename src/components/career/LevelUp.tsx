@@ -10,13 +10,15 @@ import { Stamp } from '../../ui/Stamp';
 interface Props {
   age: number;
   bonus: string;
+  /** Cencih's line for this birthday; defaults to the shared one. */
+  cencih?: string;
   /** Applies the reward. Called once, when the candle is blown. Safe to repeat (ledger is idempotent). */
   onReward: () => void;
   onDone: () => void;
 }
 
 /** RPG level-up between chapters. Same component for every birthday. */
-export function LevelUp({ age, bonus, onReward, onDone }: Props) {
+export function LevelUp({ age, bonus, cencih, onReward, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [blown, setBlown] = useState(false);
   const [shownAge, setShownAge] = useState(reducedMotion() ? age : age - 1);
@@ -62,7 +64,7 @@ export function LevelUp({ age, bonus, onReward, onDone }: Props) {
         ) : (
           <>
             <p class="levelup__bonus">{careerCopy.levelUp.bonus(bonus)}</p>
-            <p class="scribble levelup__cencih">{careerCopy.levelUp.cencih}</p>
+            <p class="scribble levelup__cencih">{cencih ?? careerCopy.levelUp.cencih}</p>
             <Button3D onClick={onDone}>{careerCopy.chapter.next}</Button3D>
           </>
         )}

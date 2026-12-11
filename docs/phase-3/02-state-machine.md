@@ -203,6 +203,15 @@ Toast "Lanjut dari Chapter N ya, Ceh" sama dengan Phase 2.
 - **Emoji 🙏** dirender sebagai teks. Di iPhone itu emoji Apple, aman. Di smoke test Chromium boleh beda bentuk.
 - **Tap cepat di Melek:** tiap tap dihitung, gak ada debounce. Yang dibatesin cuma tombol "Lanjut" (pakai `once` dari `ChapterShell`).
 
+## Perubahan saat build (checkpoint 4)
+
+- `hook` gak jadi langkah tersimpan sendiri. Notifikasi Kreditplus muncul di dalam layar Register (sama dengan Rapor Phase 2), jadi refresh di mana pun di situ balik ke Register.
+- Setelah JobStreet bilang HIRED ada layar sambutan "Era BAF" dengan tombol "Masuk kantor", dan di situ HUD turun pertama kali. Layar ini cuma di memori: refresh = balik ke daftar lowongan.
+- Ch1: syarat menang ditulis jadi "8 soal selesai dengan salah kurang dari 3" (sama dengan "6 benar"). Waktu habis dihitung salah. Soal terakhir (BAF) selalu nunjukin jawaban asli plus stempel, benar atau salah.
+- Ch5: kepingan jebakan ilang begitu pesan lengkap, biar kolom ketik gak kedesek. Tap di area chat pas nunggu balasan langsung lompat ke 20.44.
+- `ChapterShell` dapat prop `pausable`. Ch5 pakai `false`.
+- `levelUpBonus` sekarang bisa bawa `cencih` sendiri per umur.
+
 ## Keputusan checkpoint 2
 
 - Phase 3 pakai kerangka Phase 2 tanpa ubah arsitektur. Yang ditambah: config JobStreet kedua, bonus level up 24 dan 25, dua komponen langkah (`NineDays`, `Register`), lima chapter.

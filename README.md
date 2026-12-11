@@ -35,10 +35,13 @@ src/
     registry.ts               story order of phases
     phase1/                   copy.ts (all strings), logic.ts (pure, tested), jobs.ts, screens/
     phase2/                   Era BCA Finance: timeline.ts, copy.ts, chapters/ (one mini-game each), Rapor
-    phase3/                   placeholder until the real Phase 3 exists
+    phase3/                   Era BAF: timeline.ts, copy.ts (ASLI lines unit-tested), jobs.ts, chapters/,
+                              NineDays (the 9 days before jadian), Register (Risk Register), Welcome
+    phase4/                   placeholder until the real Phase 4 exists
 docs/phase-N/                 beat sheet, state machine, copy deck
 scripts/smoke.cjs             Phase 1 walkthrough with iPhone emulation (Chromium, not real Safari)
 scripts/smoke-p2.cjs          Phase 2 walkthrough: plays, loses on purpose, skips, refreshes mid-way
+scripts/smoke-p3.cjs          Phase 3 walkthrough: plays every chapter; DEVICE="iPhone SE" and REDUCED=1 supported
 ```
 
 ## Adding a phase
@@ -52,4 +55,6 @@ Phase 3 reuses `components/jobstreet` with its own `JobStreetConfig` (date, jobs
 
 A career phase (3 onwards) also reuses `components/career`: give it a `timeline` of dated chapters and
 `planSteps(timeline, ageAtEndOfPreviousPhase)` inserts the level-ups. Add the reward for a new age to
-`levelUpBonus` in `components/career/copy.ts`. Bars and stickers live in the shared `career` slot.
+`levelUpBonus` in `components/career/copy.ts` (optionally with its own `cencih` line). Bars and stickers live
+in the shared `career` slot; each phase shows only the stickers with its own ledger prefix. Turn-based
+chapters pass `pausable={false}` to the chapter shell so back and app-switch don't pause them.

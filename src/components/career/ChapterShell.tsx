@@ -25,6 +25,8 @@ interface Props {
   game: (p: GameProps) => VNode;
   /** Chapters without a losing state (Ch4) never pause and never show the lose screen. */
   canLose?: boolean;
+  /** Turn-based games (no clock) skip the auto pause on back/background. Defaults to canLose. */
+  pausable?: boolean;
   loseText: string;
   fails: number;
   onFail: () => void;
@@ -49,6 +51,7 @@ export function ChapterShell(p: Props) {
   const [askSkip, setAskSkip] = useState(false);
   const busy = useRef(false);
   const canLose = p.canLose ?? true;
+  const pausable = p.pausable ?? canLose;
 
   // Layout effect: the HUD changes size with this, so it must happen before paint or the result screen jumps.
   useLayoutEffect(() => p.onPlaying(state === 'playing'), [state]);
@@ -69,7 +72,7 @@ export function ChapterShell(p: Props) {
   }, [state, runKey]);
 
   const pause = () => {
-    if (state === 'playing' && canLose && !paused) setPaused(true);
+    if (state === 'playing' && pausable && !paused) setPaused(true);
   };
   useBackHandler(() => {
     if (count === null) pause();

@@ -46,6 +46,8 @@ export const careerCopy = {
 };
 
 /** Level-up rewards by the age reached. Later phases add their own ages here. */
-export const levelUpBonus: Record<number, { text: string; set?: { full?: number; money?: number; mental?: number }; deltas?: { full?: number; money?: number; mental?: number } }> = {
+export const levelUpBonus: Record<number, { text: string; cencih?: string; set?: { full?: number; money?: number; mental?: number }; deltas?: { full?: number; money?: number; mental?: number } }> = {
   23: { text: 'Mental full. Umur baru, mental baru.', set: { mental: 100 } },
+  24: { text: 'Kenyang full. Ditraktir anak RMC.', set: { full: 100 }, cencih: 'Satu kantor, beda lantai. Cencih belum kenal kamu, tapi udah ikut seneng.' },
+  25: { text: 'Mental full. Jus mangga wortel dibayarin geng.', set: { mental: 100 }, cencih: 'Cencih udah sekelas sama kamu. Masih belum berani nyapa.' },
 };
