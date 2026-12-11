@@ -148,7 +148,7 @@ export function Ch1Kamus({ difficulty, paused, onWin, onLose }: GameProps) {
       {q === 6 && reveal && <p class="scribble quiz__cencih">{c.q7cencih}</p>}
       {q === LAST && reveal && (
         <div class="quiz__stamp">
-          <Stamp text={c.q8stamp} tone="red" rotate={-6} />
+          <Stamp text={c.q8stamp} tone="red" rotate={-6} size="m" />
         </div>
       )}
       {ended && (

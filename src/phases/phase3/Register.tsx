@@ -84,7 +84,7 @@ export function Register({ date, ageIn, ageNow, badges, stats, onOpen }: Props) 
             ))}
             <tr class="reg__row">
               <th>{c.decision}</th>
-              <td class="reg__decision">{stamped && <Stamp text={c.stamp} tone="green" rotate={-8} size="l" />}</td>
+              <td class="reg__decision">{stamped && <Stamp text={c.stamp} tone="green" rotate={-8} size="m" />}</td>
             </tr>
           </tbody>
         </table>

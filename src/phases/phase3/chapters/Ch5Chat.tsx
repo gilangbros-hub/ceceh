@@ -140,7 +140,7 @@ export function Ch5Chat({ difficulty, onWin, onLose }: GameProps) {
         </div>
       )}
 
-      <div class="wa__body" ref={body} onClick={() => (skip.current = stage === 'wait')}>
+      <div class={`wa__body${stage === 'compose' ? ' is-compose' : ''}`} ref={body} onClick={() => (skip.current = stage === 'wait')}>
         <p class="wa__system">{c.encrypt}</p>
         {stage !== 'compose' && (
           <p class="wa__msg wa__msg--out">

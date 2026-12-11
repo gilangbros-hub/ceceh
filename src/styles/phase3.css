@@ -181,6 +181,12 @@
   margin-top: 8px;
 }
 
+.quiz__stamp .stamp {
+  max-width: 90%;
+  font-size: clamp(14px, 4.6vw, 20px);
+  white-space: nowrap;
+}
+
 .quiz__cencih {
   color: #fff;
   text-align: center;
@@ -930,9 +936,18 @@
   height: 20px;
 }
 
+.wa__body.is-compose {
+  flex: none;
+}
+
+/* tiles take the rest of the screen and scroll, so none can fall off an iPhone SE */
 .tiles {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 6px;
   padding: 0 8px 12px;
 }
@@ -1052,7 +1067,7 @@
   align-content: center;
   justify-items: center;
   gap: 16px;
-  padding: 24px;
+  padding: 24px 24px 128px;
   background: #cfe0ef;
 }
 
@@ -1090,7 +1105,7 @@
   bottom: 12px;
   display: grid;
   gap: 4px;
-  width: 136px;
+  width: 120px;
   padding: 8px;
   border-radius: 12px;
   background: #fff;
@@ -1162,6 +1177,7 @@
 /* ---------- Risk Register ---------- */
 .reg__table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 15px;
 }
@@ -1175,7 +1191,7 @@
 }
 
 .reg__table th {
-  width: 40%;
+  width: 44%;
   color: var(--ink-2);
   font-weight: 400;
 }

@@ -182,7 +182,8 @@ const PIECES = [
     await page.locator('.tile').getByText('mas jomblo kan?', { exact: true }).tap({ force: true });
     await sleep(1300);
     for (const p of PIECES) {
-      await page.locator('.tile').getByText(p, { exact: true }).tap({ force: true });
+      // no force: the tile must be reachable (scrolled into view, not covered)
+      await page.locator('.tile').getByText(p, { exact: true }).tap({ timeout: 4000 });
       await sleep(250);
     }
     await shot('ch5-ready');
@@ -225,6 +226,8 @@ const PIECES = [
     await until('.reg');
     await sleep(3000);
     await shot('register-stamp');
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    console.log(wide > 0 ? `WARN register overflows by ${wide}px` : 'register fits the width');
     await until('.notif', 10000);
     await sleep(600);
     await shot('register-hook');
