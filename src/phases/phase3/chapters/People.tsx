@@ -2,7 +2,7 @@
 // told apart by hair, clothes and accessories. Sheilla follows her portrait (wavy auburn hair,
 // pink round glasses, blue cardigan with yellow flowers over a black top).
 
-export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita' | 'cencih';
+export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita' | 'cencih' | 'odoy' | 'ance';
 export type Mood = 'smile' | 'look' | 'sad';
 
 const SKIN = '#f3cfb0';
@@ -15,6 +15,8 @@ const TOP: Record<Look, string> = {
   sisi: '#2E9E6B',
   anggita: '#F2B632',
   cencih: '#3d5f8f',
+  odoy: '#6b5238',
+  ance: '#9C5B8C',
 };
 
 const HAIR: Record<Look, string> = {
@@ -23,6 +25,8 @@ const HAIR: Record<Look, string> = {
   sisi: '#1f1a17',
   anggita: '#4a3020',
   cencih: '#241d1a',
+  odoy: '#9a958e',
+  ance: '#3a2a22',
 };
 
 /** Hair behind the head and shoulders. */
@@ -48,6 +52,8 @@ function HairBack({ look }: { look: Look }) {
       );
     case 'anggita':
       return <path d="M16 30C15 15 24 10 32 10s17 5 16 20l2 30H14z" fill={c} />;
+    case 'ance':
+      return <circle cx="32" cy="11" r="7" fill={c} />;
     default:
       return null;
   }
@@ -85,6 +91,10 @@ function HairFront({ look }: { look: Look }) {
           <path d="M46 32c0-12-6-18-14-18 2 6 7 12 14 18z" fill={c} />
         </>
       );
+    case 'odoy':
+      return <path d="M18 27c0-8 5-13 14-13s14 5 14 13c-2-4-4-6-6-6-1-2-3-3-8-3s-7 1-8 3c-2 0-4 2-6 6z" fill={c} />;
+    case 'ance':
+      return <path d="M18 30c-1-11 6-16 14-16s15 5 14 16c-3-6-7-9-12-9-1 2-2 3-2 3s-1-1-2-3c-5 0-9 3-12 9z" fill={c} />;
     case 'cencih':
       return (
         <>
@@ -95,9 +105,47 @@ function HairFront({ look }: { look: Look }) {
   }
 }
 
-function Clothes({ look }: { look: Look }) {
+function Clothes({ look, wed }: { look: Look; wed?: boolean }) {
   const top = TOP[look];
+  if (wed && look === 'sheilla')
+    return (
+      <>
+        <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill="#fbf4e6" />
+        <path d="M24 52l8 10 8-10" fill="none" stroke="#c9a24a" stroke-width="1.6" />
+        <path d="M10 66c6-2 10-2 14 0M54 66c-6-2-10-2-14 0" fill="none" stroke="#c9a24a" stroke-width="1.2" />
+        {[20, 32, 44].map((x) => (
+          <circle key={x} cx={x} cy={x === 32 ? 66 : 69} r="1.3" fill="#c9a24a" />
+        ))}
+      </>
+    );
+  if (wed && look === 'cencih')
+    return (
+      <>
+        <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill="#1f2a44" />
+        <path d="M25 52l7 10 7-10z" fill="#fff" />
+        <path d="M30 56h4l-1 4h-2z" fill="#c9a24a" />
+        <path d="M25 52l3 20M39 52l-3 20" stroke="#121a2e" stroke-width="1.4" />
+      </>
+    );
   switch (look) {
+    case 'odoy':
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          {[14, 22, 42, 50, 18, 46].map((x, i) => (
+            <path key={i} d={`M${x} ${62 + (i % 2) * 5}l2-2 2 2-2 2z`} fill="#c9a24a" />
+          ))}
+          <path d="M26 52l6 6 6-6" fill="none" stroke="#4a3826" stroke-width="1.4" />
+        </>
+      );
+    case 'ance':
+      return (
+        <>
+          <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
+          <path d="M25 53c2 4 12 4 14 0" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.4" />
+          <circle cx="32" cy="58" r="1.8" fill="#FFC53D" />
+        </>
+      );
     case 'sheilla':
       return (
         <>
@@ -182,6 +230,7 @@ function Face({ look, mood }: { look: Look; mood: Mood }) {
         stroke-width="1.4"
         stroke-linecap="round"
       />
+      {look === 'odoy' && <path d="M27.5 37.2c2-1 3.5-.6 4.5.2 1-.8 2.5-1.2 4.5-.2-1.5 1.6-3 1.6-4.5.8-1.5.8-3 .8-4.5-.8z" fill="#8a857e" />}
       {mood === 'sad' && <path class="person__tear" d="M26 35c-1.4 2.4-1.4 4 0 4.6 1.4-.6 1.4-2.2 0-4.6z" fill="#6f93d9" />}
       {look === 'sheilla' && (
         <>
@@ -199,11 +248,14 @@ export function Person({
   look,
   mood = 'smile',
   class: cls = 'person',
+  wed,
   box,
 }: {
   look: Look;
   mood?: Mood;
   class?: string;
+  /** Wedding outfit (Sheilla: cream kebaya, flower; Cencih: dark suit). */
+  wed?: boolean;
   /** x, y, width, height when nested inside another svg */
   box?: [number, number, number, number];
 }) {
@@ -211,10 +263,17 @@ export function Person({
   return (
     <svg viewBox="0 0 64 72" class={box ? undefined : cls} aria-hidden="true" {...at}>
       <HairBack look={look} />
-      <Clothes look={look} />
+      <Clothes look={look} wed={wed} />
       <path d="M27 42h10v11c-3 2-7 2-10 0z" fill={SKIN_SHADE} />
       <Face look={look} mood={mood} />
       <HairFront look={look} />
+      {wed && look === 'sheilla' && (
+        <g fill="#fff" stroke="#e6c46a" stroke-width="0.6">
+          <circle cx="45" cy="19" r="2.2" />
+          <circle cx="47.5" cy="21.5" r="2.2" />
+          <circle cx="44" cy="22.5" r="2.2" />
+        </g>
+      )}
     </svg>
   );
 }

@@ -311,3 +311,11 @@ Toast "Lanjut dari Chapter N ya, Ceh" sama dengan Phase 2. Untuk Ch7, N = 7 wala
 - Jatuh di Ch7 cuma diputar sekali; setelah itu selalu mulai dari kursi roda.
 - Cuaca Ch11 diundi ulang tiap kalah, tetap sama tiap refresh.
 - Ledger Ch3 ditulis sebelum tombol Spotify/YouTube muncul.
+
+## Perubahan saat build
+
+- **Ch6 punya entri ledger sendiri** (`p4.ch6`, set Kenyang 100, tanpa badge), bukan digabung ke `p4.ch7`. Tetap opening Ch7, cuma dicatat terpisah biar refresh di tengah bakso gak ngulang semangkok.
+- **Skip di Ch7 dan Ch11 menangin satu chapter penuh**, bukan cuma lompat ke kursi roda atau satu stage. Lebih gampang dipahami, dan yang udah gagal 3 kali gak perlu dihukum lagi.
+- **Mental Ch11 diisi ulang tiap stage.** Rencana awal satu bar Mental buat 4 stage. Dihitung ulang pas build: drain pasif waktu cuaca panas aja udah sekitar 100 sepanjang jalan, jadi main sempurna pun bisa kalah. Sekarang tiap stage mulai dari 100, sama kayak retry yang mulai dari stage itu.
+- **Komponen:** RhythmGame (`src/components/rhythm/`) dan Cutscene (`src/components/cutscene/`) jadi komponen bersama. BossFight, MapCollection dan CommuteRunner tinggal di file chapter masing-masing (Ch8, Ch10, Ch11) karena cuma dipakai sekali.
+- **Joke hasil tambahan** di Ch2, Ch4, Ch5, Ch9 yang gak ada di copy deck, nadanya tetap tulus.

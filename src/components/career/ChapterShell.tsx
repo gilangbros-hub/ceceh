@@ -18,7 +18,10 @@ interface Props {
   name: string;
   date: string;
   age: number;
+  /** Empty = no howto screen (cutscene chapters). */
   howto: string;
+  /** One line on the lose screen from the second failure on. */
+  hint?: string;
   Opening?: FunctionComponent<{ onDone: () => void }>;
   openingSeen: boolean;
   onOpeningSeen: () => void;
@@ -67,7 +70,7 @@ export function ChapterShell(p: Props) {
   // howto: 3 s, or tap
   useEffect(() => {
     if (state !== 'howto') return;
-    const t = setTimeout(() => setState('playing'), 3000);
+    const t = setTimeout(() => setState('playing'), p.howto ? 3000 : 0);
     return () => clearTimeout(t);
   }, [state, runKey]);
 
@@ -97,7 +100,7 @@ export function ChapterShell(p: Props) {
   }, [count]);
 
   function afterTitle() {
-    setState((s) => (s !== 'title' ? s : p.Opening && !p.openingSeen ? 'opening' : 'howto'));
+    setState((s) => (s !== 'title' ? s : p.Opening && !p.openingSeen ? 'opening' : p.howto ? 'howto' : 'playing'));
   }
 
   const once = (fn: () => void) => () => {
@@ -124,7 +127,7 @@ export function ChapterShell(p: Props) {
   const retry = once(() => {
     setAskSkip(false);
     setRunKey((k) => k + 1);
-    setState('howto');
+    setState(p.howto ? 'howto' : 'playing');
   });
 
   const restart = once(() => {
@@ -149,7 +152,7 @@ export function ChapterShell(p: Props) {
         <p.Opening
           onDone={() => {
             p.onOpeningSeen();
-            setState('howto');
+            setState(p.howto ? 'howto' : 'playing');
           }}
         />
       )}
@@ -187,6 +190,11 @@ export function ChapterShell(p: Props) {
       {state === 'lost' && canLose && (
         <div class="lost">
           <p class="lost__text">{p.loseText}</p>
+          {p.hint && p.fails >= 2 && (
+            <p class="lost__hint">
+              <b>{careerCopy.lose.hintLabel}</b> {p.hint}
+            </p>
+          )}
           {p.fails === 2 && <p class="scribble">{careerCopy.lose.easier}</p>}
           {p.fails === 4 && <p class="scribble">{careerCopy.lose.easiest}</p>}
           {!askSkip ? (

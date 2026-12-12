@@ -28,6 +28,8 @@ src/
                               audio (Web Audio synth + iOS unlock), backGuard (back / swipe-back), motion, confetti
   ui/                         3D button, bottom sheet, stamp, full-screen alarm, toast
   components/jobstreet/       reusable JobStreet: list, detail, apply, rejected/hired result
+  components/rhythm/          RhythmGame + synthesised original song (no copyrighted audio)
+  components/cutscene/        tap / hold / button panel cutscenes
   components/career/          shared from Phase 2 on: HUD, level-up interlude, chapter shell
                               (title, howto, pause, lose/retry/skip, result), ledger (bars + stickers),
                               timeline (dates → age labels and level-ups)
@@ -37,11 +39,14 @@ src/
     phase2/                   Era BCA Finance: timeline.ts, copy.ts, chapters/ (one mini-game each), Rapor
     phase3/                   Era BAF: timeline.ts, copy.ts (ASLI lines unit-tested), jobs.ts, chapters/,
                               NineDays (the 9 days before jadian), Register (Risk Register), Welcome
-    phase4/                   placeholder until the real Phase 4 exists
+    phase4/                   Era Pacaran → Nikah → BNI Finance: timeline.ts, status.ts (relationship
+                              + wheelchair from the ledger), copy.ts, chapters/, Rapor
+    phase5/                   placeholder until the real Phase 5 exists
 docs/phase-N/                 beat sheet, state machine, copy deck
 scripts/smoke.cjs             Phase 1 walkthrough with iPhone emulation (Chromium, not real Safari)
 scripts/smoke-p2.cjs          Phase 2 walkthrough: plays, loses on purpose, skips, refreshes mid-way
 scripts/smoke-p3.cjs          Phase 3 walkthrough: plays every chapter; DEVICE="iPhone SE" and REDUCED=1 supported
+scripts/smoke-p4.cjs          Phase 4 walkthrough: autopilots every chapter, refreshes at checkpoints; WEATHER=hujan|panas
 ```
 
 ## Adding a phase

@@ -3,6 +3,8 @@
 export const careerCopy = {
   hud: {
     name: (age: number) => `Sheilla, ${age} th`,
+    relLabel: 'Status',
+    wheelchair: 'Mode Kursi Roda',
     stat: { full: 'Kenyang', money: 'Saldo', mental: 'Mental' },
     floor: {
       mental: 'Mentalnya disubsidi Cencih dulu',
@@ -26,6 +28,7 @@ export const careerCopy = {
     skipConfirm: 'Beneran? Stikernya tetap dapet kok, cuma ada tanda kecilnya.',
     skipYes: 'Skip',
     skipNo: 'Gak, aku bisa',
+    hintLabel: 'Bisikan Cencih:',
   },
   pause: {
     title: 'Lagi main nih',
@@ -50,4 +53,5 @@ export const levelUpBonus: Record<number, { text: string; cencih?: string; set?:
   23: { text: 'Mental full. Umur baru, mental baru.', set: { mental: 100 } },
   24: { text: 'Kenyang full. Ditraktir anak RMC.', set: { full: 100 }, cencih: 'Satu kantor, beda lantai. Cencih belum kenal kamu, tapi udah ikut seneng.' },
   25: { text: 'Mental full. Jus mangga wortel dibayarin geng.', set: { mental: 100 }, cencih: 'Cencih udah sekelas sama kamu. Masih belum berani nyapa.' },
+  26: { text: 'Mental full. Ulang tahun pertama yang dirayain bareng.', set: { mental: 100 }, cencih: 'Tahun depan kadonya udah resmi.' },
 };

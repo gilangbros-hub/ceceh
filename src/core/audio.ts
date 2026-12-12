@@ -24,6 +24,11 @@ export function unlock() {
   }
 }
 
+/** The unlocked context, or null when muted, locked or unsupported. Music schedules on its clock. */
+export function audioCtx(): AudioContext | null {
+  return ready();
+}
+
 export function setMuted(m: boolean) {
   muted = m;
 }
@@ -68,6 +73,38 @@ function noise(start: number, dur: number, filter: BiquadFilterType, from: numbe
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   src.connect(f).connect(g).connect(c.destination);
   src.start(t);
+}
+
+let rainNode: { src: AudioBufferSourceNode; g: GainNode } | null = null;
+
+/** Soft looping rain (filtered noise). Off by default; call rain(false) when the scene ends. */
+export function rain(on: boolean) {
+  const c = ready();
+  if (!on || !c) {
+    if (rainNode && ctx) {
+      rainNode.g.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+      const n = rainNode;
+      setTimeout(() => n.src.stop(), 1500);
+    }
+    rainNode = null;
+    return;
+  }
+  if (rainNode) return;
+  const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  const f = c.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.value = 1400;
+  const g = c.createGain();
+  g.gain.value = 0;
+  g.gain.setTargetAtTime(0.05, c.currentTime, 0.8);
+  src.connect(f).connect(g).connect(c.destination);
+  src.start();
+  rainNode = { src, g };
 }
 
 export const sfx = {

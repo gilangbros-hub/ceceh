@@ -23,6 +23,7 @@
 .idcard {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 0 12px 12px;
   border-radius: 12px;
@@ -147,6 +148,21 @@
   font-weight: 600;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.idcard__br {
+  display: none;
+}
+
+/* iPhone SE width: weekday on its own line so the name and status chip keep their room */
+@media (max-width: 359px) {
+  .idcard__br {
+    display: inline;
+  }
+  .idcard__date {
+    text-align: center;
+    line-height: 1.3;
+  }
 }
 
 .idcard__bars {

@@ -9,6 +9,7 @@ import './styles/phase1.css';
 import './components/career/career.css';
 import './styles/phase2.css';
 import './styles/phase3.css';
+import './styles/phase4.css';
 import './components/jobstreet/jobstreet.css';
 import { App } from './App';
 import { resetAll } from './core/storage';
