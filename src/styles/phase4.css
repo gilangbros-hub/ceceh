@@ -2000,3 +2000,34 @@
   place-items: center;
   min-height: 72px;
 }
+
+/* ---------- short screens (iPhone SE): keep Ch4 choices and Ch5 drop zones on screen ---------- */
+@media (max-height: 600px) {
+  .room {
+    min-height: 150px;
+  }
+  .ortu-ask {
+    gap: 6px;
+    padding: 8px 12px 12px;
+  }
+  .ortu-ask__choice {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  .arena--tray {
+    gap: 8px;
+    padding: 12px;
+  }
+  .rack {
+    gap: 6px;
+  }
+  .gift {
+    min-height: 44px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  .zones {
+    min-height: 96px;
+  }
+}
