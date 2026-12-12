@@ -157,7 +157,7 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
     await until('.arena--room');
     for (let i = 0; i < 200; i++) {
       if (await page.locator('.cut').count()) break;
-      const ask = page.locator('.ask__choice');
+      const ask = page.locator('.ortu-ask__choice');
       if (await ask.count()) {
         await shot('ch4-ask');
         for (const t of RIGHT4) if (await ask.getByText(t, { exact: true }).count()) await ask.getByText(t, { exact: true }).tap({ force: true });
@@ -298,7 +298,7 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
     await until('.sgmap');
     await shot('ch10-map');
     for (let i = 0; i < 4; i++) {
-      await page.locator('.pin:not(.is-got)').first().tap({ force: true });
+      await page.locator('.sgpin:not(.is-got)').first().tap({ force: true });
       await until('.foodcard', 5000);
       if (i === 3) await shot('ch10-card');
       await page.locator('.foodcard').getByText('Simpan', { exact: true }).tap({ force: true });
