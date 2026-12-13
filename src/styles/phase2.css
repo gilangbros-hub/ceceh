@@ -1191,14 +1191,15 @@
 .rapor__stickers {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px 10px;
 }
 
 .rapor__sticker {
-  padding: 4px 8px;
-  border: 2px solid var(--violet);
-  border-radius: 8px;
-  color: var(--violet);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ffe39a;
+  box-shadow: 0 0 0 3px #fff, 0 3px 8px 3px rgba(27, 42, 74, 0.14);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   transform: rotate(-2deg);
@@ -1207,6 +1208,11 @@
 .rapor__sticker:nth-child(even) {
   transform: rotate(2deg);
 }
+
+.rapor__sticker:nth-child(5n + 2) { background: #f9c6d0; }
+.rapor__sticker:nth-child(5n + 3) { background: #c8ecd9; }
+.rapor__sticker:nth-child(5n + 4) { background: #cfe3f7; }
+.rapor__sticker:nth-child(5n + 5) { background: #ddd3f5; }
 
 .rapor__stats {
   display: grid;
@@ -1228,8 +1234,14 @@
 }
 
 .rapor__grade {
+  justify-self: start;
   margin-top: 8px;
+  padding: 6px 12px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
   font-weight: 600;
+  transform: rotate(-2deg);
 }
 
 .rapor__cta {
