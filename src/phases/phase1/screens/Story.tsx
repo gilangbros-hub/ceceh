@@ -4,6 +4,7 @@ import { copy, MONTHS } from '../copy';
 import { Button3D } from '../../../ui/Button3D';
 import { reducedMotion } from '../../../core/motion';
 import { sfx } from '../../../core/audio';
+import { Person } from '../../phase3/chapters/People';
 
 interface Props {
   onDone: () => void;
@@ -38,6 +39,7 @@ export function Story({ onDone }: Props) {
           <span aria-hidden="true">{FULL.slice(0, typed)}</span>
           {!done && <span class="caret" aria-hidden="true" />}
         </p>
+        <Person look="cencih" mood="look" class="story__cencih" />
         <p class={`story__line${done ? ' is-on' : ''}`}>{copy.story.line}</p>
         <div class={`story__cta${done ? ' is-on' : ''}`}>
           <Button3D disabled={!done} onClick={() => setTravel(true)}>

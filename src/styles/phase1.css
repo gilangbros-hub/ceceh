@@ -206,10 +206,45 @@
 }
 
 .story__hmm {
-  font-size: 40px;
+  position: relative;
+  font-size: 36px;
   color: var(--ink);
   min-height: 2.6em;
-  max-width: 11ch;
+  max-width: 13ch;
+  padding: 16px 28px;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(27, 42, 74, 0.12);
+  text-align: center;
+}
+
+.story__hmm::before,
+.story__hmm::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(27, 42, 74, 0.1);
+}
+
+.story__hmm::before {
+  left: 42%;
+  bottom: -18px;
+  width: 20px;
+  height: 20px;
+}
+
+.story__hmm::after {
+  left: 38%;
+  bottom: -34px;
+  width: 11px;
+  height: 11px;
+}
+
+.story__cencih {
+  width: 96px;
+  height: 108px;
+  margin-top: 8px;
 }
 
 .caret {
