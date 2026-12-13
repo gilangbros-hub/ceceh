@@ -4,6 +4,118 @@ import { Button3D } from '../../../ui/Button3D';
 import { sfx } from '../../../core/audio';
 import { copy } from '../copy';
 import { HubWin } from '../HomeHub';
+import { HIJAB } from '../../phase3/chapters/People';
+
+const SKIN = '#f3cfb0';
+const HAIR = '#7a3e22';
+const INK = '#2a1f1a';
+
+/** Side-view jogger facing right, masked. The twins differ only by shirt colour. */
+function Jogger({ top }: { top: string }) {
+  return (
+    <svg class="p5runner__svg" viewBox="0 0 40 64" aria-hidden="true">
+      <g class="p5leg p5leg--b">
+        <path d="M20 40l-2 11 -3 9" fill="none" stroke="#24304f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M13 59h6" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <path class="p5arm p5arm--b" d="M20 25l-4 8 4 5" fill="none" stroke={SKIN} stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M8 10c-1 8 1 15 6 18l5-6c-3-2-4-6-3-11z" fill={HAIR} />
+      <rect x="14" y="21" width="12" height="20" rx="5" fill={top} />
+      <g class="p5leg p5leg--a">
+        <path d="M20 40l2 11 -3 9" fill="none" stroke="#2e3b5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M17 59h7" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <circle cx="21" cy="13" r="8" fill={SKIN} />
+      <path d="M13 13c0-7 5-10 10-9 4 1 6 3 6 6-4-1-8-1-11 2l-2 6z" fill={HAIR} />
+      <path d="M21 14h8l-1 6c-2 1-5 1-7 0z" fill="#e9f3f8" stroke="#b9cbd6" stroke-width=".8" />
+      <path d="M21 15l-4-1" stroke="#b9cbd6" stroke-width=".8" />
+      <circle cx="25" cy="11" r="1" fill={INK} />
+      <path class="p5arm p5arm--a" d="M20 25l5 7 5-3" fill="none" stroke={SKIN} stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  );
+}
+
+function Cat() {
+  return (
+    <svg class="p5obst__svg" viewBox="0 0 34 26" aria-hidden="true">
+      <path d="M30 12c4-4 3-9 0-10" fill="none" stroke="#e08a2c" stroke-width="3" stroke-linecap="round" />
+      <rect x="8" y="9" width="22" height="11" rx="5.5" fill="#f0a54a" />
+      <path d="M14 10v9M19 10v9M24 10v9" stroke="#e08a2c" stroke-width="2" />
+      <path d="M10 19v6M15 19v6M24 19v6M28 19v6" stroke="#f0a54a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="8" cy="8" r="6" fill="#f0a54a" />
+      <path d="M3 5l1-5 4 3zM9 3l4-3 0 6z" fill="#f0a54a" />
+      <circle cx="6" cy="7" r="1" fill={INK} />
+      <path d="M2 10h3M2 12l3-1" stroke={INK} stroke-width=".6" />
+    </svg>
+  );
+}
+
+function Puddle() {
+  return (
+    <svg class="p5obst__svg" viewBox="0 0 48 14" aria-hidden="true">
+      <path d="M3 8c0-4 9-6 20-6s23 1 23 5-8 6-21 6S3 12 3 8z" fill="#6fb5d6" />
+      <path d="M12 6c5-1 10-1 14 0M30 9c3 0 6 0 8-1" stroke="#d7eef7" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    </svg>
+  );
+}
+
+/** Side-view rider on a bike facing right. Sheilla in her blue top, Bu Ance in hijab and dress. */
+function Cyclist({ ance }: { ance?: boolean }) {
+  const top = ance ? '#7a3f30' : '#6f93d9';
+  const frame = ance ? '#e9dcc4' : '#2E9E6B';
+  return (
+    <svg class="p5cyclist__svg" viewBox="0 -14 64 66" aria-hidden="true">
+      {[14, 50].map((x) => (
+        <g key={x} transform={`translate(${x} 40)`}>
+          <circle r="10" fill="none" stroke={INK} stroke-width="2.4" />
+          <g class="p5wheel">
+            <path d="M-9 0h18M0-9v18M-6-6l12 12M6-6l-12 12" stroke="#9aa3ad" stroke-width=".8" />
+          </g>
+        </g>
+      ))}
+      <path d="M14 40h16l-4-16zM26 24h20M30 40l16-16 4 16" fill="none" stroke={frame} stroke-width="2.6" stroke-linejoin="round" />
+      <path d="M23 22h7M46 24l-2-6h4" fill="none" stroke={INK} stroke-width="2" stroke-linecap="round" />
+      <path d="M27 20l9 8-6 14" fill="none" stroke={ance ? top : '#2e3b5e'} stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      {ance ? <path d="M22 22c0-10 4-18 10-20l4 2 2 14c-3 3-8 5-16 4z" fill={top} /> : <path d="M25 21l7-15 6 2-4 14z" fill={top} />}
+      <path d="M34 8l10 10" stroke={ance ? top : SKIN} stroke-width="3.2" stroke-linecap="round" />
+      {ance ? (
+        <>
+          <path d="M28 -2c0-8 5-12 10-11 5 1 7 5 6 10l-2 5c-2 3-1 5 1 8l-15 0c-1-4-1-8 0-12z" fill={HIJAB} />
+          <ellipse cx="40" cy="-4" rx="3.6" ry="5" fill={SKIN} />
+          <circle cx="41.5" cy="-5" r=".9" fill={INK} />
+        </>
+      ) : (
+        <>
+          <path d="M29 -3c-3 6-2 11 2 13l4-4c-2-2-3-5-2-9z" fill={HAIR} />
+          <circle cx="37" cy="-3" r="7" fill={SKIN} />
+          <path d="M30 -3c0-7 5-9 9-8 3 1 5 3 5 5-4 0-7 0-10 2l-2 5z" fill={HAIR} />
+          <circle cx="40.5" cy="-4" r="2.2" fill="none" stroke="#e8667f" stroke-width=".9" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+const ITEM_ICON = [
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <rect x="11" y="3" width="6" height="4" rx="1" fill="#2f5a8a" />
+    <rect x="8" y="7" width="12" height="18" rx="4" fill="#8cc6e8" />
+    <rect x="8" y="13" width="12" height="5" fill="#fff" opacity=".7" />
+  </svg>,
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <path d="M3 18l11 8 11-8z" fill="#e9dcc4" />
+    <ellipse cx="10" cy="15" rx="6" ry="4" fill="#d7902f" />
+    <ellipse cx="18" cy="13" rx="6" ry="4.5" fill="#e3a542" />
+    <path d="M14 11l2 1M19 11l1 2M8 14l2 1" stroke="#b56e1c" stroke-width="1.2" stroke-linecap="round" />
+  </svg>,
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <path d="M14 14v12M14 21c3-1 5-3 5-5" stroke="#2E9E6B" stroke-width="2" fill="none" stroke-linecap="round" />
+    {[0, 72, 144, 216, 288].map((r) => (
+      <ellipse key={r} cx="14" cy="6" rx="3.4" ry="4.4" fill="#e8667f" transform={`rotate(${r} 14 11)`} />
+    ))}
+    <circle cx="14" cy="11" r="3" fill="#F2B632" />
+  </svg>,
+];
 
 // B4 · Di Rumah Aja: four lockdown activities for HomeHub (room skin).
 
@@ -143,11 +255,17 @@ export function Jogging({ difficulty, onWin, onLose }: GameProps) {
   return (
     <div class="arena p5run" onPointerDown={jump}>
       <p class="p5say p5say--top">{say}</p>
-      <div class="p5run__road" aria-hidden="true" />
-      <span class={`p5runner${air > 0 ? ' is-air' : ''}`} aria-hidden="true" />
-      <span class={`p5runner p5runner--ajik${air > 0 ? ' is-air' : ''}`} aria-hidden="true" />
+      <div class={`p5run__road${won ? ' is-stop' : ''}`} aria-hidden="true" />
+      <span class={`p5runner${air > 0 ? ' is-air' : ''}`} aria-hidden="true">
+        <Jogger top="#6f93d9" />
+      </span>
+      <span class={`p5runner p5runner--ajik${air > 0 ? ' is-air' : ''}`} aria-hidden="true">
+        <Jogger top="#e8667f" />
+      </span>
       {things.map((o) => (
-        <span key={o.id} class={`p5obst p5obst--${o.kind ? 'cat' : 'puddle'}`} style={{ transform: `translateX(${o.x}cqw)` }} aria-hidden="true" />
+        <span key={o.id} class={`p5obst p5obst--${o.kind ? 'cat' : 'puddle'}`} style={{ transform: `translateX(${o.x}cqw)` }} aria-hidden="true">
+          {o.kind ? <Cat /> : <Puddle />}
+        </span>
       ))}
       <span class="p5lives p5run__lives">
         {[0, 1, 2].map((i) => (
@@ -243,18 +361,22 @@ export function Bike({ onWin }: GameProps) {
   }, !done);
 
   return (
-    <div class="arena p5bike" onPointerDown={() => !done && setLane((l) => 1 - l)}>
+    <div class={`arena p5bike${done ? ' is-stop' : ''}`} onPointerDown={() => !done && setLane((l) => 1 - l)}>
       <p class="p5say p5say--top">{c.sub}</p>
       <p class="p5bike__got">{c.got(got)}</p>
       <div class="p5bike__lanes" aria-hidden="true">
         <span />
         <span />
       </div>
-      <span class={`p5cyclist p5cyclist--l${lane}`} aria-hidden="true" />
-      <span class={`p5cyclist p5cyclist--ance p5cyclist--l${1 - lane}`} aria-hidden="true" />
+      <span class={`p5cyclist p5cyclist--l${lane}`} aria-hidden="true">
+        <Cyclist />
+      </span>
+      <span class={`p5cyclist p5cyclist--ance p5cyclist--l${1 - lane}`} aria-hidden="true">
+        <Cyclist ance />
+      </span>
       {things.map((o) => (
-        <span key={o.id} class={`p5item p5item--${o.kind} p5item--l${o.lane}`} style={{ transform: `translateX(${o.x}cqw)` }}>
-          {c.items[o.kind]}
+        <span key={o.id} class={`p5item p5item--l${o.lane}`} style={{ transform: `translateX(${o.x}cqw)` }} role="img" aria-label={c.items[o.kind]}>
+          {ITEM_ICON[o.kind]}
         </span>
       ))}
       {done && <HubWin text={c.win} onWin={onWin} />}
