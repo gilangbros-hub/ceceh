@@ -475,7 +475,7 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: 24px;
+  padding: 44px 20px 20px;
 }
 
 /* the stamp has to fit a 320px-wide iPhone SE */
@@ -501,64 +501,79 @@
 .levelup__cencih {
   color: #c9c0ff;
   max-width: 300px;
+  font-size: 19px;
 }
 
 .levelup__cake {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 150px;
+  height: 146px;
   border: 0;
   background: none;
 }
 
-.cake__base,
-.cake__top,
-.cake__candle,
-.cake__flame {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+.cake__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.cake__base {
-  bottom: 8px;
-  width: 112px;
-  height: 44px;
-  border-radius: 8px;
-  background: #f6d6e0;
-  box-shadow: inset 0 -10px 0 #e8b4c4;
-}
-
-.cake__top {
-  bottom: 48px;
-  width: 112px;
-  height: 12px;
-  border-radius: 8px 8px 4px 4px;
-  background: #fff;
-}
-
-.cake__candle {
-  bottom: 58px;
-  width: 8px;
-  height: 28px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(45deg, var(--red) 0 4px, #fff 4px 8px);
+.cake__digit {
+  font-size: 34px;
+  font-weight: 800;
+  fill: var(--yellow);
+  stroke: #1b2a4a;
+  stroke-width: 2.5px;
+  paint-order: stroke;
 }
 
 .cake__flame {
-  bottom: 86px;
-  width: 12px;
-  height: 18px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: var(--yellow);
+  fill: var(--yellow);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
   animation: flicker 0.4s ease-in-out 6 alternate;
+}
+
+.cake__smoke {
+  fill: none;
+  stroke: #c8d3e6;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  opacity: 0;
 }
 
 .levelup__cake.is-blown .cake__flame {
   opacity: 0;
+  animation: none;
   transition: opacity 0.3s;
 }
 
+.levelup__cake.is-blown .cake__smoke {
+  animation: smoke 1.6s ease-out forwards;
+}
+
 @keyframes flicker {
-  to { transform: translateX(-50%) scaleY(0.85) rotate(4deg); }
+  to { transform: scaleY(0.85) rotate(5deg); }
+}
+
+@keyframes smoke {
+  0% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* iPhone SE: smaller cake and tighter gaps so Lanjut stays closer to the fold */
+@media (max-height: 700px) {
+  .levelup__body { gap: 8px; }
+  .levelup__cake { width: 120px; height: 117px; }
+}
+
+/* party bunting along the top of the panel */
+.levelup__bunting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
 }
