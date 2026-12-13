@@ -13,6 +13,8 @@ const TAPS = 25;
 
 type Part = 'call' | 'melek' | 'melekEnd' | 'calendar';
 
+const STRIP = Array.from({ length: 10 }, (_, i) => new Date(Date.UTC(2024, 4, 24 + i)).toISOString().slice(0, 10));
+
 /** The HUD date for each part. */
 export const NINE_DATES = { call: '2024-05-27', melek: '2024-05-28' };
 
@@ -84,6 +86,10 @@ export function NineDays({ onDate, onDone }: Props) {
   const clock = `${String((22 + Math.floor(minutes / 60)) % 24).padStart(2, '0')}.${String(minutes % 60).padStart(2, '0')}`;
   const duration = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}:00`;
   const last = day === c.days.length - 1;
+  // 'Sheilla: "..."' → a green bubble on the right, 'Mas: "..."' → white on the left
+  const raw = c.days[day].line;
+  const cut = raw.indexOf(': ');
+  const line = raw && { who: raw.slice(0, cut), text: raw.slice(cut + 2), me: raw.startsWith('Sheilla') };
 
   return (
     <section class="stage">
@@ -135,6 +141,12 @@ export function NineDays({ onDate, onDone }: Props) {
 
       {part === 'melekEnd' && (
         <button type="button" class="nine-card" onClick={() => setPart('calendar')}>
+          <svg viewBox="0 0 80 56" class="nine-card__art" aria-hidden="true">
+            <Person look="cencih" box={[20, 0, 40, 45]} />
+            <rect x="4" y="38" width="72" height="6" rx="1" fill="#8a6a4a" />
+            <rect x="8" y="44" width="4" height="12" fill="#8a6a4a" />
+            <rect x="68" y="44" width="4" height="12" fill="#8a6a4a" />
+          </svg>
           <span class="nine-card__text">{c.melekEnd}</span>
           <span class="call__hint">{c.tapHint}</span>
         </button>
@@ -143,9 +155,21 @@ export function NineDays({ onDate, onDone }: Props) {
       {part === 'calendar' && (
         <div class="cal" onClick={nextDay}>
           <p class="cal__title">{c.title}</p>
+          {/* 24 May, first chat, to 2 Jun: days gone are crossed out, today is ringed */}
+          <ol class="cal__strip" aria-hidden="true">
+            {STRIP.map((iso) => (
+              <li key={iso} class={iso < c.days[day].date ? 'is-past' : iso === c.days[day].date ? 'is-today' : ''}>
+                <b>{Number(iso.slice(8))}</b>
+                {iso.slice(5, 7) === '05' ? 'Mei' : 'Jun'}
+              </li>
+            ))}
+          </ol>
           <div class="cal__page" key={day}>
             <span class="cal__date">{formatDate(c.days[day].date, 'day')}</span>
-            {c.days[day].line && <span class="cal__line">{c.days[day].line}</span>}
+            {line && <span class={`cal__line${line.me ? ' is-me' : ''}`}>
+              <small>{line.who}</small>
+              {line.text}
+            </span>}
           </div>
           {!last ? (
             <p class="call__hint">{c.calendarHint}</p>
