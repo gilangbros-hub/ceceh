@@ -21,12 +21,10 @@ const FLAGS = Array.from({ length: 13 }, (_, i) => 16 + i * 24);
 const BUNTING = ['#ffc53d', '#d62839', '#6f93d9', '#2e9e6b', '#f6d6e0'];
 const SPRINKLES = [[38, 92, '#ffc53d'], [56, 104, '#6f93d9'], [82, 96, '#2e9e6b'], [102, 106, '#ffc53d'], [30, 108, '#d62839'], [70, 110, '#d62839'], [52, 66, '#6f93d9'], [86, 70, '#ffc53d']] as const;
 
-/** Two-tier cake with the new age as number candles, one flame per digit. */
-function Cake({ age }: { age: number }) {
-  const digits = String(age).split('');
-  const x0 = 70 - ((digits.length - 1) * 22) / 2;
+/** Plate and two frosted tiers with sprinkles, in a 140-wide box (tiers from y 52 to the plate at 126). Phase 5's ending reuses it. */
+export function CakeTiers() {
   return (
-    <svg viewBox="0 0 140 136" class="cake__svg" aria-hidden="true">
+    <>
       <ellipse cx="70" cy="126" rx="64" ry="8" fill="#c8d3e6" />
       <rect x="14" y="80" width="112" height="44" rx="8" fill="#f6d6e0" />
       <rect x="14" y="110" width="112" height="14" rx="6" fill="#e8b4c4" />
@@ -36,6 +34,17 @@ function Cake({ age }: { age: number }) {
       {SPRINKLES.map(([x, y, c]) => (
         <rect key={`${x}${y}`} x={x} y={y} width="6" height="2.5" rx="1.2" fill={c} transform={`rotate(${(x * 7) % 60 - 30} ${x + 3} ${y + 1})`} />
       ))}
+    </>
+  );
+}
+
+/** Two-tier cake with the new age as number candles, one flame per digit. */
+function Cake({ age }: { age: number }) {
+  const digits = String(age).split('');
+  const x0 = 70 - ((digits.length - 1) * 22) / 2;
+  return (
+    <svg viewBox="0 0 140 136" class="cake__svg" aria-hidden="true">
+      <CakeTiers />
       {digits.map((d, i) => (
         <g key={i} transform={`translate(${x0 + i * 22} 0)`}>
           <path d="M0 24v-6" stroke="#1B2A4A" stroke-width="1.5" />

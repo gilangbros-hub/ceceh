@@ -157,6 +157,7 @@ function Tray({ difficulty, paused, onLose, onDone }: Pick<GameProps, 'difficult
               setDrag(null);
             }}
           >
+            <GiftIcon name={i.name} />
             {i.name}
           </button>
         ))}
@@ -178,11 +179,34 @@ function Tray({ difficulty, paused, onLose, onDone }: Pick<GameProps, 'difficult
       </div>
       {drag && (
         <span class="gift gift--ghost" style={{ transform: `translate(${drag.x}px, ${drag.y}px) translate(-50%, -50%)` }} aria-hidden="true">
+          <GiftIcon name={drag.name} />
           {drag.name}
         </span>
       )}
       {say && <p class={`quiz__say${say.good ? '' : ' is-bad'}`}>{say.text}</p>}
     </div>
+  );
+}
+
+// Little drawings for the seserahan rack, keyed by item name.
+const ICON: Record<string, preact.JSX.Element> = {
+  Tas: <><path d="M5 9h14l-1 11H6z" fill="#b5523b" /><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#7a3f30" stroke-width="1.6" /></>,
+  Sepatu: <><path d="M3 17c4 0 6-6 9-6 2 0 3 4 9 4v3H3z" fill="#d62839" /><path d="M18 18v3" stroke="#7a1d27" stroke-width="2" /></>,
+  Skincare: <><rect x="5" y="7" width="6" height="13" rx="2" fill="#f2b8c6" /><rect x="6.5" y="4" width="3" height="3" fill="#c97a8f" /><rect x="13" y="13" width="7" height="7" rx="2" fill="#e9d9f5" /><rect x="13" y="11" width="7" height="2.5" rx="1" fill="#a88bc4" /></>,
+  Kain: <><rect x="4" y="8" width="16" height="11" rx="1.5" fill="#7a5a2e" /><path d="M4 11h16M4 14h16M4 17h16" stroke="#d8b56a" stroke-width="1" /><path d="M8 8v11M12 8v11M16 8v11" stroke="#d8b56a" stroke-width="0.6" /></>,
+  Kue: <><rect x="4" y="11" width="16" height="9" rx="1.5" fill="#f6d6e0" /><path d="M4 11q2 3 4 0t4 0 4 0 4 0" fill="#fff" /><rect x="11" y="6" width="2" height="5" fill="#ffc53d" /></>,
+  Buah: <><circle cx="9" cy="14" r="5" fill="#d62839" /><circle cx="15.5" cy="15" r="4.5" fill="#f0812f" /><path d="M9 9l1-3" stroke="#2e9e6b" stroke-width="1.6" /></>,
+  Kalkulator: <><rect x="6" y="3" width="12" height="18" rx="2" fill="#56637b" /><rect x="8" y="5" width="8" height="4" fill="#cfe8c6" /><path d="M8.5 12h1M11.5 12h1M14.5 12h1M8.5 15h1M11.5 15h1M14.5 15h1M8.5 18h1M11.5 18h1M14.5 18h1" stroke="#fff" stroke-width="1.6" /></>,
+  'Struk cicilan': <><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z" fill="#fff" stroke="#9aa6b8" /><path d="M8.5 7h7M8.5 10h7M8.5 13h4" stroke="#9aa6b8" stroke-width="1.2" /></>,
+  'Bakso dalam plastik': <><path d="M5 8h14l-2 12H7z" fill="rgba(220,235,245,0.9)" stroke="#9aa6b8" /><circle cx="10" cy="15" r="2.6" fill="#9b7b5c" /><circle cx="14" cy="14" r="2.6" fill="#9b7b5c" /><path d="M9 8l3-4 3 4" fill="none" stroke="#9aa6b8" /></>,
+  'Sendok bekas nyolong bakso': <><path d="M6 20l9-11" stroke="#9aa6b8" stroke-width="2.2" stroke-linecap="round" /><ellipse cx="17" cy="6.5" rx="3.5" ry="2.5" fill="#c4cdd8" transform="rotate(-50 17 6.5)" /><circle cx="17" cy="7" r="1" fill="#c98a4b" /></>,
+};
+
+function GiftIcon({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 24 24" class="gift__icon" aria-hidden="true">
+      {ICON[name]}
+    </svg>
   );
 }
 

@@ -69,17 +69,25 @@ export function Bridge({ date, age, onFull, onDone }: { date: string; age: numbe
           }}
           aria-label={c.tap}
         >
-          <svg viewBox="0 0 100 70" aria-hidden="true">
+          <svg viewBox="0 0 100 74" aria-hidden="true">
+            <ellipse cx="50" cy="68" rx="40" ry="5" fill="rgba(27,42,74,0.12)" />
             <path d="M8 26h84c0 24-18 40-42 40S8 50 8 26z" fill="#f4f1e6" stroke="#1B2A4A" stroke-width="2" />
-            <path d="M8 26h84" stroke="#2E7DCF" stroke-width="2" stroke-dasharray="4 3" />
-            {!ate && (
+            <path d="M12 34c10 3 66 3 76 0" stroke="#2E7DCF" stroke-width="2" fill="none" />
+            <ellipse cx="50" cy="27" rx="41" ry="6" fill={ate ? '#e8d6b8' : '#c98a4b'} stroke="#1B2A4A" stroke-width="2" />
+            {!ate ? (
               <g>
-                <ellipse cx="50" cy="27" rx="38" ry="6" fill="#c98a4b" />
+                <path d="M24 26q6-4 12 0t12 0 12 0 12 0" stroke="#f0c55a" stroke-width="2" fill="none" />
                 {[30, 44, 58, 70, 38, 62].map((x, i) => (
                   <circle key={i} cx={x} cy={i > 3 ? 20 : 24} r="6" fill="#9b7b5c" stroke="#7a5d42" />
                 ))}
+                <path d="M33 22l3-2M61 18l3-2" stroke="#2e9e6b" stroke-width="2" stroke-linecap="round" />
               </g>
+            ) : (
+              <ellipse cx="54" cy="28" rx="10" ry="2" fill="#c98a4b" />
             )}
+            {/* her own spoon, resting in her own bowl */}
+            <path d="M70 6l-14 22" stroke="#9aa6b8" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="72" cy="4" rx="4" ry="3" fill="#c4cdd8" transform="rotate(-57 72 4)" />
           </svg>
           {!ate && <span class="bridge__tap">{c.tap}</span>}
         </button>

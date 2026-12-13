@@ -64,7 +64,14 @@ export function Ch10Honeymoon({ paused, onWin, opened, onOpen, onDate }: GamePro
             onDate(HONEYMOON.my);
           }}
         >
-          <span class="passport__cover">PASPOR</span>
+          <svg class="passport__cover" viewBox="0 0 180 240" aria-hidden="true">
+            <rect x="10" y="10" width="160" height="220" rx="6" fill="none" stroke="#e6c46a" stroke-width="1.5" />
+            <text x="90" y="56" text-anchor="middle" class="passport__word">PASPOR</text>
+            <circle cx="90" cy="118" r="30" fill="none" stroke="#e6c46a" stroke-width="2" />
+            <path d="M90 94l6 16h17l-14 10 5 17-14-10-14 10 5-17-14-10h17z" fill="#e6c46a" />
+            <rect x="76" y="186" width="28" height="18" rx="3" fill="none" stroke="#e6c46a" stroke-width="1.5" />
+            <circle cx="90" cy="195" r="5" fill="none" stroke="#e6c46a" stroke-width="1.5" />
+          </svg>
           {part === 'stamped' && <Stamp text={c.stamp} tone="violet" size="m" rotate={-10} />}
         </button>
         {part === 'passport' && <p class="cut__hint">{c.passport}</p>}

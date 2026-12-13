@@ -8,6 +8,7 @@ import { copy } from './copy';
 import { music } from './music';
 import type { Line } from './letter';
 import { Hold } from './Hold';
+import { CakeTiers } from '../../components/career/LevelUp';
 
 const BASE = import.meta.env.BASE_URL;
 /** Optional extras Gilang can drop into public/p5/. Missing files simply don't show. */
@@ -166,9 +167,9 @@ export function CandleEnding({ onRestart }: { onRestart: () => void }) {
             </span>
           ))}
         </div>
-        <span class="p5end__top" />
-        <span class="p5end__base" />
-        <span class="p5end__plate" />
+        <svg class="p5end__body" viewBox="0 50 140 86">
+          <CakeTiers />
+        </svg>
       </div>
       {phase === 'lit' && (
         <Hold class="p5end__hold" on={holding} onChange={setHolding}>

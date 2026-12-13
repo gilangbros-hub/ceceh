@@ -1735,33 +1735,12 @@
   background: rgba(255, 255, 255, 0.5);
   animation: p5-rise 1.6s ease-out forwards;
 }
-.p5end__top {
+.p5end__body {
   position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 96px;
-  height: 40px;
-  border-radius: 12px 12px 0 0;
-  background: #fff;
-  box-shadow: inset 0 -10px 0 #f7c6d0;
-}
-.p5end__base {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 136px;
-  height: 64px;
-  border-radius: 8px;
-  background: linear-gradient(#f7c6d0 0 30%, #e88aa8 30% 36%, #f7c6d0 36%);
-}
-.p5end__plate {
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  top: 196px;
-  height: 16px;
-  border-radius: 50%;
-  background: #c4d2dc;
+  left: 0;
+  top: 84px;
+  width: 220px;
+  height: 135px;
 }
 .p5end__hold {
   max-width: 320px;

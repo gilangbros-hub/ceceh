@@ -167,7 +167,7 @@ function Form({ down, onSubmit, onDone }: { down: boolean; onSubmit: () => void;
               <span class="lapor__label">{fields[i].label}</span>
               <span class="lapor__chips">
                 {fields[i].options.map((o) => (
-                  <button type="button" key={o} class={`chip${vals[i] === o ? ' is-on' : ''}`} onClick={() => setVals({ ...vals, [i]: o })}>
+                  <button type="button" key={o} class={`p4chip${vals[i] === o ? ' is-on' : ''}`} onClick={() => setVals({ ...vals, [i]: o })}>
                     {o}
                   </button>
                 ))}

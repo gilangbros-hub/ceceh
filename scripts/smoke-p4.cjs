@@ -241,7 +241,7 @@ run(async ({ base, page, shot, sleep, tapText, until, finishResult }) => {
     await sleep(150);
   }
   await until('.lapor');
-  for (const t of ['Persyaratan', '5 dilampirkan', 'November 2025']) await page.locator('.chip').getByText(t, { exact: true }).tap({ force: true });
+  for (const t of ['Persyaratan', '5 dilampirkan', 'November 2025']) await page.locator('.p4chip').getByText(t, { exact: true }).tap({ force: true });
   await shot('ch8-form');
   await tapText('Kirim laporan');
   await sleep(1600);
