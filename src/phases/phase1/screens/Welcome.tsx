@@ -6,6 +6,13 @@ import { Button3D } from '../../../ui/Button3D';
 import { reducedMotion } from '../../../core/motion';
 import { sfx, unlock } from '../../../core/audio';
 
+// x, y, colour, tilt
+const BALLOONS = [
+  [44, 34, '#d62839', -12],
+  [80, 26, '#ffc53d', 0],
+  [116, 36, '#6f93d9', 12],
+] as const;
+
 interface Props {
   dimmed: boolean;
   onThanks: () => void;
@@ -46,6 +53,16 @@ export function Welcome({ dimmed, onThanks }: Props) {
   return (
     <main class={`desk desk--center${dimmed ? ' is-dimmed' : ''}`} ref={root} inert={dimmed}>
       <section class="welcome">
+        <svg class="welcome__balloons" viewBox="0 0 160 120" aria-hidden="true">
+          {BALLOONS.map(([x, y, c, r], i) => (
+            <g key={i} class="welcome__balloon" style={{ animationDelay: `${i * 0.4}s` }}>
+              <path d={`M${x} ${y + 22}Q${(x + 80) / 2 + (i - 1) * 6} ${y + 50} 80 112`} fill="none" stroke="#8494a8" stroke-width="1.2" />
+              <ellipse cx={x} cy={y} rx="17" ry="21" fill={c} transform={`rotate(${r} ${x} ${y})`} />
+              <ellipse cx={x - 6} cy={y - 8} rx="4" ry="6" fill="#fff" opacity="0.45" transform={`rotate(${r} ${x} ${y})`} />
+              <path d={`M${x - 3} ${y + 24}h6l-3-4z`} fill={c} />
+            </g>
+          ))}
+        </svg>
         <h1 class="welcome__hello scribble" aria-label={copy.welcome.hello}>
           {[...copy.welcome.hello].map((ch, i) => (
             <span key={i} aria-hidden="true">

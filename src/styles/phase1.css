@@ -5,6 +5,22 @@
   justify-items: center;
 }
 
+.welcome__balloons {
+  width: 150px;
+  height: 112px;
+  margin-bottom: -8px;
+  overflow: visible;
+}
+
+/* a few slow bobs, then still */
+.welcome__balloon {
+  animation: p1-bob 2.4s ease-in-out 4 alternate;
+}
+
+@keyframes p1-bob {
+  to { transform: translateY(-6px); }
+}
+
 .welcome__hello {
   font-size: clamp(40px, 14vw, 58px);
   white-space: nowrap;
