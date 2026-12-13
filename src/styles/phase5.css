@@ -1107,59 +1107,43 @@
   padding: 16px;
   background: #f6ead6;
 }
+.p5hide__room {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
 .p5hide__door {
-  position: relative;
-  align-self: flex-end;
-  width: 96px;
-  height: 160px;
-  border: 6px solid #8a5a3c;
-  border-bottom: 0;
-  background: #c99a6b;
-  transform-origin: left;
+  transform-origin: 284px 214px;
+  transition: transform 0.15s;
 }
 .p5hide__door.is-warn {
   animation: p5-door 0.18s infinite;
 }
+.p5hide__door.is-peek {
+  transform: scaleX(0.55);
+}
 @keyframes p5-door {
-  50% { transform: rotate(-2deg); }
+  50% { transform: rotate(-1.2deg); }
 }
 .p5hide__peek {
-  position: absolute;
-  left: -30px;
-  top: 30px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #241d1a;
-  box-shadow: inset 0 -16px 0 #f3cfb0;
   opacity: 0;
   transition: opacity 0.15s, transform 0.15s;
 }
-.p5hide__door.is-peek .p5hide__peek {
+.p5hide__room:has(.is-peek) .p5hide__peek {
   opacity: 1;
-  transform: translateX(-10px);
+  transform: translateX(10px);
 }
-.p5hide__table {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 24px;
-  border-bottom: 12px solid #8a5a3c;
+.p5hide__bit {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s, transform 0.4s;
 }
-.p5hide__box {
-  width: 64px;
-  height: 56px;
-  background: var(--violet);
-  box-shadow: inset 28px 0 0 var(--yellow), inset 36px 0 0 var(--violet);
+.p5hide__bit.is-on {
+  opacity: 1;
+  transform: none;
 }
 .p5hide__cake {
-  width: 72px;
-  height: 56px;
-  border-radius: 8px 8px 0 0;
-  background: linear-gradient(#fff 0 30%, #f7c6d0 30%);
-  transform-origin: bottom;
+  transform-origin: 70px 126px;
 }
 .p5hide__meter {
   display: grid;

@@ -5,6 +5,8 @@ import { sfx } from '../../../core/audio';
 import { celebrate } from '../../../core/confetti';
 import { copy } from '../copy';
 import { Hold } from '../Hold';
+import { CakeTiers } from '../../../components/career/LevelUp';
+import { Person } from '../../phase3/chapters/People';
 
 const c = copy.a3;
 type Danger = 'calm' | 'warn' | 'peek';
@@ -66,13 +68,7 @@ export function A3Surprise({ difficulty, paused, onWin, onLose, start, onCheckpo
 
   return (
     <div class="arena p5hide">
-      <div class={`p5hide__door is-${danger}`} aria-hidden="true">
-        <span class="p5hide__peek" />
-      </div>
-      <div class="p5hide__table" aria-hidden="true">
-        <span class="p5hide__box" style={{ opacity: 0.3 + meter / 140 }} />
-        <span class="p5hide__cake" style={{ transform: `scale(${0.4 + meter / 166})` }} />
-      </div>
+      <Room meter={meter} danger={danger} />
       <p class="p5say">{part === 'ready' ? c.win : say}</p>
       <label class="p5hide__meter">
         {c.meter(Math.floor(meter))}
@@ -95,6 +91,60 @@ export function A3Surprise({ difficulty, paused, onWin, onLose, start, onCheckpo
         </Button3D>
       )}
     </div>
+  );
+}
+
+const FLAG_X = Array.from({ length: 9 }, (_, i) => 16 + i * 22);
+const FLAG_C = ['#ffc53d', '#d62839', '#6f93d9', '#2e9e6b', '#f6d6e0'];
+
+/** The living room: bunting, balloons, a gift and the cake fill in as the meter rises; Cencih peeks from the door. */
+function Room({ meter, danger }: { meter: number; danger: Danger }) {
+  const on = (at: number) => (meter >= at ? 'is-on' : '');
+  return (
+    <svg class="p5hide__room" viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <rect y="214" width="300" height="26" fill="#b98b62" />
+      <path d="M0 214h300" stroke="#8a5a3c" stroke-width="3" />
+      <path d="M6 22q100 24 200 0" fill="none" stroke="#8a5a3c" stroke-width="1.2" />
+      {FLAG_X.map((x, i) => (
+        <path key={x} class={`p5hide__bit ${on((i + 1) * 9)}`} d={`M${x - 8} ${24 + Math.sin((x / 212) * Math.PI) * 10}h16l-8 15z`} fill={FLAG_C[i % FLAG_C.length]} />
+      ))}
+      <rect x="208" y="62" width="80" height="152" fill="#3b2a22" />
+      <clipPath id="p5-doorway">
+        <rect x="208" y="62" width="80" height="152" />
+      </clipPath>
+      <g clip-path="url(#p5-doorway)">
+        <g class="p5hide__peek">
+          <path d="M202 140h44v74h-44z" fill="#3d5f8f" />
+          <Person look="cencih" mood="look" box={[196, 84, 56, 63]} />
+        </g>
+      </g>
+      <g class={`p5hide__door is-${danger}`}>
+        <rect x="212" y="66" width="72" height="148" fill="#c99a6b" />
+        <rect x="222" y="78" width="52" height="54" rx="2" fill="none" stroke="#a87a4e" stroke-width="3" />
+        <rect x="222" y="144" width="52" height="58" rx="2" fill="none" stroke="#a87a4e" stroke-width="3" />
+        <circle cx="222" cy="142" r="4" fill="#e6c46a" />
+      </g>
+      <rect x="204" y="58" width="88" height="8" fill="#8a5a3c" />
+      <g class={`p5hide__bit ${on(30)}`}>
+        <path d="M30 168c-4-30 6-60 0-90M44 168c2-34 14-56 18-80" fill="none" stroke="#56637b" stroke-width="1" />
+        <ellipse cx="30" cy="66" rx="14" ry="17" fill="#e8667f" />
+        <ellipse cx="62" cy="76" rx="13" ry="16" fill="#6f93d9" />
+        <ellipse cx="46" cy="54" rx="13" ry="16" fill="#ffc53d" />
+      </g>
+      <rect x="14" y="166" width="176" height="8" rx="3" fill="#8a5a3c" />
+      <path d="M24 174v40M180 174v40" stroke="#8a5a3c" stroke-width="6" />
+      <g class={`p5hide__bit ${on(55)}`}>
+        <rect x="136" y="134" width="40" height="32" fill="#4A3B9C" />
+        <rect x="132" y="126" width="48" height="10" fill="#5b4bb0" />
+        <path d="M154 126v40" stroke="#ffc53d" stroke-width="6" />
+        <path d="M154 126c-10-12-18-4-10 0M154 126c10-12 18-4 10 0" fill="none" stroke="#ffc53d" stroke-width="3" />
+      </g>
+      <svg x="40" y="86" width="90" height="82" viewBox="0 40 140 96" overflow="visible">
+        <g class="p5hide__cake" style={{ transform: `scale(${0.35 + (meter / 100) * 0.65})` }}>
+          <CakeTiers />
+        </g>
+      </svg>
+    </svg>
   );
 }
 
