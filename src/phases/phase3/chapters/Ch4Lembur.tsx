@@ -30,6 +30,35 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
   );
 }
 
+// x, width, height of the towers outside the office window
+const TOWERS = [[0, 34, 70], [38, 26, 92], [68, 40, 56], [112, 30, 100], [146, 44, 74], [194, 28, 88], [226, 38, 62], [268, 32, 96]] as const;
+
+/** Office window: dusk at 18.00 turning to night by 22.00 (sky colour follows --night in CSS). */
+function Skyline() {
+  return (
+    <svg class="ot__window" viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="p3-lit" width="10" height="12" patternUnits="userSpaceOnUse">
+          <rect x="2" y="3" width="3" height="4" fill="#ffd27a" />
+          <rect x="6" y="3" width="3" height="4" fill="#3b4866" />
+          <rect x="2" y="9" width="3" height="3" fill="#3b4866" />
+          <rect x="6" y="9" width="3" height="3" fill="#ffd27a" />
+        </pattern>
+      </defs>
+      <rect width="300" height="120" class="ot__sky" />
+      <circle cx="244" cy="26" r="11" fill="#f4ecd2" class="ot__moon" />
+      {TOWERS.map(([x, w, h]) => (
+        <g key={x}>
+          <rect x={x} y={120 - h} width={w} height={h} fill="#26314c" />
+          <rect x={x + 3} y={124 - h} width={w - 6} height={h - 4} fill="url(#p3-lit)" class="ot__lights" />
+        </g>
+      ))}
+      <path d="M100 0v120M200 0v120M0 60h300" stroke="#c9d3e3" stroke-width="4" />
+      <rect x="2" y="2" width="296" height="116" rx="6" fill="none" stroke="#c9d3e3" stroke-width="5" />
+    </svg>
+  );
+}
+
 let fileId = 0;
 function newFile(): File {
   const kind: Kind = Math.random() < 0.5 ? 'risk' : 'compliance';
@@ -179,11 +208,23 @@ export function Ch4Lembur({ difficulty, paused, onWin, onLose, startHour, onChec
 
       {stage === 'sort' && (
         <>
-          <div class="ot__window" aria-hidden="true">
-            {[8, 22, 40, 58, 74, 88].map((x, i) => (
-              <span key={x} class="ot__bldg" style={{ left: `${x}%`, height: `${40 + ((i * 37) % 45)}%` }} />
-            ))}
-          </div>
+          <Skyline />
+          <svg class="ot__desk" viewBox="0 0 300 90" aria-hidden="true">
+            <defs>
+              <pattern id="p3-keys" width="12" height="10" patternUnits="userSpaceOnUse">
+                <rect x="1" y="1" width="10" height="8" rx="1.5" fill="#e4e8ef" />
+              </pattern>
+            </defs>
+            <rect x="60" y="30" width="150" height="46" rx="6" fill="#c3cad6" />
+            <rect x="66" y="35" width="138" height="36" fill="url(#p3-keys)" />
+            <ellipse cx="236" cy="56" rx="11" ry="15" fill="#c3cad6" />
+            <path d="M236 41v8" stroke="#8f99aa" stroke-width="1.5" />
+            <rect x="12" y="34" width="28" height="34" rx="4" fill="#f4f1e6" />
+            <path d="M40 42h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#f4f1e6" stroke-width="4" />
+            <rect x="15" y="40" width="22" height="6" fill="#6b4226" />
+            <rect x="256" y="26" width="30" height="28" fill="#ffd27a" transform="rotate(8 271 40)" />
+            <path d="M262 36h18M262 42h14" stroke="#b5892c" stroke-width="1.5" transform="rotate(8 271 40)" />
+          </svg>
           <div class="ot__pile" aria-hidden="true">
             {st.pile.slice(1, 5).map((f, i) => (
               <span key={f.id} class="ot__under" style={{ transform: `translate(${i * 3}px, ${-(i + 1) * 5}px)` }} />

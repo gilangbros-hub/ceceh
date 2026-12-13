@@ -503,7 +503,10 @@
 /* ---------- Ch4 · Lembur ---------- */
 .arena--overtime {
   --night: 0;
-  background: color-mix(in srgb, #2b3a5c calc(var(--night) * 100%), #6c86b0);
+  /* wooden desk under the files, office wall behind */
+  background:
+    linear-gradient(#9a6c47 0 6px, #7f5739 6px) 0 100% / 100% 58% no-repeat,
+    color-mix(in srgb, #2b3a5c calc(var(--night) * 100%), #6c86b0);
   transition: background 1s linear;
 }
 
@@ -1227,24 +1230,38 @@
   height: 18px;
 }
 
-/* night window behind the desk: buildings with a few lit floors */
+/* night window behind the desk: dusk to night, lights come on as it gets darker */
 .ot__window {
   position: absolute;
   left: 12px;
   right: 12px;
   top: 56px;
-  height: 26%;
-  border: 4px solid rgba(255, 255, 255, 0.18);
+  width: calc(100% - 24px);
+  height: 28%;
   border-radius: 8px;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.ot__bldg {
+/* keyboard, mouse, mug and a sticky note between the files and the trays */
+.ot__desk {
   position: absolute;
-  bottom: 0;
-  width: 12%;
-  background-color: rgba(17, 26, 46, 0.55);
-  background-image: radial-gradient(circle, rgba(255, 210, 120, 0.85) 1.5px, transparent 2px);
-  background-size: 8px 10px;
+  left: 12px;
+  right: 12px;
+  bottom: 96px;
+  width: calc(100% - 24px);
+  height: auto;
+  pointer-events: none;
+}
+
+.ot__sky {
+  fill: color-mix(in srgb, #1b2540 calc(var(--night) * 100%), #e9a06b);
+  transition: fill 1s linear;
+}
+
+.ot__moon {
+  opacity: var(--night);
+}
+
+.ot__lights {
+  opacity: calc(0.35 + var(--night) * 0.65);
 }
