@@ -4,6 +4,7 @@ import { Button3D } from '../../../ui/Button3D';
 import { sfx } from '../../../core/audio';
 import { celebrate } from '../../../core/confetti';
 import { copy } from '../copy';
+import { Hold } from '../Hold';
 
 const c = copy.a3;
 type Danger = 'calm' | 'warn' | 'peek';
@@ -15,7 +16,7 @@ export function A3Surprise({ difficulty, paused, onWin, onLose, start, onCheckpo
   const [holding, setHolding] = useState(false);
   const [danger, setDanger] = useState<Danger>('calm');
   const [caught, setCaught] = useState(0);
-  const [say, setSay] = useState(c.sub);
+  const [say, setSay] = useState(`${c.date} ${c.sub}`);
   const clock = useRef({ t: 0, next: 2.2, caughtThisPeek: false });
   const warn = [0.9, 1.3, 1.7][difficulty];
 
@@ -85,23 +86,9 @@ export function A3Surprise({ difficulty, paused, onWin, onLose, start, onCheckpo
         ))}
       </span>
       {part === 'hide' ? (
-        <button
-          type="button"
-          class={`p5hold${holding ? ' is-on' : ''}`}
-          onPointerDown={(e) => {
-            setHolding(true);
-            try {
-              (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-            } catch {
-              /* capture is a nicety: the hold still works without it */
-            }
-          }}
-          onPointerUp={() => setHolding(false)}
-          onPointerCancel={() => setHolding(false)}
-          onContextMenu={(e) => e.preventDefault()}
-        >
+        <Hold on={holding} onChange={setHolding}>
           {c.hold}
-        </button>
+        </Hold>
       ) : (
         <Button3D block onClick={() => setPart('map')}>
           {c.next}

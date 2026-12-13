@@ -41,13 +41,23 @@ src/
                               NineDays (the 9 days before jadian), Register (Risk Register), Welcome
     phase4/                   Era Pacaran → Nikah → BNI Finance: timeline.ts, status.ts (relationship
                               + wheelchair from the ledger), copy.ts, chapters/, Rapor
-    phase5/                   placeholder until the real Phase 5 exists
+    phase5/                   Sekarang (Mitsui) → flashback 1999-2021 → letter and candle: copy.ts, chapters/,
+                              games/ (HomeHub apps, maze), letter.md (the birthday letter, edit freely)
 docs/phase-N/                 beat sheet, state machine, copy deck
 scripts/smoke.cjs             Phase 1 walkthrough with iPhone emulation (Chromium, not real Safari)
 scripts/smoke-p2.cjs          Phase 2 walkthrough: plays, loses on purpose, skips, refreshes mid-way
 scripts/smoke-p3.cjs          Phase 3 walkthrough: plays every chapter; DEVICE="iPhone SE" and REDUCED=1 supported
 scripts/smoke-p4.cjs          Phase 4 walkthrough: autopilots every chapter, refreshes at checkpoints; WEATHER=hujan|panas
+scripts/smoke-p5.cjs          Phase 5 walkthrough: every chapter through the candle and the restart button
+scripts/smoke-lib.cjs         shared by the walkthroughs; DEVICE, REDUCED=1, CHROME=<chrome.exe> work on all of them
 ```
+
+## Phase 5 extras (optional)
+
+- `public/p5/kita.jpg`: a photo of the two of you, shown at the end of the letter.
+- `public/p5/surat.m4a`: Gilang reading the letter, played after a tap.
+
+Missing files are simply not shown.
 
 ## Adding a phase
 

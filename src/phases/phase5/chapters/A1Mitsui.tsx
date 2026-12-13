@@ -92,7 +92,7 @@ function Chat({ onAccept }: { onAccept: () => void }) {
       </div>
       {shown >= total && !taken && (
         <div class="p5wa__answers">
-          {flee > 0 && <p class="p5say">{c.rejectFlee[Math.min(flee, 3) - 1]}</p>}
+          <p class="p5say">{flee > 0 ? c.rejectFlee[Math.min(flee, 3) - 1] : c.sub}</p>
           <div class="p5wa__btns">
             {flee < 3 && (
               <button type="button" class="p5wa__reject" style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${1 - flee * 0.2})` }} onPointerDown={run}>

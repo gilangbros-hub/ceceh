@@ -26,8 +26,8 @@ import { B1Twins } from './chapters/B1Twins';
 import { B2Yearbook, type SchoolPage } from './chapters/B2Yearbook';
 import { B3Unpar, type UnparPart } from './chapters/B3Unpar';
 import { B5Gallery } from './chapters/B5Gallery';
-import { GoMakan, Movie, Laundry, Maze, Travel } from './games/a2';
-import { lastLoss } from './games/MazeRoute';
+import { GoMakan, Movie, Laundry, Travel } from './games/a2';
+import { MazeRoute, lastLoss } from './games/MazeRoute';
 import { Samyang, Jogging, Study, Bike } from './games/b4';
 
 const SLOT = 'p5';
@@ -67,7 +67,7 @@ const A2_ITEMS: HubItem[] = [
   { id: 'gofood', label: copy.a2.apps.gofood, icon: icons.gofood, howto: copy.gofood.howto, Game: GoMakan, lose: copy.gofood.lose, hint: copy.gofood.hint },
   { id: 'movie', label: copy.a2.apps.movie, icon: icons.movie, howto: copy.movie.howto, Game: Movie },
   { id: 'laundry', label: copy.a2.apps.laundry, icon: icons.laundry, howto: copy.laundry.howto, Game: Laundry, lose: copy.laundry.lose, hint: copy.laundry.hint },
-  { id: 'maze', label: copy.a2.apps.maze, icon: icons.maze, howto: copy.maze.howto, Game: Maze, lose: lastLoss, hint: copy.maze.hint },
+  { id: 'maze', label: copy.a2.apps.maze, icon: icons.maze, howto: copy.maze.howto, Game: MazeRoute, lose: lastLoss, hint: copy.maze.hint },
   { id: 'travel', label: copy.a2.apps.travel, icon: icons.travel, howto: copy.travel.howto, Game: Travel },
 ];
 
@@ -281,7 +281,7 @@ function Phase5({ resumed }: PhaseProps) {
               <HomeHub
                 skin="phone"
                 title={copy.a2.wallpaper}
-                sub={copy.a2.sub}
+                sub={`${copy.a2.intro} ${copy.a2.sub}`}
                 items={A2_ITEMS}
                 done={p.a2Done ?? []}
                 fails={saved.fails}

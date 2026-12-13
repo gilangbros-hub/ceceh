@@ -30,11 +30,14 @@ let loss = copy.maze.loseJam;
 /** Why the last run was lost, for the hub's lose screen. */
 export const lastLoss = () => loss;
 
+/** Soft hyphens for the two long place names. */
+const soften = (s: string) => s.replace('Perempatan', 'Perem\u00adpatan').replace('Pembangunan', 'Pem\u00adbangunan');
+
 export function MazeRoute({ difficulty, onWin, onLose }: GameProps) {
   const c = copy.maze;
   const [me, setMe] = useState<Cell>({ x: 0, y: GRID.length - 1 });
   const [ate, setAte] = useState<string | null>(null);
-  const [say, setSay] = useState(c.budget);
+  const [say, setSay] = useState(`${c.budget}. ${c.avoid2}: ${c.avoid2Sub.toLowerCase()}.`);
   const [won, setWon] = useState(false);
   const soft = difficulty >= 2;
 
@@ -85,8 +88,8 @@ export function MazeRoute({ difficulty, onWin, onLose }: GameProps) {
               >
                 {k === 'H' && <small>{c.home}</small>}
                 {k === 'O' && <small>{c.office}</small>}
-                {k === 'B' && <small>{c.avoid1}</small>}
-                {k === 'S' && <small>{c.avoid2}</small>}
+                {k === 'B' && <small>{soften(c.avoid1)}</small>}
+                {k === 'S' && <small>{soften(c.avoid2)}</small>}
                 {stall && (
                   <small>
                     {stall.name}

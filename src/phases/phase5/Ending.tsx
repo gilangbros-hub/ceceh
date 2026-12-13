@@ -7,6 +7,7 @@ import { useLoop } from '../../components/career/useLoop';
 import { copy } from './copy';
 import { music } from './music';
 import type { Line } from './letter';
+import { Hold } from './Hold';
 
 const BASE = import.meta.env.BASE_URL;
 /** Optional extras Gilang can drop into public/p5/. Missing files simply don't show. */
@@ -170,24 +171,10 @@ export function CandleEnding({ onRestart }: { onRestart: () => void }) {
         <span class="p5end__plate" />
       </div>
       {phase === 'lit' && (
-        <button
-          type="button"
-          class={`p5hold p5end__hold${holding ? ' is-on' : ''}`}
-          onPointerDown={(e) => {
-            setHolding(true);
-            try {
-              (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-            } catch {
-              /* capture is a nicety: the hold still works without it */
-            }
-          }}
-          onPointerUp={() => setHolding(false)}
-          onPointerCancel={() => setHolding(false)}
-          onContextMenu={(e) => e.preventDefault()}
-        >
+        <Hold class="p5end__hold" on={holding} onChange={setHolding}>
           <span class="p5hold__fill" style={{ transform: `scaleX(${blow / 100})` }} />
           <span class="p5hold__text">{holding ? c.blowing : c.hold}</span>
-        </button>
+        </Hold>
       )}
       {phase === 'party' && (
         <div class="p5end__words">

@@ -5,6 +5,7 @@ import { timelineA, timelineB, START_AGE, SCHOOL, TODAY } from './timeline';
 import { copy, PAPER_TITLE } from './copy';
 import { parseLetter, chosenLines } from './letter';
 import { GRID, step, at, type Cell } from './games/MazeRoute';
+import { hydrate } from './index';
 import letterMd from './letter.md?raw';
 
 const sources = import.meta.glob(['./**/*.ts', './**/*.tsx', '!./**/*.test.ts'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -135,5 +136,15 @@ describe('Jalan Tikus maze', () => {
     expect(step({ x: 2, y: 0 }, { x: 3, y: 0 }, true, true)).toBe('blocked');
     expect(step({ x: 0, y: 6 }, { x: 1, y: 5 }, false)).toBe('blocked');
     expect(at({ x: 0, y: 6 })).toBe('H');
+  });
+});
+
+describe('phase 5 save', () => {
+  it('falls back to the first step on an empty, unknown or broken save', () => {
+    const fresh = { step: 'p5_0', fails: {}, progress: {} };
+    expect(hydrate(undefined)).toEqual(fresh);
+    expect(hydrate({ step: 'ngaco' })).toEqual(fresh);
+    expect(hydrate({ fails: null, progress: 'x' } as never)).toEqual(fresh);
+    expect(hydrate({ step: 'c2', progress: { c2Line: 4 } })).toEqual({ step: 'c2', fails: {}, progress: { c2Line: 4 } });
   });
 });

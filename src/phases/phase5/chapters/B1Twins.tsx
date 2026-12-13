@@ -78,6 +78,7 @@ export function B1Twins({ difficulty, paused, onWin, onLose }: GameProps) {
   return (
     <div class="arena p5twins">
       <p class="p5twins__round">{c.round(round)}</p>
+      <p class="p5twins__sub">{c.sub}</p>
       <div class="p5twins__row">
         {[0, 1].map((baby) => (
           <button

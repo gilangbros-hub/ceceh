@@ -1167,6 +1167,11 @@
   text-align: center;
   font-weight: 600;
 }
+.p5twins__sub {
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 15px;
+}
 .p5twins__row {
   position: relative;
   height: 150px;
@@ -1833,6 +1838,10 @@
   .p5letter__line { font-size: 18px; }
 }
 @media (max-width: 359px) {
-  .p5maze__cell small { font-size: 9px; }
+  /* 5 columns leave ~45px per cell: every px counts for "Pembangunan" and "Rp12.000" */
+  .p5maze { padding: 4px; }
+  .p5maze__grid { gap: 3px; }
+  .p5maze__cell { padding: 2px 0; }
+  .p5maze__cell small { font-size: 9px; letter-spacing: -0.02em; }
   .p5wa__msg { font-size: 14px; }
 }

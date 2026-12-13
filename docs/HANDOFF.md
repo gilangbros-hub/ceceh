@@ -20,9 +20,9 @@ Ceritanya: jalur karier Sheilla = cerita mereka berdua, dibagi per Phase.
 
 - Branch kerja: `claude/lucid-meitner-mwb30v`.
 - Phase 5 lagi di **checkpoint 4 (build)**, nunggu review Gilang. Habis itu tinggal checkpoint 5 (test plan seluruh game + hosting).
-- Semua tes lewat: 71 unit test, `tsc`, build, smoke Phase 5 dari awal sampai akhir di iPhone 13 dan iPhone SE (`scripts/smoke-p5.cjs`), smoke Phase 4 sampai email Phase 5, tanpa page error.
+- Semua tes lewat: 72 unit test, `tsc`, build, smoke Phase 5 dari awal sampai akhir di iPhone 13 dan iPhone SE (`scripts/smoke-p5.cjs`), smoke Phase 4 sampai email Phase 5, tanpa page error.
 - Surat ada di `src/phases/phase5/letter.md` (2 versi, Gilang edit sendiri). Foto/voice note opsional: `public/p5/kita.jpg`, `public/p5/surat.m4a`.
-- Di mesin Gilang (Windows) Playwright gak terinstall global. Smoke jalan pakai paket dari cache npx plus `CHROME=<path chrome.exe di ms-playwright>`; detailnya di header `smoke-p5.cjs`.
+- Di mesin Gilang (Windows) Playwright gak terinstall global. Smoke jalan pakai paket dari cache npx plus `CHROME=<path chrome.exe di ms-playwright>`; berlaku buat semua smoke script (lihat `scripts/smoke-lib.cjs`).
 
 ## Cara kerja dengan Gilang (wajib)
 
@@ -105,7 +105,7 @@ DEVICE="iPhone SE" WEATHER=hujan NODE_PATH=$(npm root -g) node scripts/smoke-p4.
 ```
 
 - `smoke-p4.cjs` main otomatis tiap chapter, sengaja kalah sekali di Ch1, refresh di titik aman (Ch3 unlock, setelah jatuh di Ch7, setelah upacara Ch11), nge-log HUD tiap langkah, dan screenshot tiap layar. Satu run sekitar 5 menit. Env: `DEVICE`, `REDUCED=1`, `WEATHER=hujan|panas`.
-- Ada juga `smoke.cjs`, `smoke-p2.cjs`, `smoke-p3.cjs` untuk phase sebelumnya.
+- Ada juga `smoke.cjs`, `smoke-p2.cjs`, `smoke-p3.cjs`, `smoke-p5.cjs` untuk phase lain. Browser, screenshot, tap, dan error ada di `smoke-lib.cjs` (env `DEVICE`, `REDUCED=1`, `CHROME`).
 - Kalau ganti nama class, update selector di smoke script juga.
 - Playwright sudah terinstall global. Jangan `playwright install`.
 - Cara cepat lihat hasil: gabungin screenshot pakai `montage` (ImageMagick) jadi contact sheet, lalu periksa.

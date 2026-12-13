@@ -1,5 +1,6 @@
 import { getAge } from '../../core/age';
 import type { TimelineEntry } from '../../components/career/timeline';
+import { END as PHASE4_END } from '../phase4/timeline';
 
 // Dates per docs/phase-5/02-state-machine.md. Day-precision dates in A and the B birth/JobStreet dates are facts.
 
@@ -11,7 +12,7 @@ export const timelineA: TimelineEntry[] = [
   { id: 'a2', date: '2026-04-10', precision: 'month' },
   { id: 'a3', date: '2026-10-22', precision: 'day' },
 ];
-export const START_AGE = getAge('2025-12-08');
+export const START_AGE = getAge(PHASE4_END.date);
 
 /** Babak B: flashback. Never through planSteps (no level-up per childhood year). */
 export const timelineB: TimelineEntry[] = [

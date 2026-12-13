@@ -5,7 +5,6 @@ import { sfx } from '../../../core/audio';
 import { shake } from '../../../core/motion';
 import { copy } from '../copy';
 import { HubWin } from '../HomeHub';
-import { MazeRoute } from './MazeRoute';
 
 // A2 · Hari-Hari Kita: the five phone apps. Each is a GameProps mini-game for HomeHub.
 
@@ -261,10 +260,7 @@ export function Laundry({ difficulty, onWin, onLose }: GameProps) {
   );
 }
 
-/** d. Jalan Tikus: the grid maze. Loss reasons come from MazeRoute. */
-export function Maze(p: GameProps) {
-  return <MazeRoute {...p} />;
-}
+/* d. Jalan Tikus lives in MazeRoute.tsx. */
 
 /** e. Jalan-Jalan: five cards to flip. No losing. */
 export function Travel({ onWin }: GameProps) {

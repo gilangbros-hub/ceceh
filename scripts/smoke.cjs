@@ -1,23 +1,10 @@
 // Smoke test of Phase 1 in Chromium with iPhone emulation.
-// Usage: node scripts/smoke.cjs <baseUrl> <screenshotDir>
 // Not a substitute for real Safari on a real iPhone (see docs/phase-1/05-test-plan.md).
-const { chromium, devices } = require('playwright');
+// Usage: node scripts/smoke.cjs <baseUrl> <screenshotDir>   (env vars: see smoke-lib.cjs)
+const run = require('./smoke-lib.cjs');
 
-const base = process.argv[2] ?? 'http://localhost:4173';
-const out = process.argv[3] ?? 'shots';
-let n = 0;
-
-(async () => {
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: process.env.REDUCED ? 'reduce' : 'no-preference' });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  const shot = async (name) => page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` });
+run(async ({ base, page, shot, sleep, tapText }) => {
   const tap = (sel) => page.locator(sel).first().tap({ force: true });
-  const tapText = (t) => page.getByText(t, { exact: true }).first().tap({ force: true });
-  const sleep = (ms) => page.waitForTimeout(ms);
 
   await page.goto(`${base}/?reset=1`);
   await sleep(2600);
@@ -93,6 +80,8 @@ let n = 0;
   await tapText('Lanjutkan');
   await sleep(5200);
   await shot('story');
+  // the button only takes taps once the typewriter is done, which can be later than the sleep above
+  await page.locator('.story__cta.is-on').waitFor();
   await tapText('Next');
   await sleep(900);
   await shot('travel');
@@ -137,7 +126,4 @@ let n = 0;
   await page.reload();
   await sleep(1000);
   await shot('reload-phase2-intro');
-
-  console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no page errors');
-  await browser.close();
-})();
+});

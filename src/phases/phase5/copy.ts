@@ -21,7 +21,6 @@ export const copy = {
   hub: {
     progress: (n: number, total: number) => `${n} dari ${total} beres`,
     done: 'Beres',
-    replay: 'Main lagi',
     back: 'Balik',
     next: 'Lanjut',
     nextLocked: 'Beresin semua dulu ya',
@@ -40,6 +39,7 @@ export const copy = {
   a1: {
     name: 'Tawaran dari Seberang Stasiun',
     howto: 'Baca chatnya. Pilih jawabanmu.',
+    sub: 'Pilihannya ada dua. Secara teknis.',
     contact: 'Recruiter Mitsui Leasing Capital Indonesia',
     contactSub: 'online',
     chat: [
@@ -280,7 +280,6 @@ export const copy = {
     lose: 'Kesandung tiga kali. Ajik bilang "udah, jalan aja."',
     win: 'Satu putaran komplek. Rekor pribadi era pandemi.',
     hint: 'Lompat pas genangannya udah deket kaki.',
-    jump: 'Lompat',
   },
 
   study: {

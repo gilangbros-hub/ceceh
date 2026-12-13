@@ -1,24 +1,9 @@
 // Smoke test of Phase 2 in Chromium with iPhone emulation. Starts with Phase 1 marked done.
-// Usage: node scripts/smoke-p2.cjs <baseUrl> <screenshotDir>
 // Plays Ch1, Ch4, Ch5 for real; loses Ch2 and Ch3 on purpose to cover retry, easier mode and skip.
-const { chromium, devices } = require('playwright');
+// Usage: node scripts/smoke-p2.cjs <baseUrl> <screenshotDir>   (env vars: see smoke-lib.cjs)
+const run = require('./smoke-lib.cjs');
 
-const base = process.argv[2] ?? 'http://localhost:4173';
-const out = process.argv[3] ?? 'shots';
-let n = 0;
-
-(async () => {
-  let page;
-  try {
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, reducedMotion: process.env.REDUCED ? 'reduce' : 'no-preference' });
-  page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  const shot = async (name) => page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-${name}.png` });
-  const sleep = (ms) => page.waitForTimeout(ms);
-  const tapText = (t) => page.getByText(t, { exact: true }).first().tap({ force: true });
+run(async ({ base, page, shot, sleep, tapText, until }) => {
   const hud = async () => (await page.locator('.idcard__name').textContent()) + ' | ' + (await page.locator('.idcard__date').textContent());
   // Steer into Gisong's chats / chase daun bawang until the lose screen shows.
   const loseOnPurpose = async (ch) => {
@@ -46,7 +31,6 @@ let n = 0;
       await sleep(ch === 'ch2' ? 120 : 40);
     }
   };
-  const until = async (sel, ms = 60000) => page.locator(sel).first().waitFor({ timeout: ms });
 
   await page.goto(`${base}/?reset=1`);
   await page.evaluate(() => localStorage.setItem('ceceh:v1', JSON.stringify({ version: 1, slots: { app: { current: 'p2' } } })));
@@ -185,16 +169,8 @@ let n = 0;
   await sleep(5500);
   console.log('rapor', await hud());
   await shot('rapor');
-  await page.screenshot({ path: `${out}/${String(++n).padStart(2, '0')}-rapor-full.png`, fullPage: true });
+  await shot('rapor-full', { fullPage: true });
   await tapText('Buka JobStreet');
   await sleep(600);
   await shot('phase3');
-
-  console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no page errors');
-  await browser.close();
-  } catch (e) {
-    if (page) await page.screenshot({ path: `${out}/FAIL.png` });
-    console.log('FAIL', e.message.split('\n')[0]);
-    process.exit(1);
-  }
-})();
+});

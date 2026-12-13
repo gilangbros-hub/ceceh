@@ -48,7 +48,6 @@ Masuk ke `levelUpBonus` di `src/components/career/copy.ts`.
 |---|---|
 | `hub.progress` | {n} dari {total} beres |
 | `hub.done` | Beres |
-| `hub.replay` | Main lagi |
 | `hub.back` | Balik |
 | `hub.next` | Lanjut |
 | `hub.nextLocked` | Beresin semua dulu ya |
