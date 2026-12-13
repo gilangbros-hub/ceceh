@@ -155,10 +155,29 @@ function Map({ onWin }: { onWin: () => void }) {
   return (
     <div class="arena p5map">
       <p class="p5map__title">{c.mapTitle}</p>
+      <svg class="p5map__bg" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="p5map-block" width="64" height="56" patternUnits="userSpaceOnUse">
+            <rect x="4" y="4" width="56" height="48" rx="5" fill="#e2e5da" />
+            <rect x="10" y="10" width="18" height="14" rx="2" fill="#d5d9cc" />
+            <rect x="32" y="10" width="22" height="20" rx="2" fill="#d5d9cc" />
+            <rect x="10" y="28" width="16" height="18" rx="2" fill="#d5d9cc" />
+            <rect x="30" y="34" width="24" height="12" rx="2" fill="#d5d9cc" />
+          </pattern>
+        </defs>
+        <rect width="360" height="600" fill="#f3f1e9" />
+        <rect width="360" height="600" fill="url(#p5map-block)" />
+        <path d="M-10 330c60-20 110 30 170 14s90-50 210-30" fill="none" stroke="#bcd8ea" stroke-width="16" stroke-linecap="round" />
+        <rect x="200" y="96" width="130" height="100" rx="14" fill="#cfe3bf" />
+        {[[222, 120], [256, 134], [296, 116], [236, 170], [276, 174], [310, 160]].map(([x, y]) => (
+          <circle key={`${x}${y}`} cx={x} cy={y} r="10" fill="#a9cc94" />
+        ))}
+        <path d="M0 246h360M108 0v600M252 0v600M0 446h360" stroke="#fff" stroke-width="14" />
+        <path d="M0 246h360M108 0v600M252 0v600M0 446h360" stroke="#d9d3c2" stroke-width="16" stroke-opacity=".5" fill="none" style={{ mixBlendMode: 'multiply' }} />
+        <path d="M0 246h360M108 0v600M252 0v600M0 446h360" stroke="#fff" stroke-width="12" />
+      </svg>
       <svg class="p5map__bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="100" height="100" fill="#f4efe1" />
-        <path d="M0 40h100M30 0v100M70 0v100M0 75h100" stroke="#e3d8bd" stroke-width="3" />
-        <path d="M30 30C45 40 55 55 70 68" stroke="#4A3B9C" stroke-width="1" stroke-dasharray="2 2" fill="none" />
+        <path d="M30 34C40 46 58 56 70 72" stroke="#4A3B9C" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" />
       </svg>
       {c.stops.map((s, i) => (
         <button
