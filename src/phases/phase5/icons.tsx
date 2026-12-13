@@ -16,10 +16,10 @@ export const icons = {
     </I>
   ),
   movie: (
-    <I bg="#1B2A4A">
+    <I bg="#fff">
       <rect x="10" y="14" width="28" height="18" rx="2" fill="#4A3B9C" />
       <path d="M21 19v8l7-4z" fill="#FFC53D" />
-      <path d="M18 36h12" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+      <path d="M18 36h12" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round" />
     </I>
   ),
   laundry: (

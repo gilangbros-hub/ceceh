@@ -141,7 +141,7 @@ export const copy = {
       { name: 'Roti bakar', price: 12000 },
       { name: 'Bubur ayam komplit', price: 15000 },
     ],
-    rp: (n: number) => `Rp${n.toLocaleString('id-ID')}`,
+    rp: (n: number) => `Rp${n / 1000}rb`,
     bought: (name: string) => `Sarapan: ${name}`,
     noBreakfast: 'Belum sarapan. Perutnya nanti bunyi pas rapat.',
     loseJam: 'Kejebak di Perempatan Bangke. Motor gak gerak, umur nambah.',
