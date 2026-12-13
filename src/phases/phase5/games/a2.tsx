@@ -156,10 +156,24 @@ export function Movie({ onWin }: GameProps) {
           <div class="p5movie__tv">
             <span>{film}</span>
           </div>
-          <div class="p5movie__couch" aria-hidden="true">
-            <span class={`p5head${sleepy > 70 ? ' is-nod' : ''}`} />
-            <span class={`p5head p5head--b${sleepy > 50 ? ' is-nod' : ''}`} />
-          </div>
+          <svg class="p5movie__couch" viewBox="0 0 300 140" aria-hidden="true">
+            <g class={`p5head${sleepy > 70 ? ' is-nod' : ''}`}>
+              <path d="M84 74c-4 10-6 22-4 34h60c2-12 0-24-4-34z" fill="#7a3e22" />
+              <path d="M70 140c2-36 18-56 40-56s38 20 40 56z" fill="#6f93d9" />
+              <circle cx="110" cy="54" r="24" fill="#7a3e22" />
+              <path d="M88 60c-4 14-4 26 0 34M132 60c4 14 4 26 0 34" stroke="#5e2d18" stroke-width="2" fill="none" />
+            </g>
+            <g class={`p5head p5head--b${sleepy > 50 ? ' is-nod' : ''}`}>
+              <path d="M150 140c2-36 18-56 40-56s38 20 40 56z" fill="#3d5f8f" />
+              <rect x="182" y="70" width="16" height="16" fill="#e2b08c" />
+              <circle cx="190" cy="56" r="21" fill="#241d1a" />
+              <path d="M170 60a20 20 0 0 0 40 0" fill="#2e2622" />
+            </g>
+            <rect x="14" y="104" width="272" height="36" rx="12" fill="#8a5a3c" />
+            <rect x="0" y="94" width="34" height="46" rx="14" fill="#7a4d33" />
+            <rect x="266" y="94" width="34" height="46" rx="14" fill="#7a4d33" />
+            <path d="M150 108v32" stroke="#6f452e" stroke-width="2" />
+          </svg>
           <div class="p5movie__lids" style={{ transform: `scaleY(${sleepy / 100})` }} />
           <label class="p5movie__bar">
             {c.sleepy}
@@ -219,8 +233,26 @@ export function Laundry({ difficulty, onWin, onLose }: GameProps) {
 
   return (
     <div class="arena p5wash">
-      <div class="p5wash__window" aria-hidden="true">
-        <span class="p5rain" />
+      <div class="p5wash__scene" aria-hidden="true">
+        <div class="p5wash__window">
+          <span class="p5rain" />
+        </div>
+        <svg class="p5wash__machine" viewBox="0 0 120 140">
+          <rect x="6" y="4" width="108" height="132" rx="10" fill="#f1f3f5" />
+          <rect x="6" y="4" width="108" height="26" rx="10" fill="#dfe4ea" />
+          <rect x="14" y="12" width="40" height="10" rx="3" fill="#1b2a4a" />
+          <circle cx="96" cy="17" r="8" fill="#c4ccd6" stroke="#9aa6b4" stroke-width="2" />
+          <circle cx="74" cy="17" r="3" fill={spin ? '#2E9E6B' : '#9aa6b4'} />
+          <circle cx="60" cy="84" r="42" fill="#c4ccd6" />
+          <circle cx="60" cy="84" r="34" fill="#24305a" />
+          <g class={`p5drum${spin ? ' is-spin' : ''}`}>
+            <path d="M36 92c8-10 20-6 26 2s-6 16-18 12z" fill="#e8667f" />
+            <path d="M64 70c10-6 20 0 18 10s-14 8-20 2z" fill="#6f93d9" />
+            <path d="M48 62c6-4 12 0 10 6s-10 6-12 0z" fill="#ffc53d" />
+            <path d="M66 96c6-2 12 2 10 8s-10 4-12-2z" fill="#f1f3f5" />
+          </g>
+          <circle cx="60" cy="84" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-dasharray="20 60" />
+        </svg>
       </div>
       <p class="p5wash__round">{c.round(round)}</p>
       <div class="p5wash__dial">
