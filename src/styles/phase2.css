@@ -236,10 +236,53 @@
 /* ---------- Ch2 runner ---------- */
 .arena--road {
   /* office carpet tiles, Lantai 3 */
+  background: #4d5870;
+}
+
+/* the floor moves down one tile (160px) per loop, so Sheilla seems to walk up */
+.p2floor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.p2floor__strip {
+  position: absolute;
+  inset: -160px 0 0;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 48px),
-    #4d5870;
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 40px);
+  animation: p2-walk 2.4s linear infinite;
+}
+
+.p2floor.is-still .p2floor__strip,
+.p2floor.is-still ~ .runner-track .runner__foot,
+.p2floor.is-still ~ .runner-track .runner__arm {
+  animation-play-state: paused;
+}
+
+.p2floor__side {
+  position: absolute;
+  top: 0;
+  width: 48px;
+  height: 100%;
+  background: #6b7690;
+}
+
+.p2floor__side--l { left: 0; }
+.p2floor__side--r { right: 0; transform: scaleX(-1); }
+
+@keyframes p2-walk { to { transform: translateY(160px); } }
+
+.runner__foot { animation: p2-step 0.4s ease-in-out infinite alternate; }
+.runner__foot--r { animation-direction: alternate-reverse; }
+.runner__arm { animation: p2-step 0.4s ease-in-out infinite alternate-reverse; }
+.runner__arm--r { animation-direction: alternate; }
+
+@keyframes p2-step {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(4px); }
 }
 
 .arena--road.is-critical {
@@ -356,8 +399,8 @@
 .runner {
   position: absolute;
   left: 0;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 64px;
   transform: translate(-50%, -50%);
 }
 
@@ -388,6 +431,9 @@
   z-index: 3;
   right: 12px;
   bottom: 12px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #1b2a4a;
 }
 
 /* lives: filled dots, used by Ch2 and Ch5 */

@@ -46,16 +46,72 @@ function WarnIcon() {
   );
 }
 
-/** Sheilla seen from above, dressed like her photo: auburn hair, blue cardigan with yellow flowers. */
+/** Sheilla seen from above, dressed like her photo: auburn hair, blue cardigan with yellow flowers. Feet step. */
 function SheillaTop() {
   return (
-    <svg class="runner__svg" viewBox="0 0 48 48" aria-hidden="true">
-      <ellipse cx="24" cy="30" rx="20" ry="12" fill="#6f93d9" />
-      <circle cx="12" cy="30" r="2.4" fill="#e6c46a" />
-      <circle cx="36" cy="31" r="2.4" fill="#e6c46a" />
-      <path d="M12 24c0-9 6-14 12-14s12 5 12 14c0 6-3 10-4 12H16c-1-2-4-6-4-12z" fill="#7a3e22" />
-      <path d="M17 17q7-6 14 0" fill="none" stroke="#9a5634" stroke-width="2" stroke-linecap="round" />
+    <svg class="runner__svg" viewBox="0 0 48 56" aria-hidden="true">
+      <ellipse class="runner__foot runner__foot--l" cx="18" cy="44" rx="4" ry="6" fill="#1b2a4a" />
+      <ellipse class="runner__foot runner__foot--r" cx="30" cy="44" rx="4" ry="6" fill="#1b2a4a" />
+      <ellipse class="runner__arm runner__arm--l" cx="6" cy="30" rx="4" ry="8" fill="#5a7bc0" />
+      <ellipse class="runner__arm runner__arm--r" cx="42" cy="30" rx="4" ry="8" fill="#5a7bc0" />
+      <ellipse cx="24" cy="30" rx="19" ry="12" fill="#6f93d9" />
+      <path d="M20 19h8l2 22h-12z" fill="#1b2a4a" />
+      {[[11, 28], [37, 31], [14, 36], [34, 24]].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="2.2" fill="#e6c46a" />
+      ))}
+      <path d="M11 22c0-10 6-15 13-15s13 5 13 15c0 7-3 11-5 13H16c-2-2-5-6-5-13z" fill="#7a3e22" />
+      <path d="M17 13q7-6 14 0M15 22q2 6 0 10M33 22q-2 6 0 10" fill="none" stroke="#9a5634" stroke-width="1.8" stroke-linecap="round" />
     </svg>
+  );
+}
+
+/** One 48x160 slice of the office floor beside the walkway: desk, monitor, chair, then a plant or a printer. */
+function SideTile({ id, extra }: { id: string; extra: 'plant' | 'printer' }) {
+  return (
+    <pattern id={id} width="48" height="160" patternUnits="userSpaceOnUse">
+      <rect x="2" y="8" width="34" height="56" rx="3" fill="#c9a57a" />
+      <rect x="4" y="22" width="5" height="28" rx="1" fill="#1b2a4a" />
+      <rect x="12" y="30" width="12" height="7" rx="1.5" fill="#e9eef3" />
+      <rect x="14" y="48" width="8" height="10" rx="1" fill="#fff" />
+      <circle cx="42" cy="36" r="7" fill="#2e3a54" />
+      <rect x="38" y="28" width="9" height="3" rx="1.5" fill="#1b2a4a" />
+      {extra === 'plant' ? (
+        <g transform="translate(22 112)">
+          <circle r="11" fill="#d9b98c" />
+          <circle cx="-4" cy="-3" r="6" fill="#2e9e6b" />
+          <circle cx="4" cy="-2" r="6" fill="#3fb47c" />
+          <circle cx="0" cy="4" r="6" fill="#2e9e6b" />
+        </g>
+      ) : (
+        <g transform="translate(6 98)">
+          <rect width="30" height="26" rx="3" fill="#e9eef3" stroke="#8494a8" stroke-width="1.5" />
+          <rect x="5" y="4" width="20" height="4" rx="1" fill="#56637b" />
+          <rect x="7" y="14" width="16" height="10" fill="#fff" stroke="#c4d2dc" />
+        </g>
+      )}
+    </pattern>
+  );
+}
+
+/** Lantai 3 scrolling past: carpet tiles in the middle, desks along both walls. */
+function Floor({ still }: { still: boolean }) {
+  return (
+    <div class={`p2floor${still ? ' is-still' : ''}`} aria-hidden="true">
+      <div class="p2floor__strip">
+        <svg class="p2floor__side p2floor__side--l">
+          <defs>
+            <SideTile id="p2tile-l" extra="plant" />
+          </defs>
+          <rect width="100%" height="100%" fill="url(#p2tile-l)" />
+        </svg>
+        <svg class="p2floor__side p2floor__side--r">
+          <defs>
+            <SideTile id="p2tile-r" extra="printer" />
+          </defs>
+          <rect width="100%" height="100%" fill="url(#p2tile-r)" />
+        </svg>
+      </div>
+    </div>
   );
 }
 
@@ -142,6 +198,7 @@ export function Ch2Gisong({ difficulty, paused, onWin, onLose }: GameProps) {
         </span>
         {av?.sub && <span class="av__sub">{av.sub}</span>}
       </div>
+      <Floor still={paused || ask || won} />
       {Array.from({ length: p.lanes - 1 }, (_, i) => (
         <span key={i} class="lane-line" style={{ left: `${lw * (i + 1)}%` }} />
       ))}
