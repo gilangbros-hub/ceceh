@@ -663,10 +663,11 @@
 
 /* ---------- Ch4 kost ---------- */
 .arena--map {
-  background: #e7efe4;
+  background: #f3f1e9;
   touch-action: manipulation;
 }
 
+.map__ground,
 .map__roads {
   position: absolute;
   inset: 0;
@@ -674,13 +675,33 @@
   height: 100%;
 }
 
+.map__roads path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.map__road { stroke: #fff; stroke-width: 12px; }
+.map__road--edge { stroke: #d3d6cb; stroke-width: 16px; }
+.map__road--toll { stroke: #f6dc8c; }
+.map__road--edge.map__road--toll { stroke: #ddb95a; }
+.map__rail { stroke: #9aa6b8; stroke-width: 3px; stroke-dasharray: 8 4; }
+.map__route { stroke: #8292ab; stroke-width: 3px; stroke-dasharray: 2 7; }
+.map__route.is-done { stroke: var(--ink); stroke-width: 4px; stroke-dasharray: none; }
+
 .map__intro {
   position: absolute;
   z-index: 3;
   top: 8px;
-  left: 12px;
-  right: 96px;
-  font-size: 17px;
+  left: 8px;
+  right: 92px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.25;
+  pointer-events: none;
 }
 
 .map__weather {
@@ -698,13 +719,24 @@
 
 .map__office {
   position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   transform: translate(-50%, -50%);
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--ink);
-  color: #fff;
+  padding: 2px 8px 2px 4px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.map__office svg {
+  width: 18px;
+  height: 18px;
 }
 
 .pin {
@@ -712,47 +744,48 @@
   z-index: 2;
   display: grid;
   justify-items: center;
-  gap: 2px;
   min-width: 44px;
   min-height: 44px;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -70%);
   border: 0;
   background: none;
 }
 
-.pin__dot {
-  width: 20px;
-  height: 20px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: #9fb2c2;
-  border: 2px solid #fff;
+.pin__svg {
+  width: 28px;
+  height: 36px;
+  transform-origin: 50% 100%;
+}
+
+.pin__body {
+  fill: #9fb2c2;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.pin__num {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .pin__label {
-  padding: 0 4px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.9);
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #d3d6cb;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.pin.is-next .pin__dot {
-  background: var(--red);
-  animation: pin-pulse 0.8s ease-in-out 3;
-}
+.pin.is-next .pin__body { fill: var(--red); }
+.pin.is-next .pin__svg { animation: pin-hop 0.6s ease-in-out 4 alternate; }
+.pin.is-done .pin__body { fill: var(--ink); }
+.pin.is-done .pin__label { color: var(--ink-2); }
 
-.pin.is-done .pin__dot {
-  background: var(--ink-2);
-}
-
-.pin.is-done .pin__label {
-  text-decoration: line-through;
-}
-
-@keyframes pin-pulse {
-  50% { box-shadow: 0 0 0 10px rgba(214, 40, 57, 0.2); }
+@keyframes pin-hop {
+  to { transform: translateY(-6px); }
 }
 
 .vehicle-track {
@@ -794,15 +827,15 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(91, 122, 163, 0.35) 14px 15px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg stroke='%235b7aa3' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M10 4l-2 7M50 18l-2 7M26 40l-2 7M62 56l-2 7'/%3E%3C/g%3E%3C/svg%3E");
   opacity: 0.25;
   transition: opacity 0.6s;
 }
 
-.rain--1 { opacity: 0.45; }
-.rain--2 { opacity: 0.65; }
+.rain--1 { opacity: 0.4; }
+.rain--2 { opacity: 0.55; }
 .rain--3,
-.rain--4 { opacity: 0.85; }
+.rain--4 { opacity: 0.7; }
 
 .rain--3::after,
 .rain--4::after {
@@ -920,46 +953,34 @@
 
 /* ---------- Ch5 badminton ---------- */
 .arena--court {
-  background: #3f8f63;
+  /* GOR wood floor around the mat */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(90, 50, 20, 0.18) 46px 48px),
+    #c08a55;
 }
 
 .court {
   position: absolute;
-  inset: 12px;
-  border: 3px solid rgba(255, 255, 255, 0.8);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.court__net {
-  position: absolute;
-  left: -12px;
-  right: -12px;
-  top: 40%;
-  border-top: 4px dashed #fff;
+.court path {
+  vector-effect: non-scaling-stroke;
 }
 
-.court__line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  border-left: 2px solid rgba(255, 255, 255, 0.6);
-}
-
-.court__line--b {
-  top: auto;
-  left: 0;
-  right: 0;
-  bottom: 22%;
-  border-left: 0;
-  border-top: 2px solid rgba(255, 255, 255, 0.6);
-}
+.court__lines { fill: none; stroke: #fff; stroke-width: 2.5px; }
+.court__mesh { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1px; }
+.court__tape { stroke: #fff; stroke-width: 3px; }
+.court__post { stroke: #1B2A4A; stroke-width: 4px; stroke-linecap: round; }
 
 .player {
   position: absolute;
   z-index: 2;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   transform: translate(-50%, -50%);
 }
 
@@ -967,6 +988,10 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.player--opp {
+  scale: 0.8;
 }
 
 .player__tag {
@@ -1002,11 +1027,12 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.7);
+  border: 3px dashed rgba(255, 255, 255, 0.75);
   transform: translate(-50%, -50%);
 }
 
 .ring.is-hot {
+  border-style: solid;
   border-color: #7dffb0;
   background: rgba(125, 255, 176, 0.25);
 }
@@ -1014,27 +1040,33 @@
 .shuttle {
   position: absolute;
   z-index: 3;
-  width: 18px;
-  height: 18px;
-  border-radius: 50% 50% 4px 4px;
-  background: #fff;
-  box-shadow: 0 0 0 2px var(--ink);
+  width: 20px;
+  height: 26px;
   pointer-events: none;
+}
+
+.shuttle__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .rally-count {
   position: absolute;
   z-index: 3;
-  left: 0;
-  right: 0;
-  bottom: 12px;
+  top: 8px;
+  right: 8px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 14px;
+  border-radius: 12px;
+  background: #1b2a4a;
   color: #fff;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .rally-say {

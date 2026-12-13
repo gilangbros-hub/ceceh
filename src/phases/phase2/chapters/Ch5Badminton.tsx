@@ -17,16 +17,70 @@ const GRACE = 0.12;
 
 type Phase = 'serve' | 'incoming' | 'return' | 'missed';
 
-/** Top-down player with a racket. */
-function Player({ me }: { me?: boolean }) {
+// Court in arena %, drawn in perspective: the far baseline is narrower than the near one.
+const NET = 40;
+const side = (y: number) => 17 - (13 * (y - 3)) / 94;
+const at = (u: number, y: number) => side(y) + u * (100 - 2 * side(y));
+const far = (f: number) => NET - f * 37;
+const near = (f: number) => NET + f * 57;
+const across = (y: number, u0 = 0, u1 = 1) => `M${at(u0, y)} ${y}L${at(u1, y)} ${y}`;
+const along = (u: number, y0: number, y1: number) => `M${at(u, y0)} ${y0}L${at(u, y1)} ${y1}`;
+// real proportions: singles sideline 0.46/6.1 in, short service 1.98/6.7 from the net, doubles long service 0.76 m off the back
+const LINES = [
+  ...[0, 0.075, 0.925, 1].map((u) => along(u, 3, 97)),
+  ...[far, near].flatMap((h) => [across(h(0.296)), across(h(0.887)), across(h(1)), along(0.5, h(0.296), h(1))]),
+].join('');
+
+function Court() {
   return (
-    <svg viewBox="0 0 48 48" class="player__svg" aria-hidden="true">
-      <ellipse cx="24" cy="28" rx="16" ry="10" fill={me ? '#6f93d9' : '#1B2A4A'} />
-      {me && <circle cx="14" cy="28" r="2" fill="#e6c46a" />}
-      {me && <circle cx="33" cy="30" r="2" fill="#e6c46a" />}
-      <circle cx="24" cy="22" r="9" fill={me ? '#7a3e22' : '#2b2522'} />
-      <path d={me ? 'M38 26l6-10' : 'M10 26L4 36'} stroke="#56637b" stroke-width="2.5" stroke-linecap="round" />
-      <ellipse cx={me ? 45 : 3} cy={me ? 12 : 40} rx="5" ry="6" fill="none" stroke="#56637b" stroke-width="2" />
+    <svg class="court" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={`M${at(0, 3)} 3L${at(1, 3)} 3L${at(1, 97)} 97L${at(0, 97)} 97z`} fill="#2f8a5e" />
+      <path d={LINES} class="court__lines" />
+      {/* net: mesh band standing up from the line, posts at both ends */}
+      <path d={`M${at(0, NET) - 2} ${NET - 5}L${at(1, NET) + 2} ${NET - 5}L${at(1, NET) + 2} ${NET}L${at(0, NET) - 2} ${NET}z`} fill="rgba(20,30,40,0.35)" />
+      <path d={Array.from({ length: 40 }, (_, i) => `M${at(0, NET) - 2 + (i * (at(1, NET) - at(0, NET) + 4)) / 39} ${NET - 5}v5`).join('')} class="court__mesh" />
+      <path d={`M${at(0, NET) - 2} ${NET - 5}L${at(1, NET) + 2} ${NET - 5}`} class="court__tape" />
+      <path d={`M${at(0, NET) - 2} ${NET}v-6M${at(1, NET) + 2} ${NET}v-6`} class="court__post" />
+    </svg>
+  );
+}
+
+/** Shuttlecock, cork at the bottom of its box. */
+function Shuttle() {
+  return (
+    <svg viewBox="0 0 20 26" class="shuttle__svg">
+      <path d="M2 2h16l-4 15H6z" fill="#fff" stroke="#9aa6b8" stroke-width="1" stroke-linejoin="round" />
+      <path d="M6 2l2 15M10 2v15M14 2l-2 15M4 8h12" stroke="#c4cdd8" stroke-width="0.8" />
+      <rect x="5.5" y="15.5" width="9" height="2.5" rx="1" fill="#d62839" />
+      <circle cx="10" cy="21" r="4.5" fill="#f4ecdc" stroke="#1B2A4A" stroke-width="1.2" />
+    </svg>
+  );
+}
+
+/** Top-down. Sheilla has her back to us (ponytail), the opponent faces us. */
+function Player({ me }: { me?: boolean }) {
+  const shirt = me ? '#e0607a' : '#1B2A4A';
+  const hair = me ? '#7a3e22' : '#1f1b19';
+  return (
+    <svg viewBox="0 0 56 56" class="player__svg" aria-hidden="true">
+      <ellipse cx="28" cy="46" rx="18" ry="5" fill="rgba(0,0,0,0.22)" />
+      <ellipse cx="9" cy="31" rx="4" ry="5" fill="#e9b48f" />
+      <ellipse cx="47" cy="27" rx="4" ry="5" fill="#e9b48f" />
+      <ellipse cx="28" cy="32" rx="17" ry="10" fill={shirt} />
+      <path d="M20 26q8 4 16 0" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none" />
+      {/* racket up in the right hand */}
+      <path d="M47 24l2-9" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round" />
+      <ellipse cx="50" cy="8" rx="5" ry="7" fill="rgba(255,255,255,0.25)" stroke="#1B2A4A" stroke-width="2" />
+      <path d="M47 6h6M47 9h6M47 12h6M48 3v10M50 2v12M52 3v10" stroke="#fff" stroke-width="0.6" />
+      <circle cx="28" cy="24" r="9" fill={me ? hair : '#e9b48f'} />
+      {me ? (
+        <>
+          <path d="M28 31q-2 6 0 10q2-4 0-10z" fill={hair} stroke={hair} stroke-width="3" stroke-linejoin="round" />
+          <circle cx="28" cy="31" r="1.8" fill="#ffd27a" />
+        </>
+      ) : (
+        <path d="M19 23a9 9 0 0 1 18 0q-9-5-18 0z" fill={hair} />
+      )}
     </svg>
   );
 }
@@ -99,15 +153,13 @@ export function Ch5Badminton({ difficulty, paused, onWin, onLose }: GameProps) {
   const visible = st.phase === 'incoming' || st.phase === 'return';
   const x = FROM.x + (st.tx - FROM.x) * t;
   const y = FROM.y + (RING_Y - FROM.y) * t;
+  // cork leads: pointing at Sheilla on the way in, back at the net on the way out
+  const tilt = (-Math.atan2(st.tx - FROM.x, RING_Y - FROM.y) * 180) / Math.PI + (st.phase === 'return' ? 180 : 0);
   const inZone = st.phase === 'incoming' && st.t >= p.zone;
 
   return (
     <div class="arena arena--court" onPointerDown={swing}>
-      <div class="court" aria-hidden="true">
-        <span class="court__net" />
-        <span class="court__line court__line--a" />
-        <span class="court__line court__line--b" />
-      </div>
+      <Court />
       <span class="player player--opp" style={{ left: `${FROM.x}%`, top: `${FROM.y - 4}%` }}>
         <Player />
         <span class="player__tag">{c.opponent}</span>
@@ -119,7 +171,11 @@ export function Ch5Badminton({ difficulty, paused, onWin, onLose }: GameProps) {
           <Player me />
         </span>
       </span>
-      {visible && <span class="shuttle" style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%,-50%) scale(${0.7 + t * 0.6})` }} />}
+      {visible && (
+        <span class="shuttle" style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%,-50%) rotate(${tilt}deg) scale(${0.7 + t * 0.6})` }}>
+          <Shuttle />
+        </span>
+      )}
       <p class="rally-count">
         {c.counter(st.hits, p.need)}
         <span class="lives" aria-label={`${MISSES - st.misses} nyawa`}>

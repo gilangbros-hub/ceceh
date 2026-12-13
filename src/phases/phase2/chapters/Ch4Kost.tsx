@@ -13,10 +13,40 @@ const START = { x: 42, y: 88 };
 const PINS = [
   { x: 24, y: 70 },
   { x: 14, y: 40 },
-  { x: 70, y: 16 },
+  { x: 70, y: 25 },
   { x: 80, y: 44 },
   { x: 58, y: 62 },
 ];
+
+const pts = [START, ...PINS];
+const line = (p: { x: number; y: number }[]) => (p.length > 1 ? 'M' + p.map((q) => `${q.x} ${q.y}`).join(' L') : '');
+
+/** Jaksel from above: blocks, a park, a kali. Its own box (slice), so it only sets the mood under the pins. */
+function Backdrop() {
+  return (
+    <svg class="map__ground" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="p2map-block" width="64" height="56" patternUnits="userSpaceOnUse">
+          <rect x="4" y="4" width="56" height="48" rx="5" fill="#e2e5da" />
+          <rect x="10" y="10" width="18" height="14" rx="2" fill="#d5d9cc" />
+          <rect x="32" y="10" width="22" height="20" rx="2" fill="#d5d9cc" />
+          <rect x="10" y="28" width="16" height="18" rx="2" fill="#d5d9cc" />
+          <rect x="30" y="34" width="24" height="12" rx="2" fill="#d5d9cc" />
+        </pattern>
+      </defs>
+      <rect width="360" height="600" fill="#f3f1e9" />
+      <rect width="360" height="600" fill="url(#p2map-block)" />
+      <path d="M0 236c40-10 70 20 110 12s60-40 100-30" fill="none" stroke="#bcd8ea" stroke-width="14" stroke-linecap="round" />
+      <rect x="196" y="420" width="120" height="96" rx="14" fill="#cfe3bf" />
+      {[[214, 440], [244, 452], [280, 436], [226, 486], [262, 492], [296, 476]].map(([x, y]) => (
+        <circle key={`${x}${y}`} cx={x} cy={y} r="9" fill="#a9cc94" />
+      ))}
+      <rect x="20" y="120" width="72" height="60" rx="12" fill="#cfe3bf" />
+      <circle cx="44" cy="146" r="9" fill="#a9cc94" />
+      <circle cx="68" cy="156" r="8" fill="#a9cc94" />
+    </svg>
+  );
+}
 
 type View = 'map' | 'travel' | 'card' | 'verdict' | 'found';
 
@@ -97,12 +127,22 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
       <span class={`rain rain--${pin}`} aria-hidden="true" />
       <p class="scribble map__intro">{c.intro}</p>
       <span class="map__weather">{c.weather[pin]}</span>
+      <Backdrop />
       <svg class="map__roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M42 88 L24 70 L14 40 L70 16 L80 44 L58 62" fill="none" stroke="#c4d2dc" stroke-width="2.4" stroke-dasharray="3 2" stroke-linecap="round" />
-        <path d="M0 55 L100 30" stroke="#ffffff" stroke-width="5" />
-        <path d="M35 0 L50 100" stroke="#ffffff" stroke-width="4" />
+        {/* main road north from Lebak Bulus, with the MRT line beside it */}
+        <path d="M44 100 C46 80 62 66 80 50 S76 20 70 0" class="map__road map__road--edge" />
+        <path d="M44 100 C46 80 62 66 80 50 S76 20 70 0" class="map__road" />
+        <path d="M48 100 C50 80 66 66 84 50 S80 20 74 0" class="map__rail" />
+        <path d="M0 58 C30 52 60 40 100 30" class="map__road map__road--edge map__road--toll" />
+        <path d="M0 58 C30 52 60 40 100 30" class="map__road map__road--toll" />
+        <path d={line(pts.slice(pin))} class="map__route" />
+        <path d={line(pts.slice(0, pin + 1))} class="map__route is-done" />
       </svg>
       <span class="map__office" style={{ left: `${START.x}%`, top: `${START.y}%` }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 22V6l8-4 8 4v16z" fill="#1B2A4A" />
+          <path d="M8 9h2v2H8zM14 9h2v2h-2zM8 13h2v2H8zM14 13h2v2h-2zM10 18h4v4h-4z" fill="#ffd27a" />
+        </svg>
         BCA Finance
       </span>
       {PINS.map((pt, i) => (
@@ -114,7 +154,15 @@ export function Ch4Kost({ pin: savedPin, onPin, onWin }: Props) {
           onClick={() => go(i)}
           disabled={i !== pin || view !== 'map'}
         >
-          <span class="pin__dot" />
+          <svg viewBox="0 0 28 36" class="pin__svg" aria-hidden="true">
+            <ellipse cx="14" cy="34" rx="6" ry="2" fill="rgba(27,42,74,0.25)" />
+            <path d="M14 34C14 34 3 22 3 13a11 11 0 0 1 22 0c0 9-11 21-11 21z" class="pin__body" />
+            {i < pin ? (
+              <path d="M9 13l3.5 3.5L19 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            ) : (
+              <text x="14" y="17.5" text-anchor="middle" class="pin__num">{i + 1}</text>
+            )}
+          </svg>
           <span class="pin__label">{c.kosts[i].area}</span>
         </button>
       ))}
