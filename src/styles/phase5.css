@@ -851,13 +851,13 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 24px 16px 16px;
+  padding: 20px 0 16px;
   background: #1a2242;
   color: #fff;
   transition: background 1.2s;
 }
 .p5study.is-dawn {
-  background: #6f8fc9;
+  background: #4f6798;
 }
 .p5study .p5say {
   position: relative;
@@ -865,36 +865,32 @@
   color: #fff;
 }
 .p5study__clock {
+  padding: 2px 16px;
+  border-radius: 10px;
+  background: #0b1024;
+  color: #ff6b5e;
+  letter-spacing: 0.04em;
   font-size: 40px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .p5study__desk {
-  position: relative;
   flex: 1;
   width: 100%;
-  background: linear-gradient(transparent 60%, #8a5a3c 60%);
+  min-height: 0;
 }
-.p5study__lamp {
-  position: absolute;
-  left: 20%;
-  bottom: 40%;
-  width: 60px;
-  height: 80px;
-  background: radial-gradient(ellipse at 50% 0, rgba(255, 197, 61, 0.7), transparent 70%);
+.p5study__dawn {
+  opacity: 0;
+  transition: opacity 1.2s;
 }
-.p5study__book {
-  position: absolute;
-  right: 30%;
-  bottom: 38%;
-  width: 48px;
-  height: 12px;
-  background: #fff;
-  border-radius: 2px;
+.p5study__night {
+  transition: opacity 1.2s;
 }
-.p5study__book--b {
-  right: 12%;
-  background: #ffc53d;
+.is-dawn .p5study__dawn {
+  opacity: 1;
+}
+.is-dawn .p5study__night {
+  opacity: 0;
 }
 .p5study__lid {
   position: absolute;

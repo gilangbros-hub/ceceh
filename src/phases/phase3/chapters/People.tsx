@@ -3,7 +3,7 @@
 // pink round glasses, blue cardigan with yellow flowers over a black top). Pak Odoy and Bu Ance follow
 // Gilang's photo: Pak Odoy black hair and a black-and-white batik shirt, Bu Ance a rust hijab and brown dress.
 
-export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita' | 'cencih' | 'odoy' | 'ance';
+export type Look = 'sheilla' | 'sheilly' | 'bunga' | 'sisi' | 'anggita' | 'cencih' | 'odoy' | 'ance';
 export type Mood = 'smile' | 'look' | 'sad';
 
 const SKIN = '#f3cfb0';
@@ -13,6 +13,7 @@ export const HIJAB = '#8e4a3a';
 
 const TOP: Record<Look, string> = {
   sheilla: '#6f93d9',
+  sheilly: '#e8667f',
   bunga: '#E8667F',
   sisi: '#2E9E6B',
   anggita: '#F2B632',
@@ -23,6 +24,7 @@ const TOP: Record<Look, string> = {
 
 const HAIR: Record<Look, string> = {
   sheilla: '#7a3e22',
+  sheilly: '#7a3e22',
   bunga: '#3a2a22',
   sisi: '#1f1a17',
   anggita: '#4a3020',
@@ -36,6 +38,7 @@ function HairBack({ look }: { look: Look }) {
   const c = HAIR[look];
   switch (look) {
     case 'sheilla':
+    case 'sheilly':
       return (
         <>
           <path d="M15 31C13 15 23 9 32 9c10 0 19 6 17 22 0 10 5 16 3 26-3 6-7 8-10 8 2-6 1-9 0-10H22c-1 4-2 9-1 10-3 0-7-2-10-8-2-10 4-16 4-26z" fill={c} />
@@ -66,6 +69,7 @@ function HairFront({ look }: { look: Look }) {
   const c = HAIR[look];
   switch (look) {
     case 'sheilla':
+    case 'sheilly':
       return (
         <>
           <path d="M18 31c-1-12 6-18 15-18 9 0 15 6 14 18-3-7-8-10-13-10-2 3-6 5-9 5-3 1-5 3-7 5z" fill={c} />

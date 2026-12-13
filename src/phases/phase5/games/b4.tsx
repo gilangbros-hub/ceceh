@@ -4,7 +4,7 @@ import { Button3D } from '../../../ui/Button3D';
 import { sfx } from '../../../core/audio';
 import { copy } from '../copy';
 import { HubWin } from '../HomeHub';
-import { HIJAB } from '../../phase3/chapters/People';
+import { HIJAB, Person } from '../../phase3/chapters/People';
 
 const SKIN = '#f3cfb0';
 const HAIR = '#7a3e22';
@@ -55,6 +55,47 @@ function Puddle() {
     <svg class="p5obst__svg" viewBox="0 0 48 14" aria-hidden="true">
       <path d="M3 8c0-4 9-6 20-6s23 1 23 5-8 6-21 6S3 12 3 8z" fill="#6fb5d6" />
       <path d="M12 6c5-1 10-1 14 0M30 9c3 0 6 0 8-1" stroke="#d7eef7" stroke-width="1.4" stroke-linecap="round" fill="none" />
+    </svg>
+  );
+}
+
+/** Night study: a window that turns to dawn, the twins behind one desk, a lamp, two open books. */
+function StudyDesk() {
+  return (
+    <svg class="p5study__desk" viewBox="0 0 300 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <rect x="95" y="6" width="110" height="80" rx="4" fill="#3a4466" />
+      <rect x="101" y="12" width="98" height="68" fill="#0f1733" />
+      <rect class="p5study__dawn" x="101" y="12" width="98" height="68" fill="url(#p5-dawn)" />
+      <defs>
+        <linearGradient id="p5-dawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fa2d9" />
+          <stop offset="1" stop-color="#ffc58a" />
+        </linearGradient>
+      </defs>
+      <g class="p5study__night">
+        <circle cx="178" cy="30" r="8" fill="#f4ecd0" />
+        <circle cx="182" cy="27" r="7" fill="#0f1733" />
+        <circle cx="120" cy="26" r="1.2" fill="#fff" />
+        <circle cx="140" cy="48" r="1" fill="#fff" />
+        <circle cx="160" cy="22" r="1" fill="#fff" />
+      </g>
+      <path d="M150 12v68M101 46h98" stroke="#3a4466" stroke-width="4" />
+      <Person look="sheilla" box={[52, 96, 92, 104]} />
+      <Person look="sheilly" box={[156, 96, 92, 104]} />
+      <rect x="0" y="186" width="300" height="64" fill="#8a5a3c" />
+      <rect x="0" y="186" width="300" height="6" fill="#a8734f" />
+      <ellipse cx="70" cy="196" rx="80" ry="16" fill="rgba(255,214,120,0.28)" />
+      <path d="M66 204l30-6 30 6v10l-30-5-30 5z" fill="#fff" />
+      <path d="M96 198v11" stroke="#c9c2b4" />
+      <path d="M176 204l30-6 30 6v10l-30-5-30 5z" fill="#fff6dc" />
+      <path d="M206 198v11" stroke="#c9c2b4" />
+      <path d="M72 205h18M72 208h16M182 205h18M182 208h16M212 205h16" stroke="#9aa3ad" stroke-width=".8" />
+      <rect x="16" y="180" width="34" height="8" rx="3" fill="#2a3150" />
+      <path d="M33 182l-6-48 26-14" fill="none" stroke="#2a3150" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M44 112l22 4-6 18-26-6z" fill="#F2B632" />
+      <path d="M36 130c6 2 16 4 24 4" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" />
+      <rect x="256" y="170" width="20" height="18" rx="3" fill="#fff" />
+      <path d="M276 175c6 0 6 9 0 9" fill="none" stroke="#fff" stroke-width="2.4" />
     </svg>
   );
 }
@@ -305,11 +346,7 @@ export function Study({ onWin }: GameProps) {
       }}
     >
       <p class="p5study__clock">{clock}</p>
-      <div class="p5study__desk" aria-hidden="true">
-        <span class="p5study__lamp" />
-        <span class="p5study__book" />
-        <span class="p5study__book p5study__book--b" />
-      </div>
+      <StudyDesk />
       <div class="p5study__lid p5study__lid--t" style={{ transform: `scaleY(${lid / 200})` }} />
       <div class="p5study__lid p5study__lid--b" style={{ transform: `scaleY(${lid / 200})` }} />
       <p class="p5say">{done ? '' : lid > 50 ? c.tap : say}</p>
