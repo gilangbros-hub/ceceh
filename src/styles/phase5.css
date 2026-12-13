@@ -619,6 +619,8 @@
 }
 .p5spicy__bowl {
   flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
   display: grid;
   place-items: center;
   width: 100%;
@@ -627,7 +629,29 @@
   font-weight: 600;
 }
 .p5spicy__bowl svg {
-  width: 180px;
+  width: 100%;
+  max-width: 180px;
+  height: 100%;
+  min-height: 0;
+}
+.p5spicy__table {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  flex: none;
+  height: 64px;
+  border-bottom: 8px solid #c98d5c;
+}
+@media (max-height: 600px) {
+  .p5spicy__table {
+    display: none;
+  }
+}
+.p5spicy__table svg {
+  width: 56px;
+  height: 64px;
 }
 .p5spicy__bowl:active svg {
   transform: scale(0.95);
@@ -640,16 +664,6 @@
 }
 .p5spicy__eaten {
   font-weight: 600;
-}
-.p5spicy__dik {
-  position: absolute;
-  right: 16px;
-  top: 64px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #7a3e22;
-  box-shadow: inset 0 -12px 0 #f3cfb0;
 }
 
 /* ---------- B4 · runners (Jogging, Sepedaan) ---------- */
@@ -1641,7 +1655,7 @@
 @keyframes p5-layer {
   from { transform: translateY(-40px); opacity: 0; }
 }
-.p5steam {
+.p5bolu-steam {
   animation: p5-rise 1.8s ease-out infinite;
   opacity: 0;
 }

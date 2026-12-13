@@ -94,7 +94,7 @@ function Bolu({ steam }: { steam?: boolean }) {
     <svg viewBox="0 0 100 90" aria-hidden="true">
       {steam &&
         [34, 50, 66].map((x, i) => (
-          <path key={x} class="p5steam" style={{ animationDelay: `${i * 0.45}s` }} d={`M${x} 34c-4-5 4-8 0-13s4-8 0-13`} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+          <path key={x} class="p5bolu-steam" style={{ animationDelay: `${i * 0.45}s` }} d={`M${x} 34c-4-5 4-8 0-13s4-8 0-13`} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
         ))}
       <ellipse cx="50" cy="80" rx="44" ry="7" fill="#e6ddd0" />
       <ellipse cx="50" cy="78" rx="38" ry="5" fill="#fff" />

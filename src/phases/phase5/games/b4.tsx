@@ -192,13 +192,25 @@ export function Samyang({ difficulty, onWin, onLose }: GameProps) {
           <span style={{ transform: `scaleX(${hot / 100})` }} />
         </span>
       </label>
+      <div class="p5spicy__table" aria-hidden="true">
+        <Person look="sheilla" mood={hot > 70 ? 'sad' : 'smile'} />
+        <Person look="sheilly" />
+      </div>
       <button type="button" class="p5spicy__bowl" onClick={eat} aria-label={c.bowl}>
-        <svg viewBox="0 0 120 80" aria-hidden="true">
-          <path d="M8 30h104a52 44 0 0 1-104 0z" fill="#1B2A4A" />
-          <ellipse cx="60" cy="30" rx="52" ry="10" fill={eaten >= 100 ? '#f4efe1' : '#D62839'} style={{ opacity: 1 - eaten / 140 }} />
+        <svg viewBox="0 -22 120 104" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <path key={i} class="p5steam" d={`M${40 + i * 20} 18c-6-8 6-10 0-18`} fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" style={{ animationDelay: `${i * 0.3}s`, opacity: hot / 100 + 0.2 }} />
+            <path key={i} class="p5steam" d={`M${40 + i * 20} 14c-6-8 6-10 0-18`} fill="none" stroke={hot > 70 ? '#ff8a3d' : '#fff'} stroke-width="2.6" stroke-linecap="round" style={{ animationDelay: `${i * 0.3}s`, opacity: hot / 100 + 0.3 }} />
           ))}
+          <path d="M84 -18l-50 44M94 -14l-52 42" stroke="#c98d5c" stroke-width="3" stroke-linecap="round" />
+          <path d="M8 30h104a52 44 0 0 1-104 0z" fill="#1B2A4A" />
+          <path d="M20 46h80" stroke="#D62839" stroke-width="3" />
+          <ellipse cx="60" cy="30" rx="52" ry="10" fill="#f4efe1" />
+          <g style={{ opacity: Math.max(0, 1 - eaten / 100) }}>
+            <ellipse cx="60" cy="30" rx="50" ry="9" fill="#e0482c" />
+            <path d="M18 30c6-4 10 4 16 0s10 4 16 0 10 4 16 0 10 4 16 0 10 4 16 0M24 26c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 16 0M28 34c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 12 0" fill="none" stroke="#ff8a5c" stroke-width="2" stroke-linecap="round" />
+            <circle cx="44" cy="28" r="1.4" fill="#1B2A4A" />
+            <circle cx="72" cy="31" r="1.4" fill="#1B2A4A" />
+          </g>
         </svg>
         <span>{c.bowl}</span>
       </button>
@@ -214,7 +226,6 @@ export function Samyang({ difficulty, onWin, onLose }: GameProps) {
       >
         {c.glass}
       </Button3D>
-      <span class="p5spicy__dik" aria-hidden="true" />
       {won && <HubWin text={c.win} onWin={onWin} />}
     </div>
   );
