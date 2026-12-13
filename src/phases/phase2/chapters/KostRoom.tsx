@@ -60,9 +60,9 @@ export function Angkot() {
 export function Car() {
   return (
     <svg viewBox="0 0 56 30" class="vehicle__svg" aria-hidden="true">
-      <path d="M4 22v-7l8-8h24l10 8h6v7z" fill="#fff" stroke="#1B2A4A" stroke-width="2" stroke-linejoin="round" />
-      <path d="M14 9h9v6H9zM26 9h9l7 6H26z" fill="#cfe8f0" />
-      <circle cx="15" cy="23" r="4" fill="#1B2A4A" />
+      <path d="M6 23V12q0-6 5-6h20q3 0 5 2l7 7 6 1q3 1 3 4v3z" fill="#fff" stroke="#1B2A4A" stroke-width="2" stroke-linejoin="round" />
+      <path d="M12 9h10v6H11zM25 9h8l6 6H25z" fill="#cfe8f0" />
+      <circle cx="16" cy="23" r="4" fill="#1B2A4A" />
       <circle cx="42" cy="23" r="4" fill="#1B2A4A" />
     </svg>
   );

@@ -59,10 +59,10 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
         <defs>
           {/* side windows, front to back; Pak Odoy drives on the far (right) side */}
           <clipPath id="p2drive-front">
-            <path d="M168 86l18-24h22l10 24z" />
+            <path d="M168 86V64h26l22 22z" />
           </clipPath>
           <clipPath id="p2drive-back">
-            <path d="M108 86V62h52l-14 24z" />
+            <path d="M116 86l4-22h40v22z" />
           </clipPath>
         </defs>
         <rect width="320" height="180" fill="#d7ecf3" />
@@ -83,12 +83,13 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
         </g>
         <g class="p2drive__car">
           <ellipse cx="160" cy="132" rx="78" ry="5" fill="rgba(27,42,74,0.18)" />
-          {/* body: a family MPV facing right */}
-          <path d="M84 122V96c0-6 3-10 9-12l13-26c2-4 5-6 10-6h86c5 0 8 2 11 6l17 26 18 5c6 2 10 6 10 12v21z" fill="#e9eef3" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
-          <path d="M90 104h166" stroke="#c4d2dc" stroke-width="2" />
+          {/* body: the family's white Polo, a hatchback facing right; no badge */}
+          <path d="M96 122V98c0-8 10-30 20-38 3-3 6-4 10-4h67c6 0 10 2 14 6l24 24 22 6c6 2 9 6 9 12v18z" fill="#fbfcfd" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
+          <path d="M104 90q4-14 10-22l2 22z" fill="#9fb4c6" />
+          <path d="M102 104h158" stroke="#d5dde5" stroke-width="2" />
           {/* windows with the family inside */}
-          <path d="M108 86V62h52l-14 24z" fill="#cfe5ee" />
-          <path d="M168 86l18-24h22l10 24z" fill="#cfe5ee" />
+          <path d="M116 86l4-22h40v22z" fill="#cfe5ee" />
+          <path d="M168 86V64h26l22 22z" fill="#cfe5ee" />
           <g clip-path="url(#p2drive-back)">
             <Person look="sheilla" box={[118, 58, 36, 40]} />
           </g>
@@ -96,13 +97,13 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
             <Person look="odoy" box={[196, 62, 26, 29]} />
             <Person look="ance" box={[172, 60, 32, 36]} />
           </g>
-          <path d="M108 86V62h52l-14 24zM168 86l18-24h22l10 24z" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
-          <path d="M164 62v58" stroke="#1b2a4a" stroke-width="2" />
+          <path d="M116 86l4-22h40v22zM168 86V64h26l22 22z" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
+          <path d="M164 58v62" stroke="#1b2a4a" stroke-width="2" />
           <rect x="140" y="92" width="12" height="3" rx="1.5" fill="#1b2a4a" />
           <rect x="196" y="92" width="12" height="3" rx="1.5" fill="#1b2a4a" />
-          <path d="M268 100h8" stroke="#ffc53d" stroke-width="5" stroke-linecap="round" />
-          <rect x="84" y="102" width="6" height="8" rx="2" fill="#d62839" />
-          {[118, 236].map((x) => (
+          <path d="M260 98h8" stroke="#ffc53d" stroke-width="5" stroke-linecap="round" />
+          <rect x="96" y="98" width="6" height="8" rx="2" fill="#d62839" />
+          {[130, 230].map((x) => (
             <g key={x} transform={`translate(${x} 122)`}>
               <circle r="15" fill="#1b2a4a" />
               <g class="p2drive__wheel">
