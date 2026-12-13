@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { copy } from '../copy';
 import { useLoop, type GameProps } from '../../../components/career/useLoop';
 import { sfx } from '../../../core/audio';
+import { Person } from '../../phase3/chapters/People';
 
 const c = copy.ch1;
 const DURATION = 30;
@@ -31,7 +32,22 @@ interface Reply {
   text: string;
 }
 
-/** Opening: the drive to Lebak Bulus. 6 s, tap to skip. */
+/** Jakarta skyline strip, drawn twice so it can scroll without a seam. */
+function Skyline({ y, h, fill }: { y: number; h: number; fill: string }) {
+  const blocks = [
+    [0, 34, 18], [20, 52, 14], [36, 26, 22], [60, 44, 12], [74, 62, 16], [92, 30, 20],
+    [114, 48, 14], [130, 22, 18], [150, 56, 12], [164, 36, 22], [188, 28, 16], [206, 46, 14],
+  ];
+  return (
+    <g fill={fill}>
+      {[0, 220].map((dx) =>
+        blocks.map(([x, bh, w]) => <rect key={`${dx}-${x}`} x={x + dx} y={y + h - (bh * h) / 62} width={w} height={(bh * h) / 62} rx="1" />),
+      )}
+    </g>
+  );
+}
+
+/** Opening: the drive to Lebak Bulus, seen from the roadside. 6 s, tap to skip. */
 export function Ch1Opening({ onDone }: { onDone: () => void }) {
   useEffect(() => {
     const t = setTimeout(onDone, 6000);
@@ -39,17 +55,64 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
   }, []);
   return (
     <button type="button" class="opening" onClick={onDone}>
-      <div class="drive" aria-hidden="true">
-        <div class="drive__sign">{c.sign}</div>
-        <div class="drive__car">
-          <span class="drive__head drive__head--pak" />
-          <span class="drive__head drive__head--bu" />
-          <span class="drive__head drive__head--sheilla" />
-          <span class="drive__wheel drive__wheel--a" />
-          <span class="drive__wheel drive__wheel--b" />
-        </div>
-        <div class="drive__road" />
-      </div>
+      <svg class="p2drive" viewBox="0 0 320 180" aria-hidden="true">
+        <defs>
+          {/* side windows, front to back; Pak Odoy drives on the far (right) side */}
+          <clipPath id="p2drive-front">
+            <path d="M168 86l18-24h22l10 24z" />
+          </clipPath>
+          <clipPath id="p2drive-back">
+            <path d="M108 86V62h52l-14 24z" />
+          </clipPath>
+        </defs>
+        <rect width="320" height="180" fill="#d7ecf3" />
+        <circle cx="262" cy="34" r="14" fill="#fff4dc" />
+        <g class="p2drive__far">
+          <Skyline y={60} h={62} fill="#b9cfdc" />
+        </g>
+        <g class="p2drive__near">
+          <Skyline y={84} h={44} fill="#9fb6c6" />
+        </g>
+        <rect y="128" width="320" height="52" fill="#56637b" />
+        <rect y="126" width="320" height="4" fill="#c4d2dc" />
+        <path class="p2drive__dash" d="M0 156H340" stroke="#fff" stroke-width="3" stroke-dasharray="20 16" />
+        <g class="p2drive__sign">
+          <rect x="0" y="0" width="4" height="96" fill="#56637b" />
+          <rect x="-42" y="10" width="88" height="26" rx="3" fill="#2e9e6b" stroke="#fff" stroke-width="1.5" />
+          <text x="2" y="27" text-anchor="middle" class="p2drive__signtext">{c.sign}</text>
+        </g>
+        <g class="p2drive__car">
+          <ellipse cx="160" cy="132" rx="78" ry="5" fill="rgba(27,42,74,0.18)" />
+          {/* body: a family MPV facing right */}
+          <path d="M84 122V96c0-6 3-10 9-12l13-26c2-4 5-6 10-6h86c5 0 8 2 11 6l17 26 18 5c6 2 10 6 10 12v21z" fill="#e9eef3" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
+          <path d="M90 104h166" stroke="#c4d2dc" stroke-width="2" />
+          {/* windows with the family inside */}
+          <path d="M108 86V62h52l-14 24z" fill="#cfe5ee" />
+          <path d="M168 86l18-24h22l10 24z" fill="#cfe5ee" />
+          <g clip-path="url(#p2drive-back)">
+            <Person look="sheilla" box={[118, 58, 36, 40]} />
+          </g>
+          <g clip-path="url(#p2drive-front)">
+            <Person look="odoy" box={[196, 62, 26, 29]} />
+            <Person look="ance" box={[172, 60, 32, 36]} />
+          </g>
+          <path d="M108 86V62h52l-14 24zM168 86l18-24h22l10 24z" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" />
+          <path d="M164 62v58" stroke="#1b2a4a" stroke-width="2" />
+          <rect x="140" y="92" width="12" height="3" rx="1.5" fill="#1b2a4a" />
+          <rect x="196" y="92" width="12" height="3" rx="1.5" fill="#1b2a4a" />
+          <path d="M268 100h8" stroke="#ffc53d" stroke-width="5" stroke-linecap="round" />
+          <rect x="84" y="102" width="6" height="8" rx="2" fill="#d62839" />
+          {[118, 236].map((x) => (
+            <g key={x} transform={`translate(${x} 122)`}>
+              <circle r="15" fill="#1b2a4a" />
+              <g class="p2drive__wheel">
+                <circle r="8" fill="#c4d2dc" />
+                <path d="M0-8V8M-8 0H8" stroke="#8494a8" stroke-width="2" />
+              </g>
+            </g>
+          ))}
+        </g>
+      </svg>
       <p class="opening__line">{c.opening[0]}</p>
       <p class="opening__line opening__line--2">{c.opening[1]}</p>
       <span class="opening__skip">tap buat skip</span>
@@ -57,29 +120,90 @@ export function Ch1Opening({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** The view from the back seat: windshield, road to Lebak Bulus, dashboard, two front seats. */
+/**
+ * The view from the back seat: windshield onto the road to Lebak Bulus, Pak Odoy driving on the
+ * right (his eyes in the rear-view mirror), Bu Ance turned round over her seat to give advice.
+ */
 function Cabin() {
   return (
-    <div class="cabin" aria-hidden="true">
-      <div class="cabin__glass">
-        <span class="cabin__road" />
-        <span class="cabin__sign">{c.sign}</span>
-        <span class="cabin__mirror" />
-      </div>
-      <div class="cabin__dash">
-        <span class="cabin__wheel" />
-      </div>
-      <div class="cabin__seats">
-        <span class="seat">
-          <span class="seat__head seat__head--bu" />
-          <span class="seat__back">Bu Ance</span>
-        </span>
-        <span class="seat">
-          <span class="seat__head seat__head--pak" />
-          <span class="seat__back">Pak Odoy</span>
-        </span>
-      </div>
-    </div>
+    <svg class="p2cabin" viewBox="0 0 300 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <clipPath id="p2cabin-glass">
+          <path d="M22 34Q150 14 278 34L292 214Q150 226 8 214z" />
+        </clipPath>
+        <clipPath id="p2cabin-mirror">
+          <rect x="112" y="32" width="76" height="22" rx="8" />
+        </clipPath>
+      </defs>
+      {/* roof lining */}
+      <rect width="300" height="480" fill="#3b4252" />
+      {/* outside: sky, skyline, toll road with lanes rushing at us */}
+      <g clip-path="url(#p2cabin-glass)">
+        <rect width="300" height="230" fill="#cfe8f2" />
+        <Skyline y={78} h={50} fill="#a9c1d1" />
+        <rect y="126" width="300" height="104" fill="#b9d8a8" />
+        <path d="M138 126h24l130 104H8z" fill="#8a96a8" />
+        <path class="p2cabin__lane" d="M150 128L150 230" stroke="#fff" stroke-width="4" stroke-dasharray="14 12" />
+        <path class="p2cabin__lane" d="M144 128L70 230M156 128L230 230" stroke="#e9eef3" stroke-width="2" stroke-dasharray="10 10" />
+        {/* car ahead */}
+        <g transform="translate(160 146)">
+          <rect x="-16" y="0" width="32" height="18" rx="5" fill="#d62839" />
+          <rect x="-11" y="-6" width="22" height="9" rx="3" fill="#a81f2d" />
+          <rect x="-14" y="8" width="5" height="3" rx="1" fill="#ffc53d" />
+          <rect x="9" y="8" width="5" height="3" rx="1" fill="#ffc53d" />
+          <rect x="-15" y="17" width="6" height="4" rx="1" fill="#1b2a4a" />
+          <rect x="9" y="17" width="6" height="4" rx="1" fill="#1b2a4a" />
+        </g>
+        {/* overhead sign on a gantry */}
+        <rect x="178" y="64" width="4" height="64" fill="#56637b" />
+        <rect x="270" y="64" width="4" height="64" fill="#56637b" />
+        <rect x="176" y="70" width="100" height="5" fill="#56637b" />
+        <rect x="186" y="56" width="80" height="30" rx="3" fill="#2e9e6b" stroke="#fff" stroke-width="1.5" />
+        <text x="226" y="76" text-anchor="middle" class="p2cabin__signtext">{c.sign}</text>
+      </g>
+      {/* pillars and the top edge of the glass */}
+      <path d="M22 34Q150 14 278 34L292 214Q150 226 8 214z" fill="none" stroke="#2a303c" stroke-width="10" stroke-linejoin="round" />
+      {/* rear-view mirror: Pak Odoy keeps an eye on the back seat */}
+      <rect x="146" y="18" width="8" height="14" fill="#2a303c" />
+      <rect x="108" y="28" width="84" height="30" rx="11" fill="#2a303c" />
+      <rect x="112" y="32" width="76" height="22" rx="8" fill="#e3eef4" />
+      <g clip-path="url(#p2cabin-mirror)">
+        <Person look="odoy" box={[114, 6, 72, 81]} />
+      </g>
+      {/* dashboard */}
+      <path d="M0 206Q150 186 300 206V290H0z" fill="#2e3a54" />
+      <path d="M0 206Q150 186 300 206" fill="none" stroke="#45526e" stroke-width="3" />
+      <rect x="128" y="214" width="44" height="12" rx="4" fill="#1b2a4a" />
+      <path d="M134 220h32" stroke="#45526e" stroke-width="2" stroke-dasharray="3 3" />
+      <rect x="20" y="218" width="40" height="10" rx="4" fill="#1b2a4a" />
+      <circle cx="214" cy="226" r="14" fill="#1b2a4a" />
+      <path d="M206 228a8 8 0 0 1 16 0" fill="none" stroke="#ffc53d" stroke-width="2" />
+      {/* steering wheel, right-hand drive */}
+      <circle cx="222" cy="266" r="48" fill="none" stroke="#1b2a4a" stroke-width="11" />
+      {/* Pak Odoy from behind: black hair over the headrest, batik shoulders either side of his seat */}
+      <path d="M176 330c4-26 22-38 46-38s42 12 46 38z" fill="#1f2330" />
+      <path d="M182 318c3-2 6 2 9 0M254 318c3-2 6 2 9 0" stroke="#e9e6df" stroke-width="1.4" fill="none" stroke-linecap="round" />
+      <rect x="211" y="268" width="22" height="30" rx="6" fill="#e2b08c" />
+      <circle cx="196" cy="248" r="7" fill="#e2b08c" />
+      <circle cx="248" cy="248" r="7" fill="#e2b08c" />
+      <ellipse cx="222" cy="240" rx="27" ry="31" fill="#241f1c" stroke="#5a504a" stroke-width="1.5" />
+      <path d="M204 226c6-9 30-9 36 0M208 240c4-4 24-4 28 0" fill="none" stroke="#4a423d" stroke-width="2.5" stroke-linecap="round" />
+      {/* seats */}
+      <g fill="#5d6675">
+        <rect x="190" y="270" width="64" height="40" rx="14" />
+        <rect x="178" y="306" width="88" height="200" rx="26" />
+        <rect x="36" y="306" width="88" height="200" rx="26" />
+      </g>
+      <g fill="none" stroke="#4b5363" stroke-width="2">
+        <path d="M222 318v170M194 330v150M250 330v150" />
+        <path d="M80 360v130M52 372v110M108 372v110" />
+      </g>
+      {/* Bu Ance, turned round over her seat */}
+      <Person look="ance" box={[30, 214, 100, 112]} />
+      <rect x="36" y="306" width="88" height="22" rx="11" fill="#5d6675" />
+      <ellipse cx="108" cy="310" rx="9" ry="6" fill="#f3cfb0" />
+      <path d="M102 308h12" stroke="#e2b08c" stroke-width="1.2" />
+    </svg>
   );
 }
 

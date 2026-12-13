@@ -1,6 +1,7 @@
 // Drawn people for Phase 3: flat bust portraits on one 64x72 grid, same face construction for everyone,
 // told apart by hair, clothes and accessories. Sheilla follows her portrait (wavy auburn hair,
-// pink round glasses, blue cardigan with yellow flowers over a black top).
+// pink round glasses, blue cardigan with yellow flowers over a black top). Pak Odoy and Bu Ance follow
+// Gilang's photo: Pak Odoy black hair and a black-and-white batik shirt, Bu Ance a rust hijab and brown dress.
 
 export type Look = 'sheilla' | 'bunga' | 'sisi' | 'anggita' | 'cencih' | 'odoy' | 'ance';
 export type Mood = 'smile' | 'look' | 'sad';
@@ -8,6 +9,7 @@ export type Mood = 'smile' | 'look' | 'sad';
 const SKIN = '#f3cfb0';
 const SKIN_SHADE = '#e2b08c';
 const INK = '#2a1f1a';
+export const HIJAB = '#8e4a3a';
 
 const TOP: Record<Look, string> = {
   sheilla: '#6f93d9',
@@ -15,8 +17,8 @@ const TOP: Record<Look, string> = {
   sisi: '#2E9E6B',
   anggita: '#F2B632',
   cencih: '#3d5f8f',
-  odoy: '#6b5238',
-  ance: '#9C5B8C',
+  odoy: '#1f2330',
+  ance: '#7a3f30',
 };
 
 const HAIR: Record<Look, string> = {
@@ -25,7 +27,7 @@ const HAIR: Record<Look, string> = {
   sisi: '#1f1a17',
   anggita: '#4a3020',
   cencih: '#241d1a',
-  odoy: '#9a958e',
+  odoy: '#241f1c',
   ance: '#3a2a22',
 };
 
@@ -53,7 +55,7 @@ function HairBack({ look }: { look: Look }) {
     case 'anggita':
       return <path d="M16 30C15 15 24 10 32 10s17 5 16 20l2 30H14z" fill={c} />;
     case 'ance':
-      return <circle cx="32" cy="11" r="7" fill={c} />;
+      return <path d="M15 30c-3 12-1 24 3 30h28c4-6 6-18 3-30z" fill={HIJAB} />;
     default:
       return null;
   }
@@ -94,7 +96,17 @@ function HairFront({ look }: { look: Look }) {
     case 'odoy':
       return <path d="M18 27c0-8 5-13 14-13s14 5 14 13c-2-4-4-6-6-6-1-2-3-3-8-3s-7 1-8 3c-2 0-4 2-6 6z" fill={c} />;
     case 'ance':
-      return <path d="M18 30c-1-11 6-16 14-16s15 5 14 16c-3-6-7-9-12-9-1 2-2 3-2 3s-1-1-2-3c-5 0-9 3-12 9z" fill={c} />;
+      return (
+        <>
+          <path
+            fill-rule="evenodd"
+            d="M32 11C21 11 14 19 14 31c0 9 3 16 8 21l10 6 10-6c5-5 8-12 8-21 0-12-7-20-18-20zM32 18.5c-7 0-11.2 5.6-11.2 12.6S25 44 32 44s11.2-5.9 11.2-12.9S39 18.5 32 18.5z"
+            fill={HIJAB}
+          />
+          <path d="M20.8 31c1-7 5.2-12.5 11.2-12.5S42.2 24 43.2 31" fill="none" stroke="#a65a48" stroke-width="1.2" />
+          <path d="M24 50l8 5 8-5" fill="none" stroke="#6e3428" stroke-width="1.2" stroke-linecap="round" />
+        </>
+      );
     case 'cencih':
       return (
         <>
@@ -132,10 +144,12 @@ function Clothes({ look, wed }: { look: Look; wed?: boolean }) {
       return (
         <>
           <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
-          {[14, 22, 42, 50, 18, 46].map((x, i) => (
-            <path key={i} d={`M${x} ${62 + (i % 2) * 5}l2-2 2 2-2 2z`} fill="#c9a24a" />
+          {/* batik: white wave stripes on the sides, a parang motif down the front */}
+          <path d="M10 62c3-2 5 2 8 0M9 67c3-2 5 2 8 0M46 62c3-2 5 2 8 0M47 67c3-2 5 2 8 0" fill="none" stroke="#e9e6df" stroke-width="1.3" stroke-linecap="round" />
+          {[58, 64, 70].map((y) => (
+            <path key={y} d={`M24 ${y}l4-3 4 3-4 3zM32 ${y}l4-3 4 3-4 3z`} fill="#c9c3b8" stroke="#7a3f30" stroke-width="0.6" />
           ))}
-          <path d="M26 52l6 6 6-6" fill="none" stroke="#4a3826" stroke-width="1.4" />
+          <path d="M26 52l6 6 6-6" fill="none" stroke="#e9e6df" stroke-width="1.4" />
         </>
       );
     case 'ance':
@@ -143,7 +157,7 @@ function Clothes({ look, wed }: { look: Look; wed?: boolean }) {
         <>
           <path d="M6 72c2-13 11-20 26-20s24 7 26 20z" fill={top} />
           <path d="M25 53c2 4 12 4 14 0" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.4" />
-          <circle cx="32" cy="58" r="1.8" fill="#FFC53D" />
+          <circle cx="40" cy="60" r="2" fill="#c9a24a" />
         </>
       );
     case 'sheilla':
@@ -230,7 +244,7 @@ function Face({ look, mood }: { look: Look; mood: Mood }) {
         stroke-width="1.4"
         stroke-linecap="round"
       />
-      {look === 'odoy' && <path d="M27.5 37.2c2-1 3.5-.6 4.5.2 1-.8 2.5-1.2 4.5-.2-1.5 1.6-3 1.6-4.5.8-1.5.8-3 .8-4.5-.8z" fill="#8a857e" />}
+      {look === 'odoy' && <path d="M27.5 37.2c2-1 3.5-.6 4.5.2 1-.8 2.5-1.2 4.5-.2-1.5 1.6-3 1.6-4.5.8-1.5.8-3 .8-4.5-.8z" fill="#2e2724" />}
       {mood === 'sad' && <path class="person__tear" d="M26 35c-1.4 2.4-1.4 4 0 4.6 1.4-.6 1.4-2.2 0-4.6z" fill="#6f93d9" />}
       {look === 'sheilla' && (
         <>
