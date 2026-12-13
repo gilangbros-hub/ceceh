@@ -1,7 +1,7 @@
 // Smoke test of Phase 4 in Chromium with iPhone emulation. Starts with Phases 1-3 marked done.
 // Usage: node scripts/smoke-p4.cjs <baseUrl> <screenshotDir>
 // Plays every chapter with small in-page autopilots, loses Ch1 once on purpose, reloads after the
-// fall in Ch7 and mid-Ch11, checks the status chip and wheelchair badge, ends on the Phase 5 placeholder.
+// fall in Ch7 and mid-Ch11, checks the status chip and wheelchair badge, ends on the Phase 5 email.
 // Env: DEVICE ('iPhone 13' default), REDUCED=1 for reduced motion, WEATHER=hujan|panas.
 const { chromium, devices } = require('playwright');
 
@@ -410,7 +410,7 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
     await shot('ch11-arrive');
     await finishResult('ch11');
 
-    // Rapor → Phase 5 placeholder
+    // Rapor → Phase 5 email
     await until('.notif', 20000);
     await sleep(600);
     await shot('rapor');
@@ -419,8 +419,8 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
     console.log(wide > 0 ? `WARN page overflows by ${wide}px` : 'rapor fits the width');
     await tapText('Buka email');
     await sleep(800);
-    await shot('phase5-placeholder');
-    console.log('phase5:', await page.locator('.scribble').first().textContent());
+    await shot('phase5-email');
+    console.log('phase5:', await page.locator('.p5mail__subject').first().textContent());
     console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'no page errors');
     await browser.close();
   } catch (e) {

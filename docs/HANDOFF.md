@@ -13,15 +13,16 @@ Ceritanya: jalur karier Sheilla = cerita mereka berdua, dibagi per Phase.
 | 1 | Troll identitas + JobStreet 2021 → diterima BCA Finance | selesai |
 | 2 | Era BCA Finance (Nov 2021 sampai Dec 2022) | selesai |
 | 3 | JobStreet lagi → BAF (ketemu Gilang) sampai jadian 2 Jun 2024 | selesai |
-| 4 | Pacaran, Kreditplus, lamaran, nikah 29 Nov 2025, honeymoon, hari pertama BNI Finance 8 Dec 2025 | **build selesai, belum direview Gilang** |
-| 5 | Mitsui Leasing (Feb 2026, kantor depan stasiun MRT) sampai ulang tahun ke-28 | **belum mulai**, baru placeholder |
+| 4 | Pacaran, Kreditplus, lamaran, nikah 29 Nov 2025, honeymoon, hari pertama BNI Finance 8 Dec 2025 | selesai (disetujui Gilang) |
+| 5 | Sekarang (Mitsui Jan 2026, hari-hari, surprise ultah Cencih 22 Okt) → flashback 1999–2021 → surat dan lilin 28 | **build selesai, belum direview Gilang** |
 
 ## Status sekarang (13 Dec 2026)
 
-- Branch kerja: `claude/lucid-meitner-mwb30v`. `main` sudah di-fast-forward ke `fa730f8` (Phase 4 build) atas izin Gilang.
-- Phase 4 lagi di **checkpoint 4 (build)**, nunggu review Gilang. Jangan lanjut ke Phase 5 sebelum Gilang bilang Phase 4 oke.
-- Semua tes lewat: 57 unit test, `tsc`, build, smoke Phase 4 dari awal sampai akhir di iPhone 13 (cuaca panas) dan iPhone SE (hujan), tanpa page error.
-- Smoke penuh belum diulang setelah commit terakhir (`fa730f8`, cuma CSS `@media (max-height: 600px)` buat Ch4/Ch5). Sudah dicek via screenshot di SE.
+- Branch kerja: `claude/lucid-meitner-mwb30v`.
+- Phase 5 lagi di **checkpoint 4 (build)**, nunggu review Gilang. Habis itu tinggal checkpoint 5 (test plan seluruh game + hosting).
+- Semua tes lewat: 71 unit test, `tsc`, build, smoke Phase 5 dari awal sampai akhir di iPhone 13 dan iPhone SE (`scripts/smoke-p5.cjs`), smoke Phase 4 sampai email Phase 5, tanpa page error.
+- Surat ada di `src/phases/phase5/letter.md` (2 versi, Gilang edit sendiri). Foto/voice note opsional: `public/p5/kita.jpg`, `public/p5/surat.m4a`.
+- Di mesin Gilang (Windows) Playwright gak terinstall global. Smoke jalan pakai paket dari cache npx plus `CHROME=<path chrome.exe di ms-playwright>`; detailnya di header `smoke-p5.cjs`.
 
 ## Cara kerja dengan Gilang (wajib)
 

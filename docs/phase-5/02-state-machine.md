@@ -253,3 +253,15 @@ export interface Saved {
 - Judul sertifikat Paper Award di copy sama persis karakter per karakter dengan judul asli dari Gilang.
 - Parser `letter.md` mendukung 2 versi / blok teks dan membaca penanda `[jeda]` dan baris `pakai: pendek | lengkap`.
 - Tidak ada angka gaji, logo brand, atau izin mikrofon di kode Phase 5.
+
+## Perubahan saat build
+
+- **`circle` jadi step sendiri** (setelah `b5`, sebelum `c1`), bukan sub-bagian `b5`. Hasil stiker B5 tampil dulu, baru kilasan JobStreet, hening 2 dtk, HUD 28 th. Refresh di `circle` mutar ulang urutannya. `progress.b5` gak dipakai.
+- **Fail per app hub** disimpan di `fails['a2.gofood']`, `fails['b4.samyang']`, dst. Chapter hub (`a2`, `b4`) sendiri gak bisa kalah dan gak auto-pause; mini-game di dalamnya juga gak ikut pause pas app ke background.
+- **Lattice (B3):** tap titik yang kedip, tiap titik numbuhin cabang naik dan turun. Total 6 tap, tanpa tombol ↑↓.
+- **Jeda surat:** baris setelah `[jeda]` baru bisa di-tap 2 dtk setelah baris sebelumnya muncul (baris biasa 0,65 dtk).
+- **Foto dan voice note opsional:** taruh file di `public/p5/kita.jpg` dan `public/p5/surat.m4a`. Kalau file gak ada, slotnya gak muncul.
+- **`c3` setelah refresh:** lilin nyala lagi, tinggal tiup ulang.
+- **"Main Lagi dari Awal":** konfirmasi dulu, lalu `resetAll()` + reload halaman ke Phase 1.
+- **HUD:** prop baru `hideBars` (flashback dan `circle`). Tema `--vintage`, `--mellow`, `--night` dipasang di `<main>`.
+- **Musik:** disintesis di `src/phases/phase5/music.ts` (`warm` buat flashback, `piano` buat C1–C3). Mati otomatis waktu voice note diputar.

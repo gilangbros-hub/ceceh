@@ -19,6 +19,8 @@ interface Props {
   relationship?: string;
   /** Small wheelchair badge on the photo. */
   wheelchair?: boolean;
+  /** Phase 5 flashback: no bars, no stickers (childhood has no Saldo). */
+  hideBars?: boolean;
 }
 
 interface Float {
@@ -36,7 +38,7 @@ const STICKER_TONES = ['yellow', 'violet', 'green', 'red'];
  * The HUD is Sheilla's employee card: the twin of the Kartu Tanda Ceceh in Phase 1.
  * Same photo rule (red background, odd birth year), stickers slapped on the corner, bars printed below.
  */
-export function Hud({ age, date, stats, company, role, compact, badges = 0, subsidised = [], intro, relationship, wheelchair }: Props) {
+export function Hud({ age, date, stats, company, role, compact, badges = 0, subsidised = [], intro, relationship, wheelchair, hideBars }: Props) {
   const prev = useRef(stats);
   const prevAge = useRef(age);
   const [floats, setFloats] = useState<Float[]>([]);
@@ -96,7 +98,7 @@ export function Hud({ age, date, stats, company, role, compact, badges = 0, subs
           )}
         </span>
       </div>
-      {!compact && (
+      {!compact && !hideBars && (
         <div class="idcard__bars">
           {STATS.map((k) => (
             <div class="idcard__bar" key={k}>
@@ -115,7 +117,7 @@ export function Hud({ age, date, stats, company, role, compact, badges = 0, subs
           ))}
         </div>
       )}
-      {badges > 0 && !compact && (
+      {badges > 0 && !compact && !hideBars && (
         <span class="idcard__stickers" aria-label={`${badges} stiker`}>
           {Array.from({ length: badges }, (_, i) => (
             <span key={i} class={`idcard__sticker idcard__sticker--${STICKER_TONES[i % STICKER_TONES.length]}`} style={{ transform: `rotate(${(i % 2 ? 8 : -10) + i * 3}deg)` }} />
