@@ -4,8 +4,8 @@
 import type { Rel } from './status';
 
 export const copy = {
-  kreditplus: { company: 'Kreditplus', role: 'IT Op Risk Junior Specialist' },
-  bni: { company: 'BNI Finance', role: 'IT Op Risk Specialist' },
+  kreditplus: { company: 'Kreditplus', role: 'Op Risk Junior Specialist' },
+  bni: { company: 'BNI Finance', role: 'Op Risk Specialist' },
   rel: {
     dating: 'Pacaran',
     proposed: 'Udah Dilamar Personal',
@@ -336,7 +336,7 @@ export const copy = {
     rows: (n: number): [string, string][] => [
       ['Status', 'Menikah'],
       ['Kantor', 'BNI Finance'],
-      ['Jabatan', 'IT Op Risk Specialist'],
+      ['Jabatan', 'Op Risk Specialist'],
       ['Umur', '26'],
       ['Stiker', String(n)],
     ],

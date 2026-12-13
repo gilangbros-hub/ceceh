@@ -40,7 +40,7 @@ Config `jobstreet2024`:
 |---|---|
 | `dateLabel` | Juni 2024 |
 | `hiredDateLabel` | Juni 2024 |
-| `query` | IT Risk |
+| `query` | Op Risk |
 | `count` | {n} lowongan ditemukan |
 | `badge` | Cocok buat kamu |
 | `backToast` | Gak bisa balik ke BAF, Risk Register-nya udah ditutup |
@@ -49,7 +49,7 @@ Config `jobstreet2024`:
 | `greeting` | Yth. Sheilla, |
 | `hiredStamp` | HIRED |
 | `hiredTitle` | Congratulations, You Are Hired! |
-| `hiredSub` | IT Op Risk Junior Specialist, Kreditplus [ASLI] |
+| `hiredSub` | Op Risk Junior Specialist, Kreditplus [ASLI] |
 | `p4.hired.title` | Era Kreditplus |
 | `p4.hired.body` | Kantor baru, pacar baru. Bulan yang sibuk ya, Ceh. |
 | `p4.hired.cta` | Masuk kantor |
@@ -60,11 +60,11 @@ Satu-satunya lowongan:
 | Bagian | Isi |
 |---|---|
 | Perusahaan | Kreditplus |
-| Posisi | IT Op Risk Junior Specialist [ASLI] |
+| Posisi | Op Risk Junior Specialist [ASLI] |
 | Lokasi | Jakarta |
-| Tentang perusahaan | Perusahaan pembiayaan yang sistemnya harus aman, karena karyawan barunya sering senyum-senyum sendiri liat HP. |
-| Tanggung jawab | Mengidentifikasi risiko operasional TI. · Memantau insiden dan kontrol sistem. · Menyusun laporan risiko TI untuk manajemen. · Gak bales chat pacar di jam rapat. |
-| Kualifikasi | Pengalaman di risk management perusahaan pembiayaan. · Paham proses dan kontrol TI. · Bisa bagi fokus antara kerja dan pacaran. |
+| Tentang perusahaan | Perusahaan pembiayaan yang operasionalnya harus rapi, karena karyawan barunya sering senyum-senyum sendiri liat HP. |
+| Tanggung jawab | Mengidentifikasi risiko operasional. · Memantau insiden dan kontrol operasional. · Menyusun laporan risiko operasional untuk manajemen. · Gak bales chat pacar di jam rapat. |
+| Kualifikasi | Pengalaman di risk management perusahaan pembiayaan. · Paham proses dan kontrol operasional. · Bisa bagi fokus antara kerja dan pacaran. |
 
 ## Ch1 · Bakso Samrat
 
@@ -355,7 +355,7 @@ Config `jobstreet2025`:
 | Key | Teks |
 |---|---|
 | `dateLabel` | Desember 2025 |
-| `hiredSub` | IT Op Risk Specialist, BNI Finance [ASLI] |
+| `hiredSub` | Op Risk Specialist, BNI Finance [ASLI] |
 | `applying` | Mengirim lamaran… · HRD BNI Finance lagi baca CV kamu… · Status di CV: Menikah. Baru seminggu. |
 | `backToast` | Gak bisa balik, surat resign-nya udah kebaca |
 | `p4.bni.title` | Era BNI Finance |
@@ -366,11 +366,11 @@ Lowongan:
 | Bagian | Isi |
 |---|---|
 | Perusahaan | BNI Finance |
-| Posisi | IT Op Risk Specialist [ASLI] |
+| Posisi | Op Risk Specialist [ASLI] |
 | Lokasi | Jakarta Selatan |
 | Tentang perusahaan | Perusahaan pembiayaan di Rasuna Said. Gedungnya bagus. Jalan ke sananya cerita lain. |
-| Tanggung jawab | Mengelola risiko operasional TI. · Memantau insiden dan efektivitas kontrol. · Mendampingi audit TI. · Sampai kantor tepat waktu. |
-| Kualifikasi | Pengalaman di IT risk perusahaan pembiayaan. · Tahan MRT jam sibuk. · Bisa berdiri lama. |
+| Tanggung jawab | Mengelola risiko operasional. · Memantau insiden dan efektivitas kontrol. · Mendampingi audit internal. · Sampai kantor tepat waktu. |
+| Kualifikasi | Pengalaman di operational risk perusahaan pembiayaan. · Tahan MRT jam sibuk. · Bisa berdiri lama. |
 
 Bagian A, upacara:
 
@@ -425,7 +425,7 @@ Nama stasiun MRT di `s3.stations` itu urutan jalur Utara-Selatan; dicek ulang pa
 |---|---|
 | `rapor.title` | Rapor Phase 4 |
 | `rapor.period` | Juni 2024 – Desember 2025 |
-| `rapor.rows` | Status: Menikah · Kantor: BNI Finance · Jabatan: IT Op Risk Specialist · Umur: 26 · Stiker: {n} |
+| `rapor.rows` | Status: Menikah · Kantor: BNI Finance · Jabatan: Op Risk Specialist · Umur: 26 · Stiker: {n} |
 | `rapor.note` | Catatan wali kelas: Banyak kemajuan. Jatuh sekali, bangun lebih kuat. Nikah. Nilai A. |
 | `rapor.cencih` | Phase paling rame. Phase paling aku suka. |
 | `hook.title` | Mitsui Leasing |

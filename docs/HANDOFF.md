@@ -51,7 +51,7 @@ Git: commit di branch kerja, push ke branch itu. Jangan push ke `main` atau biki
 
 ## Fakta yang sering kepake
 
-- Jabatan: Kreditplus "IT Op Risk Junior Specialist", BNI Finance "IT Op Risk Specialist". Di BAF: Risk Management Junior Specialist, divisi RMC.
+- Jabatan: Kreditplus "Op Risk Junior Specialist", BNI Finance "Op Risk Specialist". Di BAF: Risk Management Junior Specialist, divisi RMC.
 - Ortu Sheilla: Pak Odoy dan Bu Ance.
 - Tanggal Phase 4: jadian 2 Jun 2024, lamaran personal di Bogor 7 Sep 2024, Pestapora 22 Sep 2024 (lagu "Dara" kebuka), ngomong ke ortu 1 Dec 2024, lamaran 5 Apr 2025, jatuh di trotoar Jl. Sapta Taruna 20 May 2025 (kursi roda sampai sebelum nikah), konflik penghulu Nov 2025, nikah di BEC Sabtu 29 Nov 2025, Singapore 2 sampai 3 Dec, Malaysia 3 sampai 6 Dec, BNI hari pertama Senin 8 Dec 2025.
 - Rute commute BNI: motor sama Cencih → MRT Lebak Bulus → Dukuh Atas → ojol ke Rasuna Said.

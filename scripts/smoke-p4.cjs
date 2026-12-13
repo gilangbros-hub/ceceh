@@ -74,7 +74,7 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
 
     // JobStreet → Kreditplus
     await shot('jobstreet');
-    await tapText('IT Op Risk Junior Specialist');
+    await tapText('Op Risk Junior Specialist');
     await sleep(500);
     await tapText('Lamar sekarang');
     await until('.p2-intro', 15000);
@@ -320,7 +320,7 @@ const JUNK5 = ['Kalkulator', 'Struk cicilan', 'Bakso dalam plastik', 'Sendok bek
     await shot('ch11-resign');
     await tapText('Buka JobStreet');
     await sleep(600);
-    await tapText('IT Op Risk Specialist');
+    await tapText('Op Risk Specialist');
     await sleep(500);
     await tapText('Lamar sekarang');
     await until('.p2-intro', 15000);

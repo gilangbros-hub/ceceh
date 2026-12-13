@@ -81,7 +81,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 ### P4-0 · Diterima Kreditplus 🌙 🟢
 
 - **Trigger:** tap "Buka email" di Risk Register Phase 3.
-- **Isi:** JobStreet versi singkat kayak P3-0. Satu lowongan: Kreditplus, **IT Op Risk Junior Specialist** (fakta). Lamar → diterima → Kartu Karyawan ganti strip ke Kreditplus. Chip status hubungan muncul pertama kali: "Pacaran", dengan cap kecil.
+- **Isi:** JobStreet versi singkat kayak P3-0. Satu lowongan: Kreditplus, **Op Risk Junior Specialist** (fakta). Lamar → diterima → Kartu Karyawan ganti strip ke Kreditplus. Chip status hubungan muncul pertama kali: "Pacaran", dengan cap kecil.
 - **Copy arah:** "Kantor baru, pacar baru. Bulan yang sibuk ya, Ceh."
 - **Target reaksi:** senyum, "oh iya ya bulannya sama".
 
@@ -202,7 +202,7 @@ Pola: tiap momen besar (Ch2, Ch4, Ch5, Ch9) diapit chapter ramai, jadi pelannya 
 ### Ch11 · BNI Finance 🔊 🟡
 
 - **Tanggal & umur:** Senin, 8 Des 2025 · 26 th.
-- **Pembuka (10 dtk):** email resign Kreditplus terkirim (satu tap), lalu JobStreet versi kilat: BNI Finance, **IT Op Risk Specialist** (fakta, naik dari Junior). Strip Kartu Karyawan ganti ke BNI Finance.
+- **Pembuka (10 dtk):** email resign Kreditplus terkirim (satu tap), lalu JobStreet versi kilat: BNI Finance, **Op Risk Specialist** (fakta, naik dari Junior). Strip Kartu Karyawan ganti ke BNI Finance.
 - **Bagian A: upacara pagi (20 dtk).** Sheilla berdiri tegap di barisan. Tahan tombol "Tegap" buat jaga meter Fokus; meter turun kalau dilepas, dan kantuk datang dalam gelombang (layar agak buram, kepala mau nunduk). Joke cuma soal ngantuk dan pegel ("Baru hari pertama udah pegel."). Gak ada audio lagu kebangsaan, gak ada teks liriknya; latarnya sunyi dengan suara angin.
   - Kalah: meter Fokus habis. "Kamu ketiduran sambil berdiri. Talenta langka, tapi bukan hari ini."
 - **Bagian B: commute gauntlet (70 dtk), 4 stage berurutan.** Cuaca diundi sekali per percobaan dan diumumin di awal: **Hujan** (jalan licin, kontrol sedikit ngeloyor, Sheilla pakai jas hujan) atau **Panas** (bar Mental turun lebih cepat sepanjang gauntlet).
@@ -239,7 +239,7 @@ Alasannya: momen pelan (prioritas 1) yang bikin terharu dan murah dibikin, jadi 
 
 ## Keputusan revisi 2
 
-- Jabatan: Kreditplus **IT Op Risk Junior Specialist**, BNI Finance **IT Op Risk Specialist**. Di HUD keliatan naik jabatan.
+- Jabatan: Kreditplus **Op Risk Junior Specialist**, BNI Finance **Op Risk Specialist**. Di HUD keliatan naik jabatan.
 - Peta baru dipakai: BNI di Phase 4, Phase 5 = Mitsui + ulang tahun ke-28.
 - Semua detail yang gak dikasih dibikin generik atau ditandai [KARANG], bukan ditebak spesifik. Prinsipnya: lebih baik samar daripada salah, karena Sheilla tau cerita aslinya.
 - Ch6 dilebur jadi pembuka Ch7 (lihat state machine): tanggalnya sama, dan validator timeline butuh tanggal naik.

@@ -75,10 +75,10 @@ describe('relationship status', () => {
 
 describe('phase 4 copy guards', () => {
   it('uses the job titles Gilang gave', () => {
-    expect(jobstreet2024.jobs[0].title).toBe('IT Op Risk Junior Specialist');
-    expect(jobstreet2025.jobs[0].title).toBe('IT Op Risk Specialist');
-    expect(copy.kreditplus.role).toBe('IT Op Risk Junior Specialist');
-    expect(copy.bni.role).toBe('IT Op Risk Specialist');
+    expect(jobstreet2024.jobs[0].title).toBe('Op Risk Junior Specialist');
+    expect(jobstreet2025.jobs[0].title).toBe('Op Risk Specialist');
+    expect(copy.kreditplus.role).toBe('Op Risk Junior Specialist');
+    expect(copy.bni.role).toBe('Op Risk Specialist');
   });
 
   it('keeps the penghulu anonymous: no names beyond the two titles', () => {

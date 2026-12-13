@@ -198,7 +198,7 @@ stateDiagram-v2
   stage4 --> lost: Mental habis
 ```
 
-- **Kantor HUD:** strip Kreditplus → BNI Finance pas `hired`. `bni = true` disimpan, jadi refresh setelahnya tetap BNI, dan JobStreet BNI gak diulang. Jabatan ikut ganti: IT Op Risk Junior Specialist → IT Op Risk Specialist.
+- **Kantor HUD:** strip Kreditplus → BNI Finance pas `hired`. `bni = true` disimpan, jadi refresh setelahnya tetap BNI, dan JobStreet BNI gak diulang. Jabatan ikut ganti: Op Risk Junior Specialist → Op Risk Specialist.
 - **Cuaca:** diundi sekali per percobaan pakai `Math.random()`, disimpan di `p4.progress.ch11.weather`.
   - Kalah → cuaca diundi ulang, mulai dari stage tempat kalah.
   - Refresh → cuaca **sama**, mulai dari stage terakhir yang aman. Refresh gak bisa dipakai buat milih cuaca, walau sebenernya gak penting, ini biar perilakunya bisa ditebak pas tes.

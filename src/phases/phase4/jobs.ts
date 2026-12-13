@@ -24,32 +24,32 @@ const base: Omit<JobStreetCopy, 'backToast' | 'applying' | 'hiredSub'> = {
 export const jobstreet2024: JobStreetConfig = {
   dateLabel: 'Juni 2024',
   hiredDateLabel: 'Juni 2024',
-  query: 'IT Risk',
+  query: 'Op Risk',
   targetId: 'kreditplus',
   badgeAfterMs: 8_000,
   copy: {
     ...base,
     backToast: 'Gak bisa balik ke BAF, Risk Register-nya udah ditutup',
     applying: ['Mengirim lamaran…', 'HRD Kreditplus lagi baca CV kamu…', 'Di HP kamu, ada yang chat "udah makan belum" tiap jam…'],
-    hiredSub: 'IT Op Risk Junior Specialist, Kreditplus',
+    hiredSub: 'Op Risk Junior Specialist, Kreditplus',
   },
   jobs: [
     {
       id: 'kreditplus',
       company: 'Kreditplus',
-      title: 'IT Op Risk Junior Specialist',
+      title: 'Op Risk Junior Specialist',
       location: 'Jakarta',
       mark: 'K+',
       markColor: '#C8102E',
       sections: [
-        { heading: 'Tentang perusahaan', text: 'Perusahaan pembiayaan yang sistemnya harus aman, karena karyawan barunya sering senyum-senyum sendiri liat HP.' },
+        { heading: 'Tentang perusahaan', text: 'Perusahaan pembiayaan yang operasionalnya harus rapi, karena karyawan barunya sering senyum-senyum sendiri liat HP.' },
         {
           heading: 'Tanggung jawab',
-          items: ['Mengidentifikasi risiko operasional TI.', 'Memantau insiden dan kontrol sistem.', 'Menyusun laporan risiko TI untuk manajemen.', 'Gak bales chat pacar di jam rapat.'],
+          items: ['Mengidentifikasi risiko operasional.', 'Memantau insiden dan kontrol operasional.', 'Menyusun laporan risiko operasional untuk manajemen.', 'Gak bales chat pacar di jam rapat.'],
         },
         {
           heading: 'Kualifikasi',
-          items: ['Pengalaman di risk management perusahaan pembiayaan.', 'Paham proses dan kontrol TI.', 'Bisa bagi fokus antara kerja dan pacaran.'],
+          items: ['Pengalaman di risk management perusahaan pembiayaan.', 'Paham proses dan kontrol operasional.', 'Bisa bagi fokus antara kerja dan pacaran.'],
         },
       ],
     },
@@ -59,20 +59,20 @@ export const jobstreet2024: JobStreetConfig = {
 export const jobstreet2025: JobStreetConfig = {
   dateLabel: 'Desember 2025',
   hiredDateLabel: 'Desember 2025',
-  query: 'IT Risk',
+  query: 'Op Risk',
   targetId: 'bni',
   badgeAfterMs: 8_000,
   copy: {
     ...base,
     backToast: 'Gak bisa balik, surat resign-nya udah kebaca',
     applying: ['Mengirim lamaran…', 'HRD BNI Finance lagi baca CV kamu…', 'Status di CV: Menikah. Baru seminggu.'],
-    hiredSub: 'IT Op Risk Specialist, BNI Finance',
+    hiredSub: 'Op Risk Specialist, BNI Finance',
   },
   jobs: [
     {
       id: 'bni',
       company: 'BNI Finance',
-      title: 'IT Op Risk Specialist',
+      title: 'Op Risk Specialist',
       location: 'Jakarta Selatan',
       mark: 'BF',
       markColor: '#E55B13',
@@ -80,9 +80,9 @@ export const jobstreet2025: JobStreetConfig = {
         { heading: 'Tentang perusahaan', text: 'Perusahaan pembiayaan di Rasuna Said. Gedungnya bagus. Jalan ke sananya cerita lain.' },
         {
           heading: 'Tanggung jawab',
-          items: ['Mengelola risiko operasional TI.', 'Memantau insiden dan efektivitas kontrol.', 'Mendampingi audit TI.', 'Sampai kantor tepat waktu.'],
+          items: ['Mengelola risiko operasional.', 'Memantau insiden dan efektivitas kontrol.', 'Mendampingi audit internal.', 'Sampai kantor tepat waktu.'],
         },
-        { heading: 'Kualifikasi', items: ['Pengalaman di IT risk perusahaan pembiayaan.', 'Tahan MRT jam sibuk.', 'Bisa berdiri lama.'] },
+        { heading: 'Kualifikasi', items: ['Pengalaman di operational risk perusahaan pembiayaan.', 'Tahan MRT jam sibuk.', 'Bisa berdiri lama.'] },
       ],
     },
   ],
