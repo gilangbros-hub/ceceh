@@ -1192,6 +1192,14 @@
   background: #5b636e;
 }
 
+/* kerbs: red-white on both edges of the 3-lane road */
+.lanes3 {
+  background:
+    repeating-linear-gradient(#d62839 0 16px, #fff 16px 32px) 0 0 / 6px 100% repeat-y,
+    repeating-linear-gradient(#d62839 0 16px, #fff 16px 32px) 100% 0 / 6px 100% repeat-y,
+    #4f5762;
+}
+
 .lane-road__dash,
 .lanes3__dash {
   position: absolute;
@@ -1742,17 +1750,29 @@
   position: absolute;
   left: 0;
   top: 0;
-  padding: 8px 8px;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.car__svg {
+  width: 56px;
+  height: auto;
+}
+
+.car__svg--angkot {
+  width: 40px;
+}
+
+.car small {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.car--0 { background: #2b2b2b; color: #fff; border-radius: 50%; }
-.car--1 { background: #6f93d9; color: #fff; }
-.car--2 { background: #2e9e6b; color: #fff; }
 .car.is-hit { opacity: 0.4; }
 
 .rider {
@@ -1764,29 +1784,22 @@
 }
 
 .rider__svg {
-  width: 52px;
-  height: 58px;
+  width: 64px;
+  height: 92px;
 }
 
-.rider__svg--front {
-  margin-left: -24px;
-}
-
-.raincoat {
-  position: absolute;
-  inset: 24px -4px 0;
-  border-radius: 12px 12px 4px 4px;
-  background: rgba(255, 197, 61, 0.55);
-}
-
+/* the train from the platform: white body, blue stripe, windows, an open door in the middle */
 .train-door {
   position: relative;
   z-index: 2;
   flex: 1;
-  margin: 16px;
+  margin: 16px 16px 96px;
   border-radius: 12px;
   overflow: hidden;
-  background: #d6dde6;
+  background:
+    linear-gradient(#2f5fa7 0 0) 0 62% / 100% 10px no-repeat,
+    linear-gradient(90deg, #f4f6f9 0 4%, #2b3550 4% 28%, #f4f6f9 28% 72%, #2b3550 72% 96%, #f4f6f9 96%) 0 16% / 100% 22% no-repeat,
+    #f4f6f9;
 }
 
 .train-door__frame {
@@ -1797,9 +1810,22 @@
   width: 30%;
   border: 4px solid #6c7889;
   border-bottom: 0;
-  background: #f4f6f9;
+  background: #fffbe6;
   transform: translateX(-50%);
 }
+
+/* door leaves slid open, either side of the frame */
+.train-door__panel {
+  position: absolute;
+  top: 8%;
+  bottom: 0;
+  width: 13%;
+  background: linear-gradient(#2b3550 0 0) 50% 12% / 60% 26% no-repeat, #dfe4ea;
+  border: 2px solid #9aa6b8;
+}
+
+.train-door__panel--l { left: 22%; }
+.train-door__panel--r { right: 22%; }
 
 .crowd {
   position: absolute;
@@ -1812,7 +1838,8 @@
 
 .crowd__block {
   flex: 1;
-  background: repeating-radial-gradient(circle at 24px 24px, #3a3f4b 0 20px, transparent 21px 48px) 0 0 / 48px 100%, #565c6a;
+  height: 100%;
+  min-width: 0;
 }
 
 .crowd__gap {
@@ -1857,6 +1884,35 @@
   margin: 12px 16px 96px;
   display: grid;
   place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.balance__car {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the view outside streaks past; straps sway a little */
+.balance__blur {
+  animation: p4-blur 0.6s linear infinite;
+}
+
+@keyframes p4-blur {
+  to { transform: translateX(-40px); }
+}
+
+.balance__strap {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: p4-sway 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes p4-sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
 }
 
 .balance__zone {

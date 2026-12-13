@@ -145,6 +145,76 @@ function Sky({ weather }: { weather: Weather }) {
   );
 }
 
+/** Pothole, puddle, angkot: top-down, the way they come at a motorbike. */
+function Obstacle({ kind }: { kind: number }) {
+  if (kind === 0)
+    return (
+      <svg viewBox="0 0 48 28" class="car__svg" aria-hidden="true">
+        <ellipse cx="24" cy="14" rx="22" ry="12" fill="#3b4048" />
+        <ellipse cx="24" cy="15" rx="16" ry="8" fill="#22262c" />
+        <path d="M6 10l-4-3M42 10l4-4M40 22l5 3" stroke="#3b4048" stroke-width="2" />
+      </svg>
+    );
+  if (kind === 1)
+    return (
+      <svg viewBox="0 0 56 28" class="car__svg" aria-hidden="true">
+        <path d="M4 14c0-8 14-11 26-10s24 3 22 11-14 10-26 9S4 22 4 14z" fill="#7fa6c9" />
+        <path d="M16 12q6-3 12 0M30 18q6-3 12 0" stroke="#d6e6f2" stroke-width="2" fill="none" stroke-linecap="round" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 36 60" class="car__svg car__svg--angkot" aria-hidden="true">
+      <rect x="2" y="2" width="32" height="56" rx="6" fill="#3fae4f" stroke="#1B2A4A" stroke-width="2" />
+      <rect x="6" y="6" width="24" height="10" rx="2" fill="#cfe8f0" />
+      <rect x="6" y="22" width="24" height="26" rx="2" fill="#3a9a48" />
+      <rect x="2" y="30" width="32" height="4" fill="#FFC53D" />
+      <rect x="6" y="50" width="24" height="5" rx="1" fill="#cfe8f0" />
+    </svg>
+  );
+}
+
+/** Seen from behind: rear wheel, two riders, helmets. Cencih rides; the ojol driver wears green. */
+function Motor({ ojol, rain }: { ojol: boolean; rain: boolean }) {
+  const front = ojol ? '#2e9e6b' : '#2b4a7a';
+  return (
+    <svg viewBox="0 0 64 92" class="rider__svg" aria-hidden="true">
+      <ellipse cx="32" cy="88" rx="20" ry="4" fill="rgba(0,0,0,0.25)" />
+      <rect x="25" y="66" width="14" height="24" rx="6" fill="#1b1b1f" />
+      <rect x="18" y="58" width="28" height="12" rx="4" fill="#3b4048" />
+      <rect x="27" y="60" width="10" height="5" rx="1.5" fill="#d62839" />
+      {/* driver: further away, so higher and a bit smaller */}
+      <ellipse cx="32" cy="34" rx="14" ry="9" fill={front} />
+      <circle cx="32" cy="22" r="9" fill={ojol ? '#2e9e6b' : '#1b2a4a'} />
+      <path d="M24 20h16" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+      {/* Sheilla on the back: cardigan, pink helmet, hair below it */}
+      <ellipse cx="32" cy="52" rx="17" ry="10" fill={rain ? '#f2c94c' : '#6f93d9'} />
+      <path d="M24 44q8 10 16 0v6q-8 6-16 0z" fill="#7a3e22" />
+      <circle cx="32" cy="40" r="10" fill="#e0607a" />
+      <path d="M23 38h18" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+      {rain && <path d="M12 58q20 14 40 0l-4-16q-16 8-32 0z" fill="rgba(242,201,76,0.55)" />}
+    </svg>
+  );
+}
+
+/** A row of commuters from behind: heads and shoulders, mixed shirts. */
+function Crowd() {
+  const shirts = ['#4d5870', '#7a3f30', '#2e6b8a', '#5c5c66', '#8a6a4a', '#3a4a3a'];
+  return (
+    <svg class="crowd__block" viewBox="0 0 240 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => {
+        const x = 12 + i * 20 + (i % 2) * 4;
+        const y = i % 2 ? 54 : 44;
+        return (
+          <g key={i}>
+            <ellipse cx={x} cy={y + 46} rx="17" ry="38" fill={shirts[i % shirts.length]} />
+            <circle cx={x} cy={y} r="10" fill={i % 3 ? '#241f1c' : '#3b2a22'} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function Office() {
   return (
     <svg class="office" viewBox="0 0 120 160" aria-hidden="true">
@@ -288,14 +358,13 @@ function Lanes({ paused, weather, length, rider, drain, onDone }: { paused: bool
       <div class="lanes3" aria-hidden="true">
         <span class="lanes3__dash" style={{ backgroundPositionY: `${s.current.t * 140}px` }} />
         {s.current.items.map((it) => (
-          <span key={it.key} class={`car car--${it.kind}${it.hit ? ' is-hit' : ''}`} style={{ transform: `translate(${it.lane * 33.3 + 16.6}cqw, ${it.y}cqh) translate(-50%, -50%)` }}>
-            {c.obstacles[it.kind]}
+          <span key={it.key} class={`car${it.hit ? ' is-hit' : ''}`} style={{ transform: `translate(${it.lane * 33.3 + 16.6}cqw, ${it.y}cqh) translate(-50%, -50%)` }}>
+            <Obstacle kind={it.kind} />
+            <small>{c.obstacles[it.kind]}</small>
           </span>
         ))}
         <span class={`rider rider--${rider}`} style={{ transform: `translate(${pos.current * 33.3 + 16.6}cqw, 0) translateX(-50%)` }}>
-          <Person look="sheilla" class="rider__svg" />
-          {rider === 'motor' && <Person look="cencih" class="rider__svg rider__svg--front" />}
-          {weather === 'rain' && <span class="raincoat" />}
+          <Motor ojol={rider === 'ojol'} rain={weather === 'rain'} />
         </span>
       </div>
       <div class="chair__controls">
@@ -341,10 +410,12 @@ function Doors({ paused, drain, onDone }: { paused: boolean; drain: Drain; onDon
     <>
       <div class="train-door" aria-hidden="true">
         <span class="train-door__frame" />
+        <span class="train-door__panel train-door__panel--l" />
+        <span class="train-door__panel train-door__panel--r" />
         <div class="crowd" style={{ transform: `translateX(${gap - 50}cqw)` }}>
-          <span class="crowd__block crowd__block--l" />
+          <Crowd />
           <span class={`crowd__gap${open ? ' is-open' : ''}`} />
-          <span class="crowd__block crowd__block--r" />
+          <Crowd />
         </div>
         {boarded && (
           <svg class="train-door__in" viewBox="0 0 24 24">
@@ -397,6 +468,22 @@ function Balance({ paused, weather, drain, onDone }: { paused: boolean; weather:
         <span class="papan__next">{c.stations[Math.min(c.stations.length - 1, idx + 1)]}</span>
       </div>
       <div class="balance" aria-hidden="true">
+        <svg class="balance__car" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="200" height="200" fill="#e4e9f0" />
+          <rect x="12" y="44" width="80" height="56" rx="8" fill="#8fb3cf" />
+          <rect x="108" y="44" width="80" height="56" rx="8" fill="#8fb3cf" />
+          <path d="M20 84l30-30M60 92l26-26M116 84l30-30M156 92l26-26" stroke="#c9dbe8" stroke-width="6" class="balance__blur" />
+          <path d="M0 18h200" stroke="#9aa6b8" stroke-width="4" />
+          {[24, 64, 104, 144, 184].map((x) => (
+            <g key={x} class="balance__strap">
+              <path d={`M${x} 18v14`} stroke="#9aa6b8" stroke-width="2" />
+              <path d={`M${x - 6} 32h12l-2 10h-8z`} fill="#ffc53d" />
+            </g>
+          ))}
+          <rect x="0" y="150" width="200" height="50" fill="#b9c3d1" />
+          <rect x="0" y="140" width="64" height="20" rx="4" fill="#4d78a8" />
+          <rect x="136" y="140" width="64" height="20" rx="4" fill="#4d78a8" />
+        </svg>
         <span class="balance__zone" />
         <span class={`balance__needle${Math.abs(s.current.pos) > 0.65 ? ' is-bad' : ''}`} style={{ transform: `translateX(${s.current.pos * 45}cqw)` }}>
           <Person look="sheilla" class="balance__svg" />
