@@ -6,6 +6,7 @@ import { Stamp } from '../../../ui/Stamp';
 import { Button3D } from '../../../ui/Button3D';
 import { sfx } from '../../../core/audio';
 import { shake } from '../../../core/motion';
+import { Person } from '../../phase3/chapters/People';
 
 const c = copy.ch8;
 // seconds for the evidence phase, bubble every n seconds (0 = none), item lifetime
@@ -61,7 +62,15 @@ export function Ch8Penghulu({ difficulty, paused, onWin, onLose, start, onCheckp
   if (part === 'form' || part === 'down') return <Form down={part === 'down'} onSubmit={() => setPart('down')} onDone={() => setPart('outro')} />;
   const panels: Panel[] = [
     ...c.outro.map((t): Panel => ({ kind: 'tap', scene: <Visit />, text: t })),
-    { kind: 'tap', scene: <p class="punch">{c.punch}</p> },
+    {
+      kind: 'tap',
+      scene: (
+        <div class="punch">
+          <Person look="odoy" class="punch__face" />
+          <p>{c.punch}</p>
+        </div>
+      ),
+    },
   ];
   return (
     <div class="arena arena--boss">
@@ -194,17 +203,20 @@ function Visit() {
   return (
     <svg class="visit" viewBox="0 0 200 120" aria-hidden="true">
       <rect width="200" height="120" fill="#f3e6d0" />
-      <rect x="20" y="20" width="50" height="100" fill="#8a6a4a" />
-      <rect x="26" y="26" width="38" height="94" fill="#fff8ea" />
+      <rect y="104" width="200" height="16" fill="#c9a57a" />
+      <rect x="16" y="14" width="56" height="90" fill="#8a6a4a" />
+      <rect x="22" y="20" width="44" height="84" fill="#dff0f7" />
+      <rect x="22" y="80" width="44" height="24" fill="#b9d9a0" />
       <g fill="#2b2650">
-        <circle cx="45" cy="56" r="8" />
-        <path d="M30 120c0-30 6-50 15-50s15 20 15 50z" />
+        <circle cx="44" cy="48" r="9" />
+        <path d="M28 104c0-30 6-46 16-46s16 16 16 46z" />
+        <path d="M40 74h8v14h-8z" fill="#3d3870" />
       </g>
-      <g>
-        <circle cx="140" cy="54" r="10" fill="#f3cfb0" />
-        <path d="M130 50c2-8 18-8 20 0-4-3-16-3-20 0z" fill="#9a958e" />
-        <path d="M122 120c0-28 8-44 18-44s18 16 18 44z" fill="#6b5238" />
-      </g>
+      <rect x="92" y="26" width="26" height="20" rx="2" fill="#fff8ea" stroke="#8a6a4a" stroke-width="3" />
+      <path d="M96 42l6-8 5 5 3-3 5 6z" fill="#9fc48a" />
+      <rect x="86" y="84" width="28" height="20" fill="#a87a4e" />
+      <path d="M96 84c-2-8 2-12 4-14 2 2 6 6 4 14z" fill="#6e9b3a" />
+      <Person look="odoy" box={[116, 32, 72, 81]} />
     </svg>
   );
 }

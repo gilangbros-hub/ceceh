@@ -1474,9 +1474,19 @@
 
 .punch {
   margin: auto;
-  font-size: 32px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font-size: 28px;
   font-weight: 600;
   text-align: center;
+}
+.punch__face {
+  width: 120px;
+  height: 135px;
+  border-radius: 50%;
+  background: #f3e6d0;
+  padding-top: 8px;
 }
 
 .visit {
