@@ -546,11 +546,37 @@
     #fbf6ec;
 }
 
-.order {
+/* warung tenda awning: red and white stripes with a scalloped hem */
+.p2awning {
   position: absolute;
   z-index: 2;
-  top: 8px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background:
+    radial-gradient(circle at 12px 0, transparent 11px, #fbf6ec 12px) 0 22px / 24px 8px repeat-x,
+    repeating-linear-gradient(90deg, #d62839 0 24px, #fff 24px 48px);
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 22px no-repeat, radial-gradient(circle at 12px 0, #000 11px, transparent 12px) 0 22px / 24px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 22px no-repeat, radial-gradient(circle at 12px 0, #000 11px, transparent 12px) 0 22px / 24px 8px repeat-x;
+  pointer-events: none;
+}
+
+.p2warung__hud {
+  position: absolute;
+  z-index: 2;
+  top: 36px;
   left: 8px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.order {
   padding: 8px 12px;
   border-radius: 4px;
   background: var(--paper);
@@ -570,42 +596,42 @@
   font-weight: 600;
 }
 
-.meters {
-  position: absolute;
-  z-index: 2;
-  top: 8px;
-  right: 8px;
+.p2meters {
   display: grid;
-  gap: 4px;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 4px 8px rgba(27, 42, 74, 0.15);
   font-size: 12px;
   font-weight: 600;
   pointer-events: none;
 }
 
-.meter {
+.p2meter {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   align-items: center;
 }
 
-.meter__dots {
+.p2meter__dots {
   display: flex;
-  gap: 2px;
+  gap: 3px;
 }
 
-.meter__dots span {
+.p2meter__dots span {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   border: 2px solid var(--ink);
 }
 
-.meter__dots span.is-on {
+.p2meter__dots span.is-on {
   background: var(--ink);
 }
 
-.meter--bad {
+.p2meter--bad {
   color: var(--red);
 }
 
@@ -630,8 +656,8 @@
 .bowl {
   position: absolute;
   z-index: 2;
-  height: 56px;
-  transform: translate(-50%, -16px);
+  height: 68px;
+  transform: translate(-50%, -28px);
   pointer-events: none;
 }
 
@@ -644,10 +670,15 @@
 .miss-note {
   position: absolute;
   z-index: 3;
-  left: 12px;
-  right: 12px;
-  bottom: 16%;
-  text-align: center;
+  left: 50%;
+  bottom: 22%;
+  translate: -50% 0;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  white-space: nowrap;
+  font-size: 16px;
   pointer-events: none;
   animation: float-up 1.6s ease-out forwards;
 }

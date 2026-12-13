@@ -73,11 +73,18 @@ export function Topping({ kind }: { kind: Kind }) {
 }
 
 /** The classic mie ayam bowl: white, blue rim, red rooster. Soup darkens with every kecap. */
-function RoosterBowl({ kecap }: { kecap: number }) {
+function RoosterBowl({ kecap, kerupuk }: { kecap: number; kerupuk: number }) {
   const soup = `hsl(28 ${40 + kecap * 8}% ${62 - kecap * 7}%)`;
   return (
-    <svg class="bowl__svg" viewBox="0 0 120 64" aria-hidden="true">
+    <svg class="bowl__svg" viewBox="0 -14 120 78" aria-hidden="true">
+      {/* caught kerupuk stick up out of the bowl, one per catch */}
+      {[24, 84, 42, 70, 56].slice(0, kerupuk).map((x, i) => (
+        <path key={x} d="M0-11l3 3 4-1 1 4 4 2-2 4 2 4-4 2-1 4-4-1-3 3-3-3-4 1-1-4-4-2 2-4-2-4 4-2 1-4 4 1z" transform={`translate(${x} 1) rotate(${i * 17 - 30})`} fill="#FBE7B5" stroke="#C98F00" stroke-width="1" />
+      ))}
       <ellipse cx="60" cy="10" rx="56" ry="8" fill={soup} stroke="#1B2A4A" stroke-width="3" />
+      <path d="M22 10q6-5 12 0t12 0 12 0 12 0 12 0 12 0M30 13q6-4 12 0t12 0 12 0 12 0 12 0" fill="none" stroke="#f0c55a" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="50" y="5" width="7" height="5" rx="1.5" fill="#8a4f1d" />
+      <rect x="62" y="8" width="6" height="4" rx="1.5" fill="#8a4f1d" />
       <path d="M4 10c4 30 24 48 56 48s52-18 56-48" fill="#fff" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round" />
       <path d="M8 16c6 4 98 4 104 0" fill="none" stroke="#2f6db5" stroke-width="2.5" />
       <rect x="44" y="56" width="32" height="6" rx="2" fill="#fff" stroke="#1B2A4A" stroke-width="2.5" />
@@ -160,30 +167,34 @@ export function Ch3MieAyam({ difficulty, paused, onWin, onLose }: GameProps) {
   const st = s.current;
   return (
     <div class="arena arena--warung" ref={arena} onPointerDown={move} onPointerMove={move}>
-      <div class="order">
-        <p class="order__title">{c.order.title}</p>
-        {c.order.lines.map((l, i) => (
-          <p key={i} class={i === 3 ? 'order__no' : ''}>
-            {l}
-          </p>
-        ))}
-      </div>
-      <div class="meters">
-        {(['kecap', 'kerupuk'] as const).map((k) => (
-          <div class="meter" key={k}>
-            <span>{c.meter[k]}</span>
-            <span class="meter__dots">
-              {Array.from({ length: NEED }, (_, i) => (
-                <span key={i} class={i < st[k] ? 'is-on' : ''} />
-              ))}
+      <span class="p2awning" aria-hidden="true" />
+      {/* order slip and meters share one wrapping row: side by side on wide phones, stacked on an SE */}
+      <div class="p2warung__hud">
+        <div class="order">
+          <p class="order__title">{c.order.title}</p>
+          {c.order.lines.map((l, i) => (
+            <p key={i} class={i === 3 ? 'order__no' : ''}>
+              {l}
+            </p>
+          ))}
+        </div>
+        <div class="p2meters">
+          {(['kecap', 'kerupuk'] as const).map((k) => (
+            <div class="p2meter" key={k}>
+              <span>{c.meter[k]}</span>
+              <span class="p2meter__dots">
+                {Array.from({ length: NEED }, (_, i) => (
+                  <span key={i} class={i < st[k] ? 'is-on' : ''} />
+                ))}
+              </span>
+            </div>
+          ))}
+          <div class="p2meter p2meter--bad">
+            <span>Daun bawang</span>
+            <span>
+              {st.bad}/{p.limit}
             </span>
           </div>
-        ))}
-        <div class="meter meter--bad">
-          <span>Daun bawang</span>
-          <span>
-            {st.bad}/{p.limit}
-          </span>
         </div>
       </div>
       {st.items.map((it) => (
@@ -192,7 +203,7 @@ export function Ch3MieAyam({ difficulty, paused, onWin, onLose }: GameProps) {
         </span>
       ))}
       <div class="bowl" style={{ left: `${st.bowl * 100}%`, width: `${p.bowl * 100}%`, top: `${CATCH_Y * 100}%` }}>
-        <RoosterBowl kecap={st.kecap} />
+        <RoosterBowl kecap={st.kecap} kerupuk={st.kerupuk} />
       </div>
       {miss && (
         <p key={miss.n} class="scribble miss-note">
