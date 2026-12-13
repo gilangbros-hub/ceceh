@@ -309,6 +309,8 @@ export const copy = {
       { id: 'polo', name: 'VW Polo putih', body: 'Makasih udah nganter kemana-mana, Polo.' },
     ],
     close: 'Simpan',
+    open: 'Buka',
+    saved: 'Disimpan',
     next: 'Lanjut',
     result: { joke: 'Rainbow cake, bolu ketan hitam, Polo. Aku inget semuanya.', delta: '', badge: 'Yang Paling Disayang' },
   },

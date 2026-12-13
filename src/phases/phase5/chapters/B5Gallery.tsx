@@ -27,7 +27,12 @@ export function B5Gallery({ onWin }: GameProps) {
             }}
           >
             <Thumb id={it.id} />
-            <span>{it.name}</span>
+            <span class="p5frame__name">{it.name}</span>
+            <span class="p5frame__state" role="img" aria-label={open.includes(it.id) ? c.saved : c.open}>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d={open.includes(it.id) ? 'M5 10.5l3.5 3.5 7-8' : 'M8 5l5 5-5 5'} fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
           </button>
         ))}
       </div>
@@ -61,19 +66,56 @@ export function B5Gallery({ onWin }: GameProps) {
 
 const LAYERS = ['#D62839', '#ff8a3d', '#FFC53D', '#2E9E6B', '#3d7fd9', '#4A3B9C'];
 
-function Thumb({ id }: { id: string }) {
-  if (id === 'cake')
-    return (
-      <span class="p5thumb p5thumb--cake" aria-hidden="true">
-        {LAYERS.map((col) => (
-          <i key={col} style={{ background: col }} />
-        ))}
-      </span>
-    );
-  if (id === 'bolu') return <span class="p5thumb p5thumb--bolu" aria-hidden="true" />;
+/** Rainbow cake slice, side view: six sponge layers with cream between, frosting on top. */
+function CakeSlice({ drop }: { drop?: boolean }) {
   return (
-    <span class="p5thumb p5thumb--polo" aria-hidden="true">
-      <Polo />
+    <svg viewBox="0 0 100 90" aria-hidden="true">
+      <ellipse cx="50" cy="82" rx="46" ry="6" fill="#e6ddd0" />
+      <ellipse cx="50" cy="80" rx="40" ry="4" fill="#fff" />
+      {LAYERS.map((col, i) => (
+        <g key={col} class={drop ? 'p5layer' : undefined} style={drop ? { animationDelay: `${i * 0.22}s` } : undefined}>
+          <rect x="18" y={70 - i * 9} width="64" height="8" fill={col} />
+          <rect x="18" y={69 - i * 9} width="64" height="1.6" fill="#fff8ef" />
+        </g>
+      ))}
+      <g class={drop ? 'p5layer' : undefined} style={drop ? { animationDelay: `${LAYERS.length * 0.22}s` } : undefined}>
+        <path d="M16 20c0-5 4-8 9-8h50c5 0 9 3 9 8v4H16z" fill="#fff8ef" />
+        <path d="M18 24c3 3 6 3 8 0s6 3 9 0 6 3 9 0 6 3 9 0 6 3 9 0 6 3 9 0 5 3 7 0" fill="none" stroke="#fff8ef" stroke-width="3" />
+        <circle cx="50" cy="9" r="5" fill="#D62839" />
+        <path d="M50 4c1-3 4-4 6-3" stroke="#2E9E6B" stroke-width="1.6" fill="none" />
+      </g>
+    </svg>
+  );
+}
+
+/** Bolu ketan hitam: a dark purple-black square slice on a plate. */
+function Bolu({ steam }: { steam?: boolean }) {
+  return (
+    <svg viewBox="0 0 100 90" aria-hidden="true">
+      {steam &&
+        [34, 50, 66].map((x, i) => (
+          <path key={x} class="p5steam" style={{ animationDelay: `${i * 0.45}s` }} d={`M${x} 34c-4-5 4-8 0-13s4-8 0-13`} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+        ))}
+      <ellipse cx="50" cy="80" rx="44" ry="7" fill="#e6ddd0" />
+      <ellipse cx="50" cy="78" rx="38" ry="5" fill="#fff" />
+      <path d="M22 44l14-8h44l-14 8z" fill="#5a4150" />
+      <path d="M66 44l14-8v32l-14 8z" fill="#2a1d26" />
+      <rect x="22" y="44" width="44" height="32" fill="#3a2a32" />
+      <g fill="#5e4652">
+        <circle cx="30" cy="52" r="1.4" />
+        <circle cx="44" cy="58" r="1.2" />
+        <circle cx="56" cy="50" r="1.4" />
+        <circle cx="36" cy="66" r="1.2" />
+        <circle cx="58" cy="68" r="1.3" />
+      </g>
+    </svg>
+  );
+}
+
+function Thumb({ id }: { id: string }) {
+  return (
+    <span class={`p5thumb p5thumb--${id}`} aria-hidden="true">
+      {id === 'cake' ? <CakeSlice /> : id === 'bolu' ? <Bolu /> : <Polo />}
     </span>
   );
 }
@@ -82,18 +124,13 @@ function Scene({ id }: { id: string }) {
   if (id === 'cake')
     return (
       <div class="p5scene p5scene--cake" aria-hidden="true">
-        {LAYERS.map((col, i) => (
-          <i key={col} style={{ background: col, animationDelay: `${(LAYERS.length - 1 - i) * 0.25}s` }} />
-        ))}
+        <CakeSlice drop />
       </div>
     );
   if (id === 'bolu')
     return (
       <div class="p5scene p5scene--bolu" aria-hidden="true">
-        <span class="p5scene__slice" />
-        {[0, 1, 2].map((i) => (
-          <span key={i} class="p5scene__steam" style={{ left: `${36 + i * 14}%`, animationDelay: `${i * 0.4}s` }} />
-        ))}
+        <Bolu steam />
       </div>
     );
   return (
