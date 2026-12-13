@@ -109,9 +109,24 @@ export function Circle({ onToday, onDone }: { onToday: () => void; onDone: () =>
   return (
     <section class="stage stage--center p5circle">
       {phase === 'search' && (
-        <div class="p5circle__js">
-          <span class="p5circle__brand">JobStreet</span>
-          <span class="p5circle__field">{c.search}</span>
+        <div class="p5circle__laptop">
+          <div class="p5circle__js">
+            <span class="p5circle__chrome" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span class="p5circle__brand">JobStreet</span>
+            <span class="p5circle__field">
+              <span class="p5circle__typed">{c.search}</span>
+            </span>
+            <span class="p5circle__rows" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <span class="p5circle__base" aria-hidden="true" />
         </div>
       )}
       {phase === 'line' && <p class="p5circle__line">{c.line}</p>}
