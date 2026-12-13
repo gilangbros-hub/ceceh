@@ -361,11 +361,29 @@
   font-weight: 600;
 }
 .p5movie__tape {
-  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 12px 8px 8px;
   border: 3px solid var(--ink);
   border-radius: 8px;
+  box-shadow: 0 4px 0 var(--ink);
+  font: inherit;
   font-weight: 600;
+  text-align: left;
   color: #fff;
+}
+.p5movie__tape:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.p5movie__tape svg {
+  flex: none;
+  width: 40px;
+  height: 52px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
 }
 .p5movie__tape--0 { background: var(--violet); }
 .p5movie__tape--1 { background: var(--red); }

@@ -95,6 +95,28 @@ export function GoMakan({ onWin, onLose }: GameProps) {
 }
 
 /** b. Nonton: pick a film, set snacks, then the Ngantuk bar wins. No losing. */
+/** Made-up covers for the three made-up films, and the three snacks. */
+const FILM_ART = [
+  <svg viewBox="0 0 40 52" aria-hidden="true">
+    <rect width="40" height="52" fill="#2d2470" />
+    <rect x="13" y="10" width="14" height="32" rx="5" fill="#1B2A4A" stroke="#fff" stroke-width="1.5" />
+    <circle cx="20" cy="17" r="2.6" fill="#D62839" />
+    <path d="M17 25h6M17 30h6M17 35h6" stroke="#fff" stroke-width="1.6" />
+    <text x="30" y="12" fill="#FFC53D" font-size="10" font-weight="700">?</text>
+  </svg>,
+  <svg viewBox="0 0 40 52" aria-hidden="true">
+    <rect width="40" height="52" fill="#7a1622" />
+    <path d="M24 10a10 10 0 1 0 6 18 12 12 0 0 1-6-18z" fill="#FFC53D" />
+    <path d="M8 38h8l-8 6h8" fill="none" stroke="#fff" stroke-width="1.6" />
+  </svg>,
+  <svg viewBox="0 0 40 52" aria-hidden="true">
+    <rect width="40" height="52" fill="#1d6b45" />
+    <path d="M20 22c-6-7-14-1-8 6l8 7 8-7c6-7-2-13-8-6z" fill="#E8667F" />
+    <circle cx="30" cy="40" r="6" fill="#fff" />
+    <path d="M30 36v4h3" stroke="#1B2A4A" stroke-width="1.4" fill="none" />
+  </svg>,
+];
+
 export function Movie({ onWin }: GameProps) {
   const c = copy.movie;
   const [part, setPart] = useState<'pick' | 'snack' | 'watch' | 'end'>('pick');
@@ -125,7 +147,8 @@ export function Movie({ onWin }: GameProps) {
                 setPart('snack');
               }}
             >
-              {f}
+              {FILM_ART[i]}
+              <span>{f}</span>
             </button>
           ))}
         </div>
